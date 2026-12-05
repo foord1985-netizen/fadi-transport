@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=AW-17608324927"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17608324927');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فدي للنقليات | ونيت نقل أغراض وبضائع بالرياض يبدأ من 50 ريال</title>
@@ -63,7 +70,7 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand"><span class="brand-badge">فدي</span><span class="brand-title">فدي للنقليات</span></a>
-      <a href="https://wa.me/966530395663" target="_blank" class="nav-cta">💬 واتساب: 0530395663</a>
+      <a href="https://wa.me/966530395663" target="_blank" class="nav-cta" onclick="trackLead()">💬 واتساب: 0530395663</a>
     </div>
     <nav class="tabs-wrapper">
       <div class="tabs-bar">
@@ -139,11 +146,17 @@
   </main>
 
   <div class="bottom-bar">
-    <a href="https://wa.me/966530395663" target="_blank" class="btn-wa-fixed">💬 واتساب مباشر</a>
-    <a href="tel:0530395663" class="btn-call-fixed">📞 اتصال: 0530395663</a>
+    <a href="https://wa.me/966530395663" target="_blank" class="btn-wa-fixed" onclick="trackLead()">💬 واتساب مباشر</a>
+    <a href="tel:0530395663" class="btn-call-fixed" onclick="trackLead()">📞 اتصال: 0530395663</a>
   </div>
 
   <script>
+    function trackLead() {
+      if (typeof gtag === 'function') {
+        gtag('event', 'contact_click', { 'send_to': 'AW-17608324927' });
+      }
+    }
+
     function calcWanet() {
       const dist = parseInt(document.getElementById('wanet-dist').value, 10);
       const weight = parseInt(document.getElementById('wanet-weight').value, 10);
@@ -156,6 +169,7 @@
     }
 
     function sendWanet() {
+      trackLead();
       const dist = document.getElementById('dist-val').textContent;
       const weight = document.getElementById('weight-val').textContent;
       const est = document.getElementById('wanet-price').textContent;
