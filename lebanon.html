@@ -8,6 +8,27 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
   </script>
+  <!-- Event snippet for نقرة صادرة إلى الخارج conversion page -->
+  <script>
+    function gtag_report_conversion(url) {
+      var opened = false;
+      var callback = function () {
+        if (opened) return;
+        opened = true;
+        if (typeof(url) != 'undefined' && url) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      };
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-17608324927/vf4HCIfv3aQbEL_upsxB',
+          'event_callback': callback
+        });
+      }
+      setTimeout(callback, 400);
+      return false;
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فدي للنقليات | الشحن من السعودية إلى لبنان</title>
@@ -58,7 +79,7 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand"><span class="brand-badge">فدي</span><span class="brand-title">فدي للنقليات</span></a>
-      <a href="https://wa.me/966530395663" target="_blank" class="nav-cta" onclick="trackLead()">💬 واتساب: 0530395663</a>
+      <a href="https://wa.me/966530395663" onclick="return gtag_report_conversion('https://wa.me/966530395663');" class="nav-cta">💬 واتساب: 0530395663</a>
     </div>
     <nav class="tabs-wrapper">
       <div class="tabs-bar">
@@ -112,25 +133,19 @@
   </main>
 
   <div class="bottom-bar">
-    <a href="https://wa.me/966530395663" target="_blank" class="btn-wa-fixed" onclick="trackLead()">💬 واتساب مباشر</a>
-    <a href="tel:0530395663" class="btn-call-fixed" onclick="trackLead()">📞 اتصال: 0530395663</a>
+    <a href="https://wa.me/966530395663" onclick="return gtag_report_conversion('https://wa.me/966530395663');" class="btn-wa-fixed">💬 واتساب مباشر</a>
+    <a href="tel:0530395663" onclick="return gtag_report_conversion('tel:0530395663');" class="btn-call-fixed">📞 اتصال: 0530395663</a>
   </div>
 
   <script>
-    function trackLead() {
-      if (typeof gtag === 'function') {
-        gtag('event', 'contact_click', { 'send_to': 'AW-17608324927' });
-      }
-    }
-
     function sendLebanon() {
-      trackLead();
       const name = document.getElementById('leb-name').value.trim() || "غير محدد";
       const from = document.getElementById('leb-from').value.trim() || "غير محدد";
       const to = document.getElementById('leb-to').value.trim() || "غير محدد";
       const details = document.getElementById('leb-details').value.trim() || "سأرسل الصور الآن";
       const msg = `السلام عليكم فدي للنقليات، أرغب بتسعير *شحنة إلى لبنان*:\n• الاسم: ${name}\n• من مدينة: ${from}\n• إلى مدينة في لبنان: ${to}\n• بيانات الأغراض: ${details}\n📸 أرسل صور الأغراض الآن لتسعيرها.`;
-      window.open(`https://wa.me/966530395663?text=${encodeURIComponent(msg)}`, '_blank');
+      const waUrl = `https://wa.me/966530395663?text=${encodeURIComponent(msg)}`;
+      gtag_report_conversion(waUrl);
     }
   </script>
 </body>
