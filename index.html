@@ -8,6 +8,27 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
   </script>
+  <!-- Event snippet for نقرة صادرة إلى الخارج conversion page -->
+  <script>
+    function gtag_report_conversion(url) {
+      var opened = false;
+      var callback = function () {
+        if (opened) return;
+        opened = true;
+        if (typeof(url) != 'undefined' && url) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      };
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-17608324927/vf4HCIfv3aQbEL_upsxB',
+          'event_callback': callback
+        });
+      }
+      setTimeout(callback, 400);
+      return false;
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فدي للنقليات | ونيت نقل أغراض وبضائع بالرياض يبدأ من 50 ريال</title>
@@ -16,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg-dark:#062b22; --bg-darker:#041e18; --bg-light:#f4f8f6; --primary:#10b981; --whatsapp:#25d366; --whatsapp-dark:#1ebe5d; --accent-gold:#fbbf24; --text-white:#ffffff; --text-muted:#cbd5e1; --text-dark:#0f172a; --border-glass:rgba(255,255,255,0.14); }
+    :root { --bg-dark:#062b22; --bg-darker:#041e18; --bg-light:#f4f8f6; --primary:#10b981; --whatsapp:#25d366; --whatsapp-dark:#1ebe5d; --accent-gold:#fbbf24; --text-muted:#cbd5e1; --text-dark:#0f172a; --border-glass:rgba(255,255,255,0.14); }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Cairo',sans-serif; background:var(--bg-light); color:var(--text-dark); line-height:1.65; padding-bottom:84px; }
     .top-bar { background:var(--bg-darker); color:#fff; font-size:13px; padding:8px 16px; text-align:center; border-bottom:1px solid var(--border-glass); }
@@ -70,7 +91,7 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand"><span class="brand-badge">فدي</span><span class="brand-title">فدي للنقليات</span></a>
-      <a href="https://wa.me/966530395663" target="_blank" class="nav-cta" onclick="trackLead()">💬 واتساب: 0530395663</a>
+      <a href="https://wa.me/966530395663" onclick="return gtag_report_conversion('https://wa.me/966530395663');" class="nav-cta">💬 واتساب: 0530395663</a>
     </div>
     <nav class="tabs-wrapper">
       <div class="tabs-bar">
@@ -146,17 +167,11 @@
   </main>
 
   <div class="bottom-bar">
-    <a href="https://wa.me/966530395663" target="_blank" class="btn-wa-fixed" onclick="trackLead()">💬 واتساب مباشر</a>
-    <a href="tel:0530395663" class="btn-call-fixed" onclick="trackLead()">📞 اتصال: 0530395663</a>
+    <a href="https://wa.me/966530395663" onclick="return gtag_report_conversion('https://wa.me/966530395663');" class="btn-wa-fixed">💬 واتساب مباشر</a>
+    <a href="tel:0530395663" onclick="return gtag_report_conversion('tel:0530395663');" class="btn-call-fixed">📞 اتصال: 0530395663</a>
   </div>
 
   <script>
-    function trackLead() {
-      if (typeof gtag === 'function') {
-        gtag('event', 'contact_click', { 'send_to': 'AW-17608324927' });
-      }
-    }
-
     function calcWanet() {
       const dist = parseInt(document.getElementById('wanet-dist').value, 10);
       const weight = parseInt(document.getElementById('wanet-weight').value, 10);
@@ -169,7 +184,6 @@
     }
 
     function sendWanet() {
-      trackLead();
       const dist = document.getElementById('dist-val').textContent;
       const weight = document.getElementById('weight-val').textContent;
       const est = document.getElementById('wanet-price').textContent;
@@ -177,7 +191,8 @@
       const to = document.getElementById('wanet-to').value.trim() || "غير محدد";
       const details = document.getElementById('wanet-details').value.trim() || "سأرسل الصور الآن";
       const msg = `السلام عليكم فدي للنقليات، أرغب بطلب *ونيت نقل أغراض بالرياض*:\n• من حي: ${from}\n• إلى حي: ${to}\n• المسافة التقريبية: ${dist} كم\n• الوزن التقريبي: ${weight} كيلو\n• التسعير المبدئي: ${est} ريال\n• تفاصيل الأغراض: ${details}\n📸 أرسل صور الأغراض الآن لتأكيد السعر.`;
-      window.open(`https://wa.me/966530395663?text=${encodeURIComponent(msg)}`, '_blank');
+      const waUrl = `https://wa.me/966530395663?text=${encodeURIComponent(msg)}`;
+      gtag_report_conversion(waUrl);
     }
   </script>
 </body>
