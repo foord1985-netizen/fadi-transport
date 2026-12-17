@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fadi-transport.vercel.app/sitemap.xml
