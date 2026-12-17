@@ -8,14 +8,13 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
   </script>
-  <!-- Event snippet for نقرة صادرة إلى الخارج conversion page -->
   <script>
     function gtag_report_conversion(url) {
       var opened = false;
       var callback = function () {
         if (opened) return;
         opened = true;
-        if (typeof(url) != 'undefined' && url) {
+        if (typeof url !== 'undefined' && url) {
           window.open(url, '_blank', 'noopener,noreferrer');
         }
       };
@@ -29,170 +28,559 @@
       return false;
     }
   </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فدي للنقليات | ونيت نقل أغراض وبضائع بالرياض يبدأ من 50 ريال</title>
-  <meta name="description" content="ونيت نقل أغراض وبضائع في جميع أحياء الرياض يبدأ من 50 ريال حسب المسافة والحمولة بالكيلو. أرسل تفاصيل وصور الأغراض واتساب 0530395663." />
+  <title>خدمة الونيت ونقل الأغراض | فدي للنقليات</title>
+  <meta name="description" content="صفحة مخصصة لخدمة الونيت ونقل الأغراض: حاسبة مشوار حسب موقع التحميل والتنزيل والمسافة ونوع المركبة والحمولة وعدد العمال مع إرسال الطلب عبر واتساب." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "خدمة الونيت ونقل الأغراض",
+    "serviceType": "ونيت ونقل أغراض",
+    "provider": {
+      "@type": "MovingCompany",
+      "name": "فدي للنقليات",
+      "telephone": "+966530395663",
+      "url": "https://fadi-transport.vercel.app/"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Saudi Arabia"
+    }
+  }
+  </script>
+
   <style>
-    :root { --bg-dark:#062b22; --bg-darker:#041e18; --bg-light:#f4f8f6; --primary:#10b981; --whatsapp:#25d366; --whatsapp-dark:#1ebe5d; --accent-gold:#fbbf24; --text-muted:#cbd5e1; --text-dark:#0f172a; --border-glass:rgba(255,255,255,0.14); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg-light); color:var(--text-dark); line-height:1.65; padding-bottom:84px; }
-    .top-bar { background:var(--bg-darker); color:#fff; font-size:13px; padding:8px 16px; text-align:center; border-bottom:1px solid var(--border-glass); }
-    .top-bar span { color:var(--accent-gold); font-weight:700; }
-    header { position:sticky; top:0; z-index:1000; background:rgba(6,43,34,0.97); backdrop-filter:blur(10px); border-bottom:1px solid var(--border-glass); box-shadow:0 4px 20px rgba(0,0,0,0.25); }
-    .nav-container { max-width:1180px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
-    .brand-badge { background:var(--primary); color:#fff; font-weight:900; padding:6px 12px; border-radius:10px; font-size:16px; }
-    .brand-title { font-size:20px; font-weight:900; }
-    .nav-cta { background:var(--whatsapp); color:#042214; font-weight:800; text-decoration:none; padding:8px 16px; border-radius:999px; font-size:14px; }
-    .tabs-wrapper { background:var(--bg-darker); border-top:1px solid var(--border-glass); overflow-x:auto; }
-    .tabs-bar { max-width:1180px; margin:0 auto; display:flex; gap:8px; padding:10px 16px; min-width:max-content; }
-    .tab-link { background:rgba(255,255,255,0.07); color:var(--text-muted); border:1px solid var(--border-glass); padding:9px 16px; border-radius:12px; font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap; transition:0.2s; }
-    .tab-link:hover { background:rgba(255,255,255,0.14); color:#fff; }
-    .tab-link.active { background:var(--primary); color:#fff; border-color:var(--primary); box-shadow:0 4px 14px rgba(16,185,129,0.4); }
-    .hero { background:radial-gradient(circle at top right,#0e4f3f 0%,var(--bg-dark) 55%,var(--bg-darker) 100%); color:#fff; padding:34px 16px 42px; text-align:center; }
-    .hero-inner { max-width:860px; margin:0 auto; }
-    .pill-tag { display:inline-block; background:rgba(251,191,36,0.16); color:var(--accent-gold); border:1px solid rgba(251,191,36,0.38); padding:5px 14px; border-radius:999px; font-size:13px; font-weight:700; margin-bottom:12px; }
-    .hero h1 { font-size:clamp(25px,5vw,38px); font-weight:900; line-height:1.3; margin-bottom:10px; }
-    .hero h1 span { color:#34d399; }
-    .hero p { color:var(--text-muted); font-size:15px; max-width:650px; margin:0 auto; }
-    main { max-width:920px; margin:-20px auto 0; padding:0 16px; }
-    .card { background:#fff; border-radius:20px; padding:24px; box-shadow:0 10px 30px rgba(15,23,42,0.08); border:1px solid #e2e8f0; }
-    .card-header { border-bottom:1px solid #e2e8f0; padding-bottom:14px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-    .card-header h2 { font-size:21px; font-weight:900; color:var(--bg-dark); }
-    .price-tag { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; padding:6px 14px; border-radius:10px; font-weight:800; font-size:14px; }
-    .calc-box { background:linear-gradient(135deg,#062b22 0%,#0d4638 100%); color:#fff; border-radius:16px; padding:20px; margin-bottom:20px; }
-    .slider-row { margin-bottom:18px; }
-    .slider-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-weight:700; }
-    .slider-val { background:rgba(255,255,255,0.14); padding:3px 12px; border-radius:8px; color:var(--accent-gold); font-weight:800; }
-    input[type="range"] { width:100%; accent-color:var(--whatsapp); cursor:pointer; height:8px; }
-    .estimate-result { background:rgba(0,0,0,0.28); border:1px solid rgba(52,211,153,0.35); border-radius:14px; padding:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    .estimate-price { font-size:28px; font-weight:900; color:#34d399; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:16px; }
-    .form-group { margin-bottom:16px; }
-    label { display:block; font-weight:700; font-size:14px; margin-bottom:6px; color:#1e293b; }
-    input[type="text"], textarea { width:100%; padding:12px 14px; border:1.5px solid #cbd5e1; border-radius:12px; font-family:'Cairo',sans-serif; font-size:15px; background:#f8fafc; }
-    input:focus, textarea:focus { outline:none; border-color:var(--primary); background:#fff; }
-    textarea { min-height:92px; resize:vertical; }
-    .photo-alert { background:#fffbeb; border:1.5px dashed #f59e0b; border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:14px; font-weight:700; color:#92400e; }
-    .btn-submit { width:100%; background:var(--whatsapp); color:#032112; border:none; border-radius:14px; padding:16px 20px; font-family:'Cairo',sans-serif; font-size:17px; font-weight:900; cursor:pointer; box-shadow:0 10px 22px rgba(37,211,102,0.32); transition:0.2s; }
-    .btn-submit:hover { background:var(--whatsapp-dark); transform:translateY(-2px); }
-    .bottom-bar { position:fixed; bottom:0; left:0; right:0; background:var(--bg-darker); border-top:1px solid var(--border-glass); padding:10px 16px; z-index:1000; display:flex; justify-content:center; gap:12px; }
-    .bottom-bar a { flex:1; max-width:240px; text-align:center; text-decoration:none; padding:11px 14px; border-radius:12px; font-weight:800; font-size:15px; }
-    .btn-wa-fixed { background:var(--whatsapp); color:#032112; }
-    .btn-call-fixed { background:rgba(255,255,255,0.12); color:#fff; border:1px solid var(--border-glass); }
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --white: #ffffff;
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 82px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 2px solid var(--orange);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span {
+      background: var(--orange);
+      color: var(--white);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .top-btn {
+      background: var(--orange);
+      color: var(--white);
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .pages-bar {
+      background: var(--navy-2);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pages-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+    }
+    .pages-inner a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      white-space: nowrap;
+    }
+    .pages-inner a.active, .pages-inner a:hover {
+      background: var(--orange);
+      color: var(--white);
+      border-color: var(--orange);
+    }
+    .hero {
+      background: linear-gradient(160deg, var(--navy) 0%, #172554 100%);
+      color: var(--white);
+      padding: 28px 16px 38px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .hero-top { text-align: center; margin-bottom: 20px; }
+    .hero-top h1 {
+      font-size: clamp(24px, 5vw, 35px);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .hero-top h1 span { color: var(--orange); }
+    .hero-top p { color: #cbd5e1; font-size: 15px; max-width: 620px; margin: 0 auto; }
+
+    .calc-box {
+      background: var(--white);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.25);
+      border-top: 4px solid var(--orange);
+    }
+    .calc-box h2 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--text);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--orange);
+      background: var(--white);
+    }
+    .fragile-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .fragile-check input { width: 18px; height: 18px; accent-color: var(--orange); }
+    .fragile-check span { font-size: 14px; font-weight: 700; color: #9a3412; }
+
+    .total-bar {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .total-bar small { color: #cbd5e1; font-size: 12px; display: block; }
+    .total-amount { font-size: 23px; font-weight: 900; color: var(--orange); }
+
+    .btn-send {
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-send:hover { background: var(--orange-dark); }
+
+    section.sec { padding: 36px 16px; }
+    .sec-title {
+      text-align: center;
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .sec-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .step-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .faq-wrap { max-width: 760px; margin: 0 auto; }
+    details.faq {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+    details.faq summary { font-weight: 800; color: var(--navy); cursor: pointer; list-style: none; }
+    details.faq p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 13px;
+    }
+    footer a { color: var(--orange); text-decoration: none; font-weight: 700; }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      border-top: 2px solid var(--orange);
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .bottom-bar a {
+      flex: 1;
+      max-width: 220px;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .bb-wa { background: var(--orange); color: var(--white); }
+    .bb-call { background: var(--navy-2); color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
   </style>
 </head>
 <body>
-  <div class="top-bar">فدي للنقليات بالرياض 🚚 | ونيت نقل أغراض يبدأ من <span>50 ريال</span> حسب المسافة والحمولة</div>
+
   <header>
-    <div class="nav-container">
-      <a href="index.html" class="brand"><span class="brand-badge">فدي</span><span class="brand-title">فدي للنقليات</span></a>
-      <a href="https://wa.me/966530395663" onclick="return gtag_report_conversion('https://wa.me/966530395663');" class="nav-cta">💬 واتساب: 0530395663</a>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand"><span>فدي</span> فدي للنقليات</a>
+      <a href="#" id="top-wa" class="top-btn">واتساب: <span class="js-phone">0530395663</span></a>
     </div>
-    <nav class="tabs-wrapper">
-      <div class="tabs-bar">
-        <a href="index.html" class="tab-link active">🛻 ونيت نقل أغراض (من 50 ريال)</a>
-        <a href="dyna.html" class="tab-link">🚛 دينا نقل عفش الرياض</a>
-        <a href="lebanon.html" class="tab-link">🇱🇧 الشحن إلى لبنان</a>
-        <a href="palestine.html" class="tab-link">🇵🇸 الشحن إلى فلسطين</a>
-        <a href="jordan.html" class="tab-link">🇯🇴 الشحن إلى الأردن</a>
-        <a href="used.html" class="tab-link">🛋️ شراء الأثاث المستعمل</a>
+    <nav class="pages-bar" aria-label="صفحات الخدمات">
+      <div class="pages-inner">
+        <a href="index.html" class="active">الونيت ونقل الأغراض</a>
+        <a href="domestic.html">الشحن الداخلي</a>
+        <a href="uae.html">الشحن إلى الإمارات</a>
+        <a href="qatar.html">الشحن إلى قطر</a>
+        <a href="jordan.html">الشحن إلى الأردن</a>
+        <a href="lebanon.html">الشحن إلى لبنان</a>
+        <a href="parcels.html">توصيل الطرود للشركات</a>
       </div>
     </nav>
   </header>
 
   <section class="hero">
-    <div class="hero-inner">
-      <span class="pill-tag">⚡ وصول فوري لأي حي في الرياض</span>
-      <h1>ونيت نقل أغراض وبضائع <span>يبدأ من 50 ريال</span></h1>
-      <p>حدد المسافة التقريبية ووزن الحمولة بالكيلو، وأرسل بياناتك وصور الأغراض على واتساب لنؤكد لك السعر النهائي فوراً.</p>
-    </div>
-  </section>
-
-  <main>
-    <div class="card">
-      <div class="card-header">
-        <h2>🛻 حاسبة وطلب ونيت نقل أغراض</h2>
-        <span class="price-tag">يبدأ من 50 ريال حسب المسافة والحمولة</span>
+    <div class="container">
+      <div class="hero-top">
+        <h1>خدمة الونيت <span>ونقل الأغراض</span></h1>
+        <p>صفحة مخصصة لطلبات الونيت ونقل الأغراض والأثاث، مع حاسبة المشوار وإرسال تفاصيل الطلب كاملة عبر واتساب.</p>
       </div>
 
       <div class="calc-box">
-        <div class="slider-row">
-          <div class="slider-header">
-            <span>📍 المسافة التقريبية بين الحيين (كم):</span>
-            <span class="slider-val"><span id="dist-val">5</span> كم</span>
-          </div>
-          <input type="range" id="wanet-dist" min="2" max="60" value="5" oninput="calcWanet()" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-header">
-            <span>⚖️ وزن الحمولة التقريبي (كيلو):</span>
-            <span class="slider-val"><span id="weight-val">100</span> كيلو</span>
-          </div>
-          <input type="range" id="wanet-weight" min="50" max="1200" step="50" value="100" oninput="calcWanet()" />
-        </div>
-        <div class="estimate-result">
+        <h2>حاسبة مشوار الونيت ونقل الأغراض</h2>
+
+        <div class="grid-2">
           <div>
-            <div style="font-size:13px; color:#cbd5e1;">السعر التقديري المبدئي للمشوار:</div>
-            <div style="font-size:12px; color:#fbbf24;">* السعر النهائي يُعتمد فور إرسال صور الأغراض على واتساب</div>
+            <label for="pickup">موقع التحميل</label>
+            <input type="text" id="pickup" placeholder="مثال: الرياض - حي العريجاء" />
           </div>
-          <div class="estimate-price"><span id="wanet-price">50</span> ريال</div>
+          <div>
+            <label for="dropoff">موقع التنزيل</label>
+            <input type="text" id="dropoff" placeholder="مثال: الرياض - حي النرجس" />
+          </div>
         </div>
-      </div>
 
-      <div class="grid-2">
-        <div class="form-group">
-          <label>من حي (نقطة التحميل بالرياض):</label>
-          <input type="text" id="wanet-from" placeholder="مثال: حي السويدي / النرجس / العليا" />
+        <div class="grid-3">
+          <div>
+            <label for="distance">المسافة (كم)</label>
+            <input type="number" id="distance" min="0" value="10" oninput="renderPrice()" />
+          </div>
+          <div>
+            <label for="vehicle">نوع المركبة</label>
+            <select id="vehicle" onchange="renderPrice()">
+              <option value="wanet_small">ونيت صغير</option>
+              <option value="wanet_large">ونيت كبير</option>
+              <option value="dyna">دينا</option>
+              <option value="closed_truck">نقل مغلق</option>
+            </select>
+          </div>
+          <div>
+            <label for="workers">عدد العمال</label>
+            <select id="workers" onchange="renderPrice()">
+              <option value="0">0 عمال</option>
+              <option value="1">1 عامل</option>
+              <option value="2">2 عمال</option>
+              <option value="3">3 عمال</option>
+              <option value="4">4 عمال</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group">
-          <label>إلى حي (نقطة التنزيل بالرياض):</label>
-          <input type="text" id="wanet-to" placeholder="مثال: حي الملقا / الياسمين / الشفا" />
+
+        <div class="grid-2">
+          <div>
+            <label for="cargo-type">نوع الحمولة</label>
+            <input type="text" id="cargo-type" placeholder="مثال: أثاث، أجهزة، كراتين، بضاعة..." />
+          </div>
+          <div>
+            <label for="cargo-size">حجم الحمولة</label>
+            <select id="cargo-size">
+              <option value="صغير">صغير</option>
+              <option value="متوسط">متوسط</option>
+              <option value="كبير">كبير</option>
+            </select>
+          </div>
         </div>
+
+        <label class="fragile-check" for="fragile">
+          <input type="checkbox" id="fragile" />
+          <span>توجد أغراض قابلة للكسر</span>
+        </label>
+
+        <div class="total-bar">
+          <div>
+            <div style="font-size:13px; font-weight:700;">قيمة المشوار التقديرية</div>
+            <small>أجرة أساسية + (المسافة × سعر الكيلو) + أجرة العمال</small>
+          </div>
+          <div class="total-amount" id="price-out">اطلب عرض سعر</div>
+        </div>
+
+        <button type="button" class="btn-send" onclick="submitWanet()">اطلب عبر واتساب</button>
       </div>
-
-      <div class="form-group">
-        <label>تفاصيل الأغراض المطلوب نقلها:</label>
-        <textarea id="wanet-details" placeholder="اكتب الأغراض هنا (مثال: ثلاجة + غسالة + كراتين + ألواح ديكور...)"></textarea>
-      </div>
-
-      <div class="photo-alert">📸 أرسل صور الأغراض بعد الانتقال للواتساب وسنرسل لك السعر النهائي فوراً.</div>
-
-      <button class="btn-submit" onclick="sendWanet()">📲 أرسل البيانات وصور الأغراض واتساب</button>
     </div>
-  </main>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <h2 class="sec-title">نطاق نقل الأغراض والأثاث</h2>
+      <p class="sec-sub">اختيار المركبة المناسبة لطبيعة وحجم الأغراض المنقولة</p>
+      <div class="cards-3">
+        <div class="card">
+          <h3>نقل الأغراض اليومية</h3>
+          <p>نقل الكراتين، الأجهزة المنزلية، والقطع المفردة باستخدام ونيت صغير أو ونيت كبير.</p>
+        </div>
+        <div class="card">
+          <h3>نقل الأثاث والعفش</h3>
+          <p>نقل غرف النوم والمجالس والمطابخ عبر الدينا أو النقل المغلق حسب حجم العفش.</p>
+        </div>
+        <div class="card">
+          <h3>التحميل والتنزيل بالعمال</h3>
+          <p>إمكانية تحديد عدد العمال المطلوبين للمساعدة في التحميل والتنزيل عند الطلب.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:#ffffff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2 class="sec-title">خطوات طلب الونيت</h2>
+      <p class="sec-sub">خطوات بسيطة لإرسال تفاصيل مشوارك</p>
+      <div class="cards-3">
+        <div class="card">
+          <span class="step-badge">1</span>
+          <h3>إدخال بيانات المشوار</h3>
+          <p>اكتب موقع التحميل والتنزيل واختر المسافة ونوع المركبة والحمولة وعدد العمال.</p>
+        </div>
+        <div class="card">
+          <span class="step-badge">2</span>
+          <h3>إرسال الطلب عبر واتساب</h3>
+          <p>اضغط على زر "اطلب عبر واتساب" لإرسال ملخص الطلب كاملاً إلى رقم التواصل.</p>
+        </div>
+        <div class="card">
+          <span class="step-badge">3</span>
+          <h3>إرفاق الصور والتأكيد</h3>
+          <p>أرسل صور الأغراض إن وجدت لتأكيد التسعير وموعد التنفيذ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <h2 class="sec-title">الأسئلة الشائعة حول خدمة الونيت</h2>
+      <p class="sec-sub">أسئلة متكررة خاصة بنقل الأغراض والونيت</p>
+      <div class="faq-wrap">
+        <details class="faq">
+          <summary>متى يظهر السعر في الحاسبة ومتى يظهر "اطلب عرض سعر"؟</summary>
+          <p>عند إدخال الأسعار في ملف config.js يتم حساب السعر تلقائياً، وإذا لم يُحدد سعر للمركبة أو العمال تظهر عبارة "اطلب عرض سعر".</p>
+        </details>
+        <details class="faq">
+          <summary>كيف أبلغ عن وجود أغراض قابلة للكسر؟</summary>
+          <p>فعّل خيار "توجد أغراض قابلة للكسر" في الحاسبة وسيُدرج التنبيه تلقائياً في رسالة الواتساب.</p>
+        </details>
+        <details class="faq">
+          <summary>أين أجد صفحات الشحن بين المدن والدول؟</summary>
+          <p>كل خدمة شحن لها صفحة مستقلة في الشريط العلوي (الشحن الداخلي، الإمارات، قطر، الأردن، لبنان، وتوصيل الطرود للشركات).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong id="ft-brand">فدي للنقليات</strong> | <a href="domestic.html">الشحن الداخلي</a> · <a href="parcels.html">توصيل الطرود للشركات</a></p>
+  </footer>
 
   <div class="bottom-bar">
-    <a href="https://wa.me/966530395663" onclick="return gtag_report_conversion('https://wa.me/966530395663');" class="btn-wa-fixed">💬 واتساب مباشر</a>
-    <a href="tel:0530395663" onclick="return gtag_report_conversion('tel:0530395663');" class="btn-call-fixed">📞 اتصال: 0530395663</a>
+    <a href="#" id="bb-wa" class="bb-wa">واتساب مباشر</a>
+    <a href="#" id="bb-call" class="bb-call">اتصال: <span class="js-phone">0530395663</span></a>
   </div>
 
+  <script src="config.js"></script>
   <script>
+    (function initWanetPage() {
+      const waBase = `https://wa.me/${SITE_CONFIG.whatsapp}`;
+      const telBase = `tel:${SITE_CONFIG.phone}`;
+      document.querySelectorAll('.js-phone').forEach(el => el.textContent = SITE_CONFIG.phone);
+      document.getElementById('ft-brand').textContent = SITE_CONFIG.brandName;
+
+      const topWa = document.getElementById('top-wa');
+      topWa.href = waBase;
+      topWa.onclick = () => gtag_report_conversion(waBase);
+
+      const bbWa = document.getElementById('bb-wa');
+      bbWa.href = waBase;
+      bbWa.onclick = () => gtag_report_conversion(waBase);
+
+      const bbCall = document.getElementById('bb-call');
+      bbCall.href = telBase;
+      bbCall.onclick = () => gtag_report_conversion(telBase);
+
+      renderPrice();
+    })();
+
     function calcWanet() {
-      const dist = parseInt(document.getElementById('wanet-dist').value, 10);
-      const weight = parseInt(document.getElementById('wanet-weight').value, 10);
-      document.getElementById('dist-val').textContent = dist;
-      document.getElementById('weight-val').textContent = weight;
-      let price = 50;
-      if (dist > 5) price += Math.round((dist - 5) * 2.5);
-      if (weight > 150) price += Math.round(((weight - 150) / 100) * 10);
-      document.getElementById('wanet-price').textContent = price;
+      const key = document.getElementById('vehicle').value;
+      const dist = Math.max(0, parseFloat(document.getElementById('distance').value) || 0);
+      const workers = parseInt(document.getElementById('workers').value, 10) || 0;
+      const v = SITE_CONFIG.vehicles[key];
+      if (!v || v.basePrice === null || v.perKm === null) return null;
+      if (workers > 0 && SITE_CONFIG.workerFee === null) return null;
+      const wCost = workers > 0 ? workers * SITE_CONFIG.workerFee : 0;
+      return Math.round(v.basePrice + (dist * v.perKm) + wCost);
     }
 
-    function sendWanet() {
-      const dist = document.getElementById('dist-val').textContent;
-      const weight = document.getElementById('weight-val').textContent;
-      const est = document.getElementById('wanet-price').textContent;
-      const from = document.getElementById('wanet-from').value.trim() || "غير محدد";
-      const to = document.getElementById('wanet-to').value.trim() || "غير محدد";
-      const details = document.getElementById('wanet-details').value.trim() || "سأرسل الصور الآن";
-      const msg = `السلام عليكم فدي للنقليات، أرغب بطلب *ونيت نقل أغراض بالرياض*:\n• من حي: ${from}\n• إلى حي: ${to}\n• المسافة التقريبية: ${dist} كم\n• الوزن التقريبي: ${weight} كيلو\n• التسعير المبدئي: ${est} ريال\n• تفاصيل الأغراض: ${details}\n📸 أرسل صور الأغراض الآن لتأكيد السعر.`;
-      const waUrl = `https://wa.me/966530395663?text=${encodeURIComponent(msg)}`;
-      gtag_report_conversion(waUrl);
+    function renderPrice() {
+      const total = calcWanet();
+      const out = document.getElementById('price-out');
+      out.textContent = total === null ? "اطلب عرض سعر" : `${total} ${SITE_CONFIG.currency}`;
+    }
+
+    function submitWanet() {
+      const pickup = document.getElementById('pickup').value.trim() || "غير محدد";
+      const dropoff = document.getElementById('dropoff').value.trim() || "غير محدد";
+      const dist = document.getElementById('distance').value || "0";
+      const key = document.getElementById('vehicle').value;
+      const vehicleLabel = SITE_CONFIG.vehicles[key].label;
+      const cargoType = document.getElementById('cargo-type').value.trim() || "غير محدد";
+      const cargoSize = document.getElementById('cargo-size').value;
+      const workers = document.getElementById('workers').value;
+      const fragile = document.getElementById('fragile').checked ? "نعم" : "لا";
+      const total = calcWanet();
+      const priceStr = total === null ? "اطلب عرض سعر" : `${total} ${SITE_CONFIG.currency}`;
+
+      const text =
+`السلام عليكم ${SITE_CONFIG.brandName}، طلب خدمة ونيت ونقل أغراض:
+• موقع التحميل: ${pickup}
+• موقع التنزيل: ${dropoff}
+• المسافة: ${dist} كم
+• نوع المركبة: ${vehicleLabel}
+• نوع الحمولة: ${cargoType}
+• حجم الحمولة: ${cargoSize}
+• عدد العمال: ${workers}
+• أغراض قابلة للكسر: ${fragile}
+• التقدير: ${priceStr}`;
+
+      const url = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+      gtag_report_conversion(url);
     }
   </script>
 </body>
