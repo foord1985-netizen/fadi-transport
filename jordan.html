@@ -32,7 +32,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الشحن من السعودية إلى الأردن | فدي للنقليات</title>
-  <meta name="description" content="نموذج طلب شحن من السعودية إلى الأردن (عمّان، إربد، الزرقاء، العقبة) مع معلومات الأوراق المطلوبة والجمارك والممنوعات." />
+  <meta name="description" content="نموذج طلب شحن من السعودية إلى الأردن مع معلومات الأوراق المطلوبة والجمارك والممنوعات وإرسال الطلب عبر واتساب." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -53,47 +53,245 @@
   </script>
 
   <style>
-    :root { --navy:#0f172a; --navy-2:#1e293b; --white:#fff; --bg:#f8fafc; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --orange:#f97316; --orange-dark:#ea580c; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding-bottom:82px; }
-    header { position:sticky; top:0; z-index:1000; background:var(--navy); color:var(--white); border-bottom:2px solid var(--orange); }
-    .nav-wrap { max-width:1120px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    .brand { color:var(--white); text-decoration:none; font-weight:900; font-size:19px; display:flex; align-items:center; gap:8px; }
-    .brand span { background:var(--orange); color:var(--white); padding:2px 10px; border-radius:8px; font-size:14px; }
-    .top-btn { background:var(--orange); color:var(--white); text-decoration:none; padding:8px 15px; border-radius:999px; font-weight:800; font-size:13px; }
-    .pages-bar { background:var(--navy-2); overflow-x:auto; -webkit-overflow-scrolling:touch; }
-    .pages-inner { max-width:1120px; margin:0 auto; padding:8px 16px; display:flex; gap:8px; min-width:max-content; }
-    .pages-inner a { color:#e2e8f0; text-decoration:none; font-size:13px; font-weight:700; padding:6px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.12); white-space:nowrap; }
-    .pages-inner a.active, .pages-inner a:hover { background:var(--orange); color:var(--white); border-color:var(--orange); }
-    .hero { background:linear-gradient(160deg,var(--navy) 0%,#172554 100%); color:var(--white); padding:28px 16px 38px; }
-    .container { max-width:960px; margin:0 auto; }
-    .hero-top { text-align:center; margin-bottom:20px; }
-    .hero-top h1 { font-size:clamp(24px,5vw,34px); font-weight:900; margin-bottom:8px; }
-    .hero-top h1 span { color:var(--orange); }
-    .hero-top p { color:#cbd5e1; font-size:15px; max-width:640px; margin:0 auto; }
-    .form-box { background:var(--white); color:var(--text); border-radius:18px; padding:22px; box-shadow:0 18px 36px rgba(0,0,0,0.25); border-top:4px solid var(--orange); }
-    .form-box h2 { font-size:18px; font-weight:900; color:var(--navy); margin-bottom:14px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
-    label { display:block; font-size:13px; font-weight:800; color:var(--navy); margin-bottom:5px; }
-    input, select { width:100%; padding:11px 12px; border:1.5px solid #cbd5e1; border-radius:10px; font-family:'Cairo',sans-serif; font-size:14px; background:#f8fafc; color:var(--text); }
-    input:focus, select:focus { outline:none; border-color:var(--orange); background:var(--white); }
-    .btn-send { width:100%; background:var(--orange); color:var(--white); border:none; border-radius:12px; padding:15px; font-family:'Cairo',sans-serif; font-size:16px; font-weight:900; cursor:pointer; }
-    .btn-send:hover { background:var(--orange-dark); }
-    section.sec { padding:34px 16px; }
-    .cards-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-    .card { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:18px; }
-    .card h3 { font-size:16px; font-weight:800; color:var(--navy); margin-bottom:8px; }
-    .card ul { padding-right:18px; font-size:14px; color:var(--muted); }
-    .card li { margin-bottom:6px; }
-    footer { background:var(--navy); color:#cbd5e1; text-align:center; padding:20px 16px; font-size:13px; }
-    footer a { color:var(--orange); text-decoration:none; font-weight:700; }
-    .bottom-bar { position:fixed; bottom:0; left:0; right:0; background:var(--navy); border-top:2px solid var(--orange); padding:10px 14px; display:flex; gap:10px; justify-content:center; z-index:1000; }
-    .bottom-bar a { flex:1; max-width:220px; text-align:center; text-decoration:none; padding:11px; border-radius:10px; font-weight:800; font-size:14px; }
-    .bb-wa { background:var(--orange); color:var(--white); }
-    .bb-call { background:var(--navy-2); color:var(--white); border:1px solid rgba(255,255,255,0.2); }
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --white: #ffffff;
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 2px solid var(--orange);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span {
+      background: var(--orange);
+      color: var(--white);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .top-btn {
+      background: var(--orange);
+      color: var(--white);
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .pages-bar {
+      background: var(--navy-2);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pages-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+    }
+    .pages-inner a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      white-space: nowrap;
+    }
+    .pages-inner a.active, .pages-inner a:hover {
+      background: var(--orange);
+      color: var(--white);
+      border-color: var(--orange);
+    }
+    .hero {
+      background: linear-gradient(160deg, var(--navy) 0%, #172554 100%);
+      color: var(--white);
+      padding: 28px 16px 38px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .hero-top { text-align: center; margin-bottom: 20px; }
+    .hero-top h1 {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .hero-top h1 span { color: var(--orange); }
+    .hero-top p {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .form-box {
+      background: var(--white);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.25);
+      border-top: 4px solid var(--orange);
+    }
+    .form-box h2 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--text);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--orange);
+      background: var(--white);
+    }
+    .price-note {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .btn-send {
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-send:hover { background: var(--orange-dark); }
+    section.sec { padding: 34px 16px; }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .card ul {
+      padding-right: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .card li { margin-bottom: 6px; }
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 13px;
+    }
+    footer a {
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      border-top: 2px solid var(--orange);
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .bottom-bar a {
+      flex: 1;
+      max-width: 220px;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .bb-wa { background: var(--orange); color: var(--white); }
+    .bb-call { background: var(--navy-2); color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
   </style>
 </head>
 <body>
+
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="brand"><span>فدي</span> فدي للنقليات</a>
@@ -102,4 +300,172 @@
     <nav class="pages-bar" aria-label="صفحات الخدمات">
       <div class="pages-inner">
         <a href="index.html">الونيت ونقل الأغراض</a>
-        <a href="domestic.html">الش
+        <a href="domestic.html">الشحن الداخلي</a>
+        <a href="uae.html">الشحن إلى الإمارات</a>
+        <a href="qatar.html">الشحن إلى قطر</a>
+        <a href="jordan.html" class="active">الشحن إلى الأردن</a>
+        <a href="lebanon.html">الشحن إلى لبنان</a>
+        <a href="parcels.html">توصيل الطرود للشركات</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <h1>الشحن من السعودية <span>إلى الأردن</span></h1>
+        <p>أرسل بيانات الشحنة وحالة الخروج النهائي إن وجدت وسيتم تأكيد طريقة الشحن ومقدم الخدمة المتاح وعرض السعر عبر واتساب.</p>
+      </div>
+
+      <div class="form-box">
+        <h2>نموذج طلب شحن إلى الأردن</h2>
+
+        <div class="grid-2">
+          <div>
+            <label for="city">المدينة (الإرسال والاستلام في الأردن)</label>
+            <input type="text" id="city" placeholder="مثال: الرياض إلى عمّان / إربد / الزرقاء" />
+          </div>
+          <div>
+            <label for="weight">الوزن التقريبي (كجم)</label>
+            <input type="text" id="weight" placeholder="مثال: 60 كجم أو غير محدد" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="dims">الأبعاد التقريبية</label>
+            <input type="text" id="dims" placeholder="مثال: 80×60×60 سم أو عدد الطرود" />
+          </div>
+          <div>
+            <label for="type">نوع الشحنة</label>
+            <select id="type">
+              <option value="عفش وأثاث منزلي">عفش وأثاث منزلي</option>
+              <option value="أغراض شخصية وكراتين">أغراض شخصية وكراتين</option>
+              <option value="بضائع تجارية">بضائع تجارية</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="exit">هل يوجد خروج نهائي؟</label>
+            <select id="exit">
+              <option value="لا / غير محدد">لا / غير محدد</option>
+              <option value="نعم يوجد خروج نهائي">نعم يوجد خروج نهائي</option>
+            </select>
+          </div>
+          <div>
+            <label for="phone">رقم الجوال للتواصل</label>
+            <input type="tel" id="phone" placeholder="05XXXXXXXX" />
+          </div>
+        </div>
+
+        <div class="price-note" id="jordan-price-box">السعر: اطلب عرض سعر</div>
+
+        <button type="button" class="btn-send" onclick="sendJordanOrder()">اطلب عرض سعر عبر واتساب</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="cards-3">
+        <div class="card">
+          <h3>الأوراق المطلوبة عادةً</h3>
+          <ul>
+            <li>صورة الهوية أو جواز السفر للمرسل والمستلم.</li>
+            <li>مستندات الخروج النهائي في حال شحن العفش الشخصي للعودة.</li>
+            <li>قائمة تعبئة (Packing List) واضحة بالمحتويات.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>الجمارك وطريقة الشحن</h3>
+          <ul>
+            <li>تخضع الشحنات لإجراءات التفتيش والتخليص الجمركي لدى الجهات المختصة.</li>
+            <li>يُؤكد نوع الشحن المتاح ومقدم الخدمة بعد مراجعة تفاصيل الطلب.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>ممنوعات الشحن الشائعة</h3>
+          <ul>
+            <li>المواد القابلة للاشتعال والمواد الكيميائية والغازات.</li>
+            <li>الأصناف المقيدة جمركياً دون تصاريح رسمية.</li>
+            <li>الأموال النقدية والمقتنيات الثمينة غير المصرح بها.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong id="ft-brand">فدي للنقليات</strong> | <a href="index.html">الونيت ونقل الأغراض</a> · <a href="lebanon.html">الشحن إلى لبنان</a></p>
+  </footer>
+
+  <div class="bottom-bar">
+    <a href="#" id="bb-wa" class="bb-wa">واتساب مباشر</a>
+    <a href="#" id="bb-call" class="bb-call">اتصال: <span class="js-phone">0530395663</span></a>
+  </div>
+
+  <script>
+    const PAGE_CONFIG = {
+      brandName: "فدي للنقليات",
+      phone: "0530395663",
+      whatsapp: "966530395663",
+      currency: "ريال",
+      fixedPrice: null // ضع رقماً هنا إذا أردت سعراً ثابتاً، أو اتركه null لعرض "اطلب عرض سعر"
+    };
+
+    (function () {
+      const waBase = "https://wa.me/" + PAGE_CONFIG.whatsapp;
+      const telBase = "tel:" + PAGE_CONFIG.phone;
+
+      document.querySelectorAll(".js-phone").forEach(function (el) {
+        el.textContent = PAGE_CONFIG.phone;
+      });
+      document.getElementById("ft-brand").textContent = PAGE_CONFIG.brandName;
+
+      const priceLabel = PAGE_CONFIG.fixedPrice === null
+        ? "اطلب عرض سعر"
+        : PAGE_CONFIG.fixedPrice + " " + PAGE_CONFIG.currency;
+      document.getElementById("jordan-price-box").textContent = "السعر: " + priceLabel;
+
+      const topWa = document.getElementById("top-wa");
+      topWa.href = waBase;
+      topWa.onclick = function () { return gtag_report_conversion(waBase); };
+
+      const bbWa = document.getElementById("bb-wa");
+      bbWa.href = waBase;
+      bbWa.onclick = function () { return gtag_report_conversion(waBase); };
+
+      const bbCall = document.getElementById("bb-call");
+      bbCall.href = telBase;
+      bbCall.onclick = function () { return gtag_report_conversion(telBase); };
+    })();
+
+    function sendJordanOrder() {
+      const city = document.getElementById("city").value.trim() || "غير محدد";
+      const weight = document.getElementById("weight").value.trim() || "غير محدد";
+      const dims = document.getElementById("dims").value.trim() || "غير محددة";
+      const type = document.getElementById("type").value;
+      const exitStatus = document.getElementById("exit").value;
+      const phone = document.getElementById("phone").value.trim() || "غير محدد";
+      const priceText = PAGE_CONFIG.fixedPrice === null
+        ? "اطلب عرض سعر"
+        : PAGE_CONFIG.fixedPrice + " " + PAGE_CONFIG.currency;
+
+      const msg =
+        "السلام عليكم " + PAGE_CONFIG.brandName + "، طلب *شحن إلى الأردن*:\n" +
+        "• المدينة: " + city + "\n" +
+        "• الوزن التقريبي: " + weight + "\n" +
+        "• الأبعاد: " + dims + "\n" +
+        "• نوع الشحنة: " + type + "\n" +
+        "• الخروج النهائي: " + exitStatus + "\n" +
+        "• رقم الجوال: " + phone + "\n" +
+        "• السعر: " + priceText;
+
+      const waUrl = "https://wa.me/" + PAGE_CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+      gtag_report_conversion(waUrl);
+    }
+  </script>
+</body>
+</html>
