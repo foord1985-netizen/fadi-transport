@@ -487,6 +487,22 @@
       }).catch(() => {});
     }
 
+    function xhrUploadToSupabase(url, headers, blob) {
+      return new Promise((resolve) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', url, true);
+        xhr.timeout = 12000;
+        Object.entries(headers).forEach(([k, v]) => xhr.setRequestHeader(k, v));
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) resolve({ ok: true });
+          else resolve({ ok: false, err: `HTTP ${xhr.status} ${(xhr.responseText || '').slice(0, 60)}` });
+        };
+        xhr.onerror = () => resolve({ ok: false, err: 'xhr_network_error' });
+        xhr.ontimeout = () => resolve({ ok: false, err: 'xhr_timeout' });
+        xhr.send(blob);
+      });
+    }
+
     async function uploadAndSendInBackground(photos, clientPhone, basePayload) {
       const safePhone = (clientPhone || 'client').replace(/\D/g, '');
       const stamp = Date.now();
@@ -498,27 +514,23 @@
         if (!item.file) continue;
         const ext = (item.name.split('.').pop() || 'jpg').toLowerCase();
         const path = `${safePhone}/${stamp}_${i + 1}.${ext}`;
+        const url = `${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${path}`;
 
-        try {
-          const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${path}`, {
-            method: 'POST',
-            headers: {
-              'apikey': SUPABASE_KEY,
-              'Authorization': 'Bearer ' + SUPABASE_KEY,
-              'Content-Type': item.file.type || 'image/jpeg',
-              'x-upsert': 'false'
-            },
-            body: item.file
-          });
+        const r = await xhrUploadToSupabase(
+          url,
+          {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY,
+            'Content-Type': item.file.type || 'image/jpeg',
+            'x-upsert': 'false'
+          },
+          item.file
+        );
 
-          if (res.ok) {
-            urls.push(`${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`);
-          } else {
-            const txt = await res.text().catch(() => '');
-            errs.push(`#${i + 1}: HTTP ${res.status} ${txt.slice(0, 80)}`);
-          }
-        } catch (e) {
-          errs.push(`#${i + 1}: ${e?.message || 'failed_to_fetch'}`);
+        if (r.ok) {
+          urls.push(`${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`);
+        } else {
+          errs.push(`#${i + 1}: ${r.err}`);
         }
       }
 
