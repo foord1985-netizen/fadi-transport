@@ -78,9 +78,7 @@
     }
 
     .hero {
-      background:
-        linear-gradient(90deg, rgba(10,22,42,0.95) 0%, rgba(10,22,42,0.82) 60%, rgba(10,22,42,0.45) 100%),
-        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      background: linear-gradient(90deg, rgba(10,22,42,0.96) 0%, rgba(14,30,54,0.88) 100%);
       color: var(--white);
       padding: 36px 16px;
     }
@@ -118,7 +116,7 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
-      background: #e2e8f0;
+      background: #f8fafc;
       display: block;
     }
     .product-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
@@ -380,7 +378,18 @@
     const DELIVERY_FEE = 30;
     const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
 
-    // قائمة المنتجات — أرسل أي منتج جديد وسنضيفه هنا مباشرة
+    function makeSvgDataUrl(bg, accent, label, sub) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+        <rect width="600" height="450" fill="${bg}"/>
+        <rect x="170" y="90" width="260" height="190" rx="18" fill="#ffffff" stroke="${accent}" stroke-width="6"/>
+        <path d="M170 155 L430 155" stroke="${accent}" stroke-width="4" stroke-dasharray="10 8"/>
+        <rect x="255" y="132" width="90" height="44" rx="8" fill="${accent}"/>
+        <text x="300" y="335" text-anchor="middle" fill="#0e1e36" font-family="Cairo,sans-serif" font-size="28" font-weight="900">${label}</text>
+        <text x="300" y="376" text-anchor="middle" fill="#475569" font-family="Cairo,sans-serif" font-size="20" font-weight="700">${sub}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
     const PRODUCTS = [
       {
         id: 'boxes-10-pack',
@@ -388,7 +397,7 @@
         price: 110,
         category: 'تغليف ونقل',
         desc: 'كراتين قوية قابلة للطي لتغليف البضائع وتخزين ونقل العفش.',
-        image: 'https://via.placeholder.com/600x450/f8fafc/0e1e36?text=10+Boxes+60x40x35'
+        image: makeSvgDataUrl('#fef3c7', '#d4a84f', 'بكج 10 كراتين', '60×40×35 سم')
       },
       {
         id: 'stretch-wrap-50cm',
@@ -396,7 +405,7 @@
         price: 55,
         category: 'تغليف ونقل',
         desc: 'رول تغليف بلاستيك عرض 50 سم وزن 3 كجم للتغليف المنزلي والأثاث.',
-        image: 'https://via.placeholder.com/600x450/f8fafc/0e1e36?text=Stretch+Wrap+3kg'
+        image: makeSvgDataUrl('#e2e8f0', '#0e1e36', 'رول تغليف بلاستيك', '50 سم × 3 كجم')
       },
       {
         id: 'clear-tape-2pack',
@@ -404,7 +413,7 @@
         price: 15,
         category: 'تغليف ونقل',
         desc: 'شريط لاصق قوي وشفاف لإغلاق صناديق الكرتون والشحن.',
-        image: 'https://via.placeholder.com/600x450/f8fafc/0e1e36?text=2x+Clear+Tape'
+        image: makeSvgDataUrl('#fef9c3', '#b48224', '2 شريط تغليف شفاف', '48 مم × 70 ياردة')
       },
       {
         id: 'bubble-wrap-5m',
@@ -412,7 +421,7 @@
         price: 35,
         category: 'تغليف ونقل',
         desc: 'لفة تغليف بفقاعات هوائية لحماية العفش والأجهزة القابلة للكسر أثناء النقل.',
-        image: 'https://via.placeholder.com/600x450/f8fafc/0e1e36?text=Bubble+Wrap+5m'
+        image: makeSvgDataUrl('#dbeafe', '#0e1e36', 'لفة فقاعات هوائية', '5 متر × 50 سم')
       }
     ];
 
@@ -425,7 +434,7 @@
       const grid = document.getElementById('productsGrid');
       grid.innerHTML = PRODUCTS.map(p => `
         <article class="product-card">
-          <img class="product-img" src="${p.image || 'https://via.placeholder.com/400x300?text=Product'}" alt="${p.name}" loading="lazy" />
+          <img class="product-img" src="${p.image}" alt="${p.name}" loading="lazy" />
           <div class="product-body">
             ${p.category ? `<span class="product-tag">${p.category}</span>` : ''}
             <h3 class="product-title">${p.name}</h3>
