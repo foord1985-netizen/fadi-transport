@@ -255,7 +255,7 @@
       cursor: pointer;
     }
     .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
-    .status-msg { display: none; margin-top: 14px; padding: 13px; border-radius: 10px; font-weight: 800; text-align: center; }
+    .status-msg { display: none; margin-top: 14px; padding: 13px; border-radius: 10px; font-weight: 800; text-align: center; white-space: pre-line; }
     .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
     .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
 
@@ -351,7 +351,7 @@
           <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFiles(this.files)" />
           <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" onchange="handleFiles(this.files)" />
 
-          <div class="photo-hint" data-ar="الحد الأقصى 24 صورة. يتم رفعها تلقائياً لتصل روابطها المباشرة في البريد." data-en="Maximum 24 photos. Direct links are uploaded and included in the email.">الحد الأقصى 24 صورة. يتم رفعها تلقائياً لتصل روابطها المباشرة في البريد.</div>
+          <div class="photo-hint" data-ar="الحد الأقصى 24 صورة. يتم ضغط الصور ورفعها لتصل روابطها المباشرة في البريد." data-en="Maximum 24 photos. Images are compressed and uploaded so direct links arrive in the email.">الحد الأقصى 24 صورة. يتم ضغط الصور ورفعها لتصل روابطها المباشرة في البريد.</div>
           <div class="preview-grid" id="previewGrid"></div>
         </div>
 
@@ -463,16 +463,48 @@
       `).join('');
     }
 
+    async function compressImage(file, maxSide = 1280, quality = 0.78) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            if (width >= height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob((blob) => resolve(blob || file), 'image/jpeg', quality);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          resolve(file);
+        };
+        img.src = objectUrl;
+      });
+    }
+
     async function uploadUsedPhotosToSupabase(clientPhone) {
       const uploadedUrls = [];
+      const errors = [];
       const safePhone = (clientPhone || 'client').replace(/\D/g, '');
       const stamp = Date.now();
 
       for (let i = 0; i < selectedPhotos.length; i++) {
         const item = selectedPhotos[i];
         if (!item.file) continue;
-        const ext = (item.name.split('.').pop() || 'jpg').toLowerCase();
-        const path = `${safePhone}/${stamp}_${i + 1}.${ext}`;
+        const path = `${safePhone}/${stamp}_${i + 1}.jpg`;
+        const bodyBlob = await compressImage(item.file);
 
         try {
           const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${path}`, {
@@ -480,17 +512,23 @@
             headers: {
               'apikey': SUPABASE_KEY,
               'Authorization': 'Bearer ' + SUPABASE_KEY,
-              'Content-Type': item.file.type || 'image/jpeg',
+              'Content-Type': 'image/jpeg',
               'x-upsert': 'true'
             },
-            body: item.file
+            body: bodyBlob
           });
+
           if (res.ok) {
             uploadedUrls.push(`${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`);
+          } else {
+            const errTxt = await res.text().catch(() => '');
+            errors.push(`#${i + 1}: HTTP ${res.status}${errTxt ? ' (' + errTxt.slice(0, 60) + ')' : ''}`);
           }
-        } catch (e) {}
+        } catch (e) {
+          errors.push(`#${i + 1}: network`);
+        }
       }
-      return uploadedUrls;
+      return { uploadedUrls, errors };
     }
 
     function saveToSupabaseFast(row) {
@@ -509,19 +547,16 @@
       } catch (e) {}
     }
 
-    function fireEmailFast(payload) {
-      const bodyStr = JSON.stringify(payload);
+    async function sendEmailConfirmed(payload) {
       try {
-        fetch(EMAIL_ENDPOINT, {
+        const res = await fetch(EMAIL_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: bodyStr,
-          keepalive: true
-        }).catch(() => {});
+          body: JSON.stringify(payload)
+        });
+        return res.ok;
       } catch (e) {
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(EMAIL_ENDPOINT, new Blob([bodyStr], { type: 'application/json' }));
-        }
+        return false;
       }
     }
 
@@ -544,9 +579,11 @@
       status.className = 'status-msg ok';
       status.textContent = lang === 'ar' ? 'جاري رفع الصور وإرسال الطلب...' : 'Uploading photos and submitting...';
 
-      const photoUrls = await uploadUsedPhotosToSupabase(clientPhone);
+      const { uploadedUrls, errors } = await uploadUsedPhotosToSupabase(clientPhone);
       const photoNames = selectedPhotos.map((p, i) => `${i + 1}:${p.name}`).join(' | ');
-      const linksText = photoUrls.length ? photoUrls.join('\n') : (photoNames || 'لم يتم إرفاق صور');
+      const linksText = uploadedUrls.length
+        ? uploadedUrls.join('\n')
+        : (photoNames || 'لم يتم إرفاق صور');
 
       saveToSupabaseFast({
         kind: 'used_furniture',
@@ -555,10 +592,10 @@
         client_phone: clientPhone,
         cargo_desc: notes || 'بدون وصف إضافي',
         grand_total: `${selectedPhotos.length} صورة`,
-        chat_message: linksText
+        chat_message: errors.length ? `${linksText}\n[ERRORS: ${errors.join('; ')}]` : linksText
       });
 
-      fireEmailFast({
+      const emailOk = await sendEmailConfirmed({
         _subject: `أثاث مستعمل - ${usedType} - ${clientName}`,
         _template: 'table',
         _captcha: 'false',
@@ -568,12 +605,21 @@
         'الجوال': clientPhone,
         'الوصف': notes || 'لا يوجد',
         'عدد الصور': `${selectedPhotos.length} / ${MAX_PHOTOS}`,
+        'حالة الرفع': errors.length ? `فشل جزئي: ${errors.join(' | ')}` : `تم رفع ${uploadedUrls.length} صورة`,
         'روابط الصور': linksText
       });
 
-      status.textContent = lang === 'ar'
-        ? `تم إرسال طلبك بنجاح (${photoUrls.length} صورة مرفوعة من أصل ${selectedPhotos.length}).`
-        : `Submitted (${photoUrls.length}/${selectedPhotos.length} photos uploaded).`;
+      if (errors.length) {
+        status.className = 'status-msg err';
+        status.textContent = lang === 'ar'
+          ? `تم إرسال البيانات (${emailOk ? 'وصل البريد' : 'تحقق من البريد'}) لكن تعذّر رفع بعض الصور إلى التخزين:\n${errors.join(' | ')}`
+          : `Data submitted, some photos failed to upload:\n${errors.join(' | ')}`;
+      } else {
+        status.className = 'status-msg ok';
+        status.textContent = lang === 'ar'
+          ? `تم إرسال الطلب ورفع ${uploadedUrls.length} صورة بنجاح.`
+          : `Submitted and uploaded ${uploadedUrls.length} photo(s) successfully.`;
+      }
 
       e.target.reset();
       clearPhotos();
