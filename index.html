@@ -613,7 +613,7 @@
         </div>
       </div>
 
-      <form id="orderForm" onsubmit="submitOrderToEmail(event)">
+      <form id="orderForm" onsubmit="submitOrder(event)">
         <div class="grid-3">
           <div id="distanceFieldWrap">
             <label for="distanceKm">مسافة الطرق (كم)</label>
@@ -734,7 +734,7 @@
       <span>🎧 خدمة العملاء والدردشة</span>
       <button type="button" onclick="toggleChatModal()" aria-label="إغلاق">×</button>
     </div>
-    <form class="chat-body" onsubmit="sendChatToEmail(event)">
+    <form class="chat-body" onsubmit="sendChat(event)">
       <p>اكتب رسالتك وسنرد عليك فوراً.</p>
       <input type="text" id="chatName" placeholder="اسمك" required />
       <input type="tel" id="chatPhone" placeholder="رقم جوالك (05XXXXXXXX)" required />
@@ -745,8 +745,10 @@
   </div>
 
   <script>
+    const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_GZ1mgzvxyw9AgpDYRlhTrQ_ahe-OtxS';
     const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
-    const ORDER_SEQ_KEY = 'fadi_order_seq_v3';
+
     let currentVehicle = 'wanet';
     let boxesCount = 0;
     let acCount = 0;
@@ -770,28 +772,6 @@
       }
     })();
 
-    function readSeq() {
-      let val = 100;
-      try { const ls = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '0', 10); if (ls > val) val = ls; } catch (e) {}
-      try { const ss = parseInt(sessionStorage.getItem(ORDER_SEQ_KEY) || '0', 10); if (ss > val) val = ss; } catch (e) {}
-      try {
-        const wn = parseInt((window.name.match(/fadi_seq=(\d+)/) || [])[1] || '0', 10);
-        if (wn > val) val = wn;
-      } catch (e) {}
-      const match = document.cookie.match(/(?:^|;\s*)fadi_seq_v3=(\d+)/);
-      if (match) { const ck = parseInt(match[1], 10); if (ck > val) val = ck; }
-      return val;
-    }
-
-    function nextHiddenOrderNumber() {
-      const nextNum = Math.max(101, readSeq() + 1);
-      try { localStorage.setItem(ORDER_SEQ_KEY, String(nextNum)); } catch (e) {}
-      try { sessionStorage.setItem(ORDER_SEQ_KEY, String(nextNum)); } catch (e) {}
-      try { window.name = 'fadi_seq=' + nextNum; } catch (e) {}
-      document.cookie = `fadi_seq_v3=${nextNum}; path=/; max-age=31536000; SameSite=Lax`;
-      return nextNum;
-    }
-
     function normalizeSaudiPhone(raw) {
       const digits = (raw || '').replace(/\D/g, '');
       if (/^05\d{8}$/.test(digits)) return digits;
@@ -814,6 +794,22 @@
       status.className = 'phone-status invalid';
       status.textContent = '✗ رقم غير صحيح — يجب أن يبدأ بـ 05 ويتكون من 10 أرقام';
       return false;
+    }
+
+    function saveToSupabaseFast(row) {
+      try {
+        fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify(row),
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {}
     }
 
     function fireEmailFast(payload) {
@@ -879,8 +875,7 @@
     function placeMarker(type, latlng, customLabel) {
       const coordLabel = customLabel || (latlng.lat.toFixed(4) + ', ' + latlng.lng.toFixed(4));
       if (type === 'start') {
-        startLatLng = latlng;
-        startLabel = coordLabel;
+        startLatLng = latlng; startLabel = coordLabel;
         if (startMarker) map.removeLayer(startMarker);
         startMarker = L.marker(latlng, { draggable: true }).addTo(map).bindPopup('التحميل: ' + coordLabel).openPopup();
         document.getElementById('startText').textContent = coordLabel;
@@ -891,8 +886,7 @@
           updateRouteAndDistance();
         });
       } else {
-        endLatLng = latlng;
-        endLabel = coordLabel;
+        endLatLng = latlng; endLabel = coordLabel;
         if (endMarker) map.removeLayer(endMarker);
         endMarker = L.marker(latlng, { draggable: true }).addTo(map).bindPopup('التنزيل: ' + coordLabel).openPopup();
         document.getElementById('endText').textContent = coordLabel;
@@ -1036,16 +1030,30 @@
       document.getElementById('priceBreakdownHint').textContent = hint;
     }
 
-    function submitOrderToEmail(e) {
+    function submitOrder(e) {
       e.preventDefault();
       if (!validateSaudiPhone()) { document.getElementById('clientPhone').focus(); return; }
       const d = getOrderDetails();
-      const orderNum = nextHiddenOrderNumber();
       const status = document.getElementById('statusMsg');
+
+      saveToSupabaseFast({
+        kind: 'order',
+        vehicle_name: d.vehicleName,
+        client_name: d.clientName,
+        client_phone: d.clientPhone,
+        arrival_time: d.arrivalTime,
+        distance_text: currentVehicle === 'wanet' ? (d.km + ' كم') : 'داخل الرياض (رد واحد)',
+        cargo_desc: d.cargoDesc,
+        boxes_summary: d.boxesCount + ' (' + d.boxesPrice + ' ريال)',
+        kitchen_text: d.kitchenInstall ? 'نعم (100 ريال)' : 'لا',
+        ac_summary: d.acCount + ' مكيف (' + d.acInstallCost + ' ريال)',
+        grand_total: d.grandTotal + ' ريال',
+        chat_message: `تحميل: ${d.startCoords} | تنزيل: ${d.endCoords}`
+      });
+
       fireEmailFast({
-        _subject: `طلب رقم #${orderNum} (${d.vehicleName}) - ${d.clientName} - ${d.grandTotal} ريال`,
+        _subject: `طلب جديد (${d.vehicleName}) - ${d.clientName} - ${d.grandTotal} ريال`,
         _template: 'table', _captcha: 'false',
-        "رقم الطلب": '#' + orderNum,
         "وقت التسجيل": new Date().toLocaleString('ar-SA'),
         "السيارة المطلوبة": d.vehicleName, "اسم العميل": d.clientName, "رقم الجوال": d.clientPhone,
         "وقت التحميل": d.arrivalTime, "مسافة الطرق": currentVehicle === 'wanet' ? (d.km + ' كم') : 'داخل الرياض (رد واحد)',
@@ -1061,28 +1069,37 @@
         "تغليف فقاعات": d.bubbleWrap ? 'نعم' : 'لا',
         "السعر النهائي": d.grandTotal + ' ريال'
       });
+
       status.className = 'status-msg ok';
-      status.textContent = `تم إرسال الطلب (#${orderNum}) فوراً! السعر النهائي: ${d.grandTotal} ريال.`;
+      status.textContent = `تم إرسال وحفظ الطلب فوراً! السعر النهائي: ${d.grandTotal} ريال.`;
       gtag_report_conversion();
     }
 
     function toggleChatModal() { document.getElementById('chatModal').classList.toggle('open'); }
 
-    function sendChatToEmail(e) {
+    function sendChat(e) {
       e.preventDefault();
-      const orderNum = nextHiddenOrderNumber();
       const name = document.getElementById('chatName').value.trim();
       const rawPhone = document.getElementById('chatPhone').value.trim();
       const phone = normalizeSaudiPhone(rawPhone) || rawPhone;
       const msg = document.getElementById('chatMsg').value.trim();
       const status = document.getElementById('chatStatus');
-      fireEmailFast({
-        _subject: `دردشة فورية #${orderNum} - ${name}`,
-        _template: 'table', _captcha: 'false',
-        "رقم التذكرة": '#' + orderNum, "الاسم": name, "رقم الجوال": phone, "الرسالة": msg
+
+      saveToSupabaseFast({
+        kind: 'chat',
+        client_name: name,
+        client_phone: phone,
+        chat_message: msg
       });
+
+      fireEmailFast({
+        _subject: `دردشة فورية - ${name}`,
+        _template: 'table', _captcha: 'false',
+        "الاسم": name, "رقم الجوال": phone, "الرسالة": msg
+      });
+
       status.style.color = '#166534';
-      status.textContent = `تم إرسال رسالتك (#${orderNum}) فوراً، سنرد عليك قريباً.`;
+      status.textContent = 'تم إرسال رسالتك فوراً، سنرد عليك قريباً.';
       document.getElementById('chatMsg').value = '';
     }
 
