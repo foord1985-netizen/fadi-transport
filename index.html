@@ -237,7 +237,7 @@
       border: 1.5px solid var(--navy);
       border-radius: 10px;
       box-shadow: 0 14px 30px rgba(14,30,54,0.18);
-      max-height: 260px;
+      max-height: 270px;
       overflow-y: auto;
       z-index: 900;
       margin-top: 4px;
@@ -372,7 +372,6 @@
       font-weight: 800;
       margin-bottom: 14px;
     }
-    .dyna-note small { display: block; margin-top: 4px; font-size: 13px; color: #0f172a; }
     .dyna-limit-warn {
       display: block;
       margin-top: 6px;
@@ -577,12 +576,12 @@
         </button>
         <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">
           🛻 دينا مكشوفة
-          <small>داخل الرياض 250 ريال | خارج الرياض 1500 ريال / 1000 كم</small>
+          <small>داخل الرياض 250 ريال</small>
           <span class="box-size-tag">ملحوظة: طول الصندوق 4 متر</span>
         </button>
         <button type="button" class="veh-btn" id="veh-dyna-box" onclick="selectVehicle('dyna_box')">
           📦 دينا صندوق
-          <small>داخل الرياض 500 ريال | خارج الرياض 2000 ريال / 1000 كم</small>
+          <small>داخل الرياض 500 ريال</small>
           <span class="box-size-tag">ملحوظة: طول الصندوق 5 متر</span>
         </button>
       </div>
@@ -596,7 +595,7 @@
               type="text"
               id="mapSearchInput"
               autocomplete="off"
-              placeholder="ابحث في الرياض أو أي مدينة بالسعودية: حي، شارع، محل، معلم..."
+              placeholder="ابحث عن أي معلم مشهور، مول، مطار، مستشفى، حي، أو شارع في السعودية..."
               oninput="handleLiveMapSearch()"
             />
             <button type="button" class="btn-search-map" onclick="searchLocationOnMap()">🔍 بحث</button>
@@ -611,7 +610,7 @@
         </div>
 
         <div id="map"></div>
-        <div class="map-hint">💡 اكتب اسم الحي أو المدينة أو الشارع في السعودية، أو اضغط/اسحب السهم مباشرة على الخريطة.</div>
+        <div class="map-hint">💡 اكتب اسم المعلم المشهور أو الحي أو المدينة، أو اضغط/اسحب السهم مباشرة على الخريطة.</div>
 
         <div class="coords-summary">
           <div>موقع التحميل: <span id="startText" style="color:var(--navy);">لم يتم التحديد</span></div>
@@ -658,8 +657,13 @@
         </div>
 
         <div class="dyna-extras-box" id="dynaExtrasBox">
-          <div class="dyna-extras-title">خدمات التركيب الإضافية للدينا:</div>
+          <div class="dyna-extras-title">خدمات الدينا الإضافية:</div>
           <div class="dyna-extras-grid">
+            <label class="addon-item" for="dynaLoadUnload" style="margin:0;">
+              <input type="checkbox" id="dynaLoadUnload" onchange="calculateTotal()" />
+              <span>خدمة التحميل والتنزيل</span>
+              <span class="addon-price" id="dynaLoadUnloadPrice">مشمولة بالسعر</span>
+            </label>
             <label class="addon-item" for="kitchenInstall" style="margin:0;">
               <input type="checkbox" id="kitchenInstall" onchange="calculateTotal()" />
               <span>تركيب مطبخ جاهز</span>
@@ -760,6 +764,45 @@
     let boxesCount = 0;
     let acCount = 0;
     let searchDebounceTimer = null;
+
+    /* قاعدة معالم وأحياء ومناطق مشهورة في الرياض والسعودية للبحث الفوري */
+    const FAMOUS_SAUDI_PLACES = [
+      { label: 'برج المملكة - العليا - الرياض', lat: 24.7114, lon: 46.6744, keys: ['برج المملكة', 'المملكة', 'المملكه', 'العليا'] },
+      { label: 'برج الفيصلية - العليا - الرياض', lat: 24.6902, lon: 46.6852, keys: ['الفيصلية', 'الفيصليه', 'برج الفيصلية'] },
+      { label: 'بوليفارد رياض سيتي - حطين - الرياض', lat: 24.7697, lon: 46.6022, keys: ['البوليفارد', 'بوليفارد', 'حطين'] },
+      { label: 'واجهة الرياض (روشن فرونت) - الرياض', lat: 24.8386, lon: 46.7279, keys: ['واجهة الرياض', 'واجهه الرياض', 'روشن'] },
+      { label: 'مطار الملك خالد الدولي - الرياض', lat: 24.9576, lon: 46.6988, keys: ['مطار الملك خالد', 'مطار الرياض', 'المطار'] },
+      { label: 'النخيل مول - المغرزات - الرياض', lat: 24.7686, lon: 46.7153, keys: ['النخيل مول', 'المغرزات'] },
+      { label: 'الرياض بارك - العقيق - الرياض', lat: 24.7561, lon: 46.6305, keys: ['الرياض بارك', 'العقيق'] },
+      { label: 'بانوراما مول - المعذر - الرياض', lat: 24.6927, lon: 46.6705, keys: ['بانوراما', 'المعذر'] },
+      { label: 'حراج بن قاسم - المنصورة - الرياض', lat: 24.6033, lon: 46.7438, keys: ['حراج بن قاسم', 'الحراج', 'المنصورة'] },
+      { label: 'محطة النقل الجماعي سابتكو - العزيزية - الرياض', lat: 24.6149, lon: 46.7621, keys: ['النقل الجماعي', 'سابتكو', 'العزيزية'] },
+      { label: 'محطة قطار الرياض (سار) - الرياض', lat: 24.7254, lon: 46.7745, keys: ['محطة القطار', 'سار', 'قطار الرياض'] },
+      { label: 'الدرعية التاريخية (البجيري) - الرياض', lat: 24.7343, lon: 46.5754, keys: ['الدرعية', 'الدرعيه', 'البجيري'] },
+      { label: 'جامعة الملك سعود - الرياض', lat: 24.7228, lon: 46.6256, keys: ['جامعة الملك سعود', 'جامعه الملك سعود'] },
+      { label: 'مستشفى الملك فيصل التخصصي - الرياض', lat: 24.6713, lon: 46.6784, keys: ['التخصصي', 'الملك فيصل'] },
+      { label: 'مدينة الملك فهد الطبية - السليمانية - الرياض', lat: 24.6889, lon: 46.7037, keys: ['مدينة الملك فهد', 'السليمانية'] },
+      { label: 'ايكيا الرياض - الدائري الشرقي (السلي)', lat: 24.6548, lon: 46.8012, keys: ['ايكيا', 'إيكيا', 'السلي'] },
+      { label: 'حديقة الملك عبدالله - الملز - الرياض', lat: 24.6661, lon: 46.7370, keys: ['حديقة الملك عبدالله', 'الملز'] },
+      { label: 'قصر المصمك - الديرة - الرياض', lat: 24.6312, lon: 46.7134, keys: ['المصمك', 'الديرة', 'البطحاء'] },
+      { label: 'الصناعية القديمة - الرياض', lat: 24.6335, lon: 46.7362, keys: ['الصناعية القديمة', 'الصناعيه'] },
+      { label: 'ظهرة لبن - الرياض', lat: 24.6485, lon: 46.5640, keys: ['ظهرة لبن', 'لبن'] },
+      { label: 'حي العريجاء الغربية - الرياض', lat: 24.6392, lon: 46.5975, keys: ['العريجاء', 'العريجا'] },
+      { label: 'حي النرجس - شمال الرياض', lat: 24.8595, lon: 46.6320, keys: ['النرجس'] },
+      { label: 'حي النسيم - شرق الرياض', lat: 24.7250, lon: 46.8240, keys: ['النسيم'] },
+      { label: 'المسجد الحرام - مكة المكرمة', lat: 21.4225, lon: 39.8262, keys: ['مكة', 'مكه', 'الحرم'] },
+      { label: 'مطار الملك عبدالعزيز الدولي - جدة', lat: 21.6796, lon: 39.1565, keys: ['جدة', 'جده', 'مطار جدة'] },
+      { label: 'كورنيش جدة - جدة', lat: 21.5592, lon: 39.1086, keys: ['كورنيش جدة', 'جدة'] },
+      { label: 'المسجد النبوي - المدينة المنورة', lat: 24.4672, lon: 39.6111, keys: ['المدينة', 'المدينه', 'المسجد النبوي'] },
+      { label: 'كورنيش الدمام - الدمام', lat: 26.4539, lon: 50.1140, keys: ['الدمام'] },
+      { label: 'كورنيش الخبر - الخبر', lat: 26.2886, lon: 50.2189, keys: ['الخبر'] },
+      { label: 'الطائف - منطقة مكة المكرمة', lat: 21.2854, lon: 40.4262, keys: ['الطائف', 'الطايف'] },
+      { label: 'بريدة - القصيم', lat: 26.3260, lon: 43.9750, keys: ['بريدة', 'بريده', 'القصيم'] },
+      { label: 'أبها - عسير', lat: 18.2164, lon: 42.5053, keys: ['أبها', 'ابها', 'عسير'] },
+      { label: 'تبوك - منطقة تبوك', lat: 28.3835, lon: 36.5662, keys: ['تبوك'] },
+      { label: 'حائل - منطقة حائل', lat: 27.5114, lon: 41.7208, keys: ['حائل', 'حايل'] },
+      { label: 'جيزان - منطقة جازان', lat: 16.8892, lon: 42.5511, keys: ['جيزان', 'جازان'] }
+    ];
 
     (function populateArrivalTimes() {
       const sel = document.getElementById('arrivalTime');
@@ -926,32 +969,56 @@
       updateRouteAndDistance();
     }
 
-    /* محرك بحث حديث مزدوج (Photon + Nominatim) لكل السعودية والرياض */
-    async function querySaudiPlaces(q) {
+    function normalizeArText(s) {
+      return (s || '')
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    /* بحث هجين فائق السرعة: قاعدة معالم محلية + Open-Meteo + Nominatim + Photon */
+    async function querySaudiPlaces(rawQ) {
+      const q = rawQ.trim();
+      const normQ = normalizeArText(q);
       const results = [];
       const seen = new Set();
 
-      const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=24.7136&lon=46.6753&limit=8`;
-      const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=sa&accept-language=ar&limit=8&q=${encodeURIComponent(q)}`;
+      const addPlace = (lat, lon, label) => {
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+        const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          results.push({ lat, lon, label });
+        }
+      };
 
-      const [pRes, nRes] = await Promise.allSettled([
-        fetch(photonUrl).then(r => r.json()),
-        fetch(nomUrl).then(r => r.json())
+      // 1. مطابقة فورية مع المعالم والأحياء والمدن الشهيرة
+      for (const p of FAMOUS_SAUDI_PLACES) {
+        const hay = normalizeArText(p.label + ' ' + p.keys.join(' '));
+        if (hay.includes(normQ)) {
+          addPlace(p.lat, p.lon, p.label);
+        }
+      }
+
+      // 2. استعلام متوازٍ من 3 مصادر عالمية
+      const meteoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=ar&format=json`;
+      const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=sa&accept-language=ar&limit=8&q=${encodeURIComponent(q)}`;
+      const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=24.7136&lon=46.6753&limit=8`;
+
+      const [mRes, nRes, pRes] = await Promise.allSettled([
+        fetch(meteoUrl).then(r => r.json()),
+        fetch(nomUrl).then(r => r.json()),
+        fetch(photonUrl).then(r => r.json())
       ]);
 
-      if (pRes.status === 'fulfilled' && pRes.value && Array.isArray(pRes.value.features)) {
-        for (const f of pRes.value.features) {
-          const props = f.properties || {};
-          const country = (props.countrycode || props.country || '').toLowerCase();
-          if (country && country !== 'sa' && !country.includes('saudi') && !country.includes('السعودية')) continue;
-          const [lon, lat] = f.geometry.coordinates;
-          const parts = [props.name, props.district || props.suburb, props.city || props.state].filter(Boolean);
-          const label = parts.join(' - ') || q;
-          const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
-          if (!seen.has(key)) {
-            seen.add(key);
-            results.push({ lat, lon, label });
-          }
+      if (mRes.status === 'fulfilled' && mRes.value && Array.isArray(mRes.value.results)) {
+        for (const item of mRes.value.results) {
+          if (item.country_code && item.country_code.toUpperCase() !== 'SA') continue;
+          const parts = [item.name, item.admin2, item.admin1].filter(Boolean);
+          addPlace(item.latitude, item.longitude, [...new Set(parts)].join(' - '));
         }
       }
 
@@ -966,15 +1033,22 @@
             addr.city || addr.town || addr.state
           ].filter(Boolean);
           const label = parts.length ? [...new Set(parts)].join(' - ') : item.display_name.split(',').slice(0, 3).join(' - ');
-          const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
-          if (!seen.has(key)) {
-            seen.add(key);
-            results.push({ lat, lon, label });
-          }
+          addPlace(lat, lon, label);
         }
       }
 
-      return results.slice(0, 10);
+      if (pRes.status === 'fulfilled' && pRes.value && Array.isArray(pRes.value.features)) {
+        for (const f of pRes.value.features) {
+          const props = f.properties || {};
+          const country = (props.countrycode || props.country || '').toLowerCase();
+          if (country && country !== 'sa' && !country.includes('saudi') && !country.includes('السعودية')) continue;
+          const [lon, lat] = f.geometry.coordinates;
+          const parts = [props.name, props.district || props.suburb, props.city || props.state].filter(Boolean);
+          addPlace(lat, lon, parts.join(' - ') || q);
+        }
+      }
+
+      return results.slice(0, 12);
     }
 
     function handleLiveMapSearch() {
@@ -989,12 +1063,12 @@
           `<div class="suggestion-item" onclick="selectSearchResult(${item.lat}, ${item.lon}, '${item.label.replace(/'/g, "\\'")}')">📍 ${item.label}</div>`
         ).join('');
         box.classList.add('open');
-      }, 220);
+      }, 200);
     }
 
     function selectSearchResult(lat, lon, label) {
       const ll = L.latLng(parseFloat(lat), parseFloat(lon));
-      map.setView(ll, 14);
+      map.setView(ll, 15);
       placeMarker(pickMode, ll, label);
       document.getElementById('mapSearchInput').value = label;
       document.getElementById('searchSuggestions').classList.remove('open');
@@ -1008,7 +1082,7 @@
       if (results.length > 0) {
         selectSearchResult(results[0].lat, results[0].lon, results[0].label);
       } else {
-        alert('لم يتم العثور على الموقع، جرب كتابة اسم أقرب مدينة أو حي أو شارع.');
+        alert('لم يتم العثور على الاسم، جرب كتابة اسم الحي أو المدينة أو اضغط مباشرة على الخريطة.');
       }
     }
 
@@ -1050,6 +1124,7 @@
         dynaExtras.style.display = 'none';
         wrapDriver.style.display = 'flex';
         wrapWorker.style.display = 'flex';
+        document.getElementById('dynaLoadUnload').checked = false;
         document.getElementById('kitchenInstall').checked = false;
         acCount = 0;
         document.getElementById('acCountDisplay').textContent = '0';
@@ -1069,20 +1144,19 @@
           normalPriceEl.textContent = '+50 ريال';
           bubblePriceEl.textContent = '+150 ريال';
           dynaInfo.innerHTML =
-            'دينا مكشوفة (طول الصندوق 4 متر): داخل الرياض 250 ريال شامل تركيب غرف النوم (رد واحد) | خارج الرياض 1500 ريال لكل 1000 كم ويزيد السعر بزيادة المسافة.' +
+            'دينا مكشوفة (طول الصندوق 4 متر): داخل الرياض 250 ريال شامل تركيب غرف النوم والتحميل والتنزيل (رد واحد).' +
             '<span class="dyna-limit-warn">⚠️ ملحوظة هامة: الحمولة لا تتعدى المسموح به لحمولة السيارة.</span>';
         } else {
           normalPriceEl.textContent = '+200 ريال';
           bubblePriceEl.textContent = '+300 ريال';
           dynaInfo.innerHTML =
-            'دينا صندوق (طول الصندوق 5 متر): داخل الرياض 500 ريال (رد واحد) | خارج الرياض 2000 ريال لكل 1000 كم ويزيد السعر بزيادة المسافة.' +
+            'دينا صندوق (طول الصندوق 5 متر): داخل الرياض 500 ريال شامل التحميل والتنزيل (رد واحد).' +
             '<span class="dyna-limit-warn">⚠️ ملحوظة هامة: الحمولة لا تتعدى المسموح به لحمولة السيارة.</span>';
         }
       }
       calculateTotal();
     }
 
-    /* تسعير الونيت: داخل الرياض (57 - 180) | خارج الرياض (1200 ريال لكل 1000 كم = 1.2 ريال/كم) */
     function getWanetPrice(km, insideRiyadh) {
       if (insideRiyadh) {
         if (km <= 5) return 57;
@@ -1092,12 +1166,11 @@
       return Math.max(100, Math.round(km * 1.2));
     }
 
-    /* تسعير الدينا: داخل الرياض (250 / 500) | خارج الرياض (1500 / 2000 لكل 1000 كم) */
     function getDynaPrice(type, km, insideRiyadh) {
       if (insideRiyadh) {
         return type === 'dyna_open' ? 250 : 500;
       }
-      const ratePerKm = type === 'dyna_open' ? 1.5 : 2.0; // 1500/1000 = 1.5 | 2000/1000 = 2.0
+      const ratePerKm = type === 'dyna_open' ? 1.5 : 2.0;
       return Math.round(km * ratePerKm);
     }
 
@@ -1123,6 +1196,20 @@
         bubbleWrapCost = 300;
       }
 
+      // تحديث سعر خدمة التحميل والتنزيل للدينا حسب النطاق
+      const loadPriceTag = document.getElementById('dynaLoadUnloadPrice');
+      const loadCheckbox = document.getElementById('dynaLoadUnload');
+      if (currentVehicle !== 'wanet') {
+        if (insideRiyadh) {
+          loadPriceTag.textContent = 'مشمولة بالسعر';
+        } else {
+          loadPriceTag.textContent = '+400 ريال';
+        }
+      }
+
+      const dynaLoadChecked = currentVehicle !== 'wanet' && loadCheckbox.checked;
+      const dynaLoadCost = (dynaLoadChecked && !insideRiyadh) ? 400 : 0;
+
       const boxesPrice = boxesCount * 5;
       const driverHelp = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked;
       const extraWorker = currentVehicle === 'wanet' && document.getElementById('extraWorker').checked;
@@ -1133,6 +1220,7 @@
       const fragileGlass = document.getElementById('fragileGlass').checked;
 
       const servicesAndWrapTotal =
+        dynaLoadCost +
         (driverHelp ? 30 : 0) +
         (extraWorker ? 30 : 0) +
         (kitchenInstall ? 100 : 0) +
@@ -1141,10 +1229,11 @@
         (bubbleWrap ? bubbleWrapCost : 0);
 
       const grandTotal = basePrice + boxesPrice + servicesAndWrapTotal;
-      const scopeLabel = insideRiyadh ? 'داخل الرياض' : `خارج الرياض / بين المدن (${km} كم)`;
+      const scopeLabel = insideRiyadh ? 'داخل الرياض' : `خارج الرياض (${km} كم)`;
 
       return {
         vehicleName, km, insideRiyadh, scopeLabel, basePrice, boxesCount, boxesPrice,
+        dynaLoadChecked, dynaLoadCost,
         driverHelp, extraWorker, kitchenInstall, acCount, acInstallCost,
         normalWrap, bubbleWrap, fragileGlass, servicesAndWrapTotal, grandTotal,
         clientName: document.getElementById('clientName').value.trim(),
@@ -1171,6 +1260,10 @@
       const d = getOrderDetails();
       const status = document.getElementById('statusMsg');
 
+      const loadSummary = currentVehicle === 'wanet'
+        ? 'غير متاح'
+        : (d.insideRiyadh ? 'مشمولة بالسعر (داخل الرياض)' : (d.dynaLoadChecked ? 'نعم (+400 ريال)' : 'لا'));
+
       saveToSupabaseFast({
         kind: 'order',
         vehicle_name: d.vehicleName,
@@ -1183,7 +1276,7 @@
         kitchen_text: d.kitchenInstall ? 'نعم (100 ريال)' : 'لا',
         ac_summary: d.acCount + ' مكيف (' + d.acInstallCost + ' ريال)',
         grand_total: d.grandTotal + ' ريال',
-        chat_message: `تحميل: ${d.startCoords} | تنزيل: ${d.endCoords}`
+        chat_message: `تحميل وتنزيل: ${loadSummary} | من: ${d.startCoords} | إلى: ${d.endCoords}`
       });
 
       fireEmailFast({
@@ -1196,6 +1289,7 @@
         "موقع التحميل": d.startCoords,
         "موقع التنزيل": d.endCoords,
         "توضيح الحمولة": d.cargoDesc, "زجاج قابل للكسر": d.fragileGlass ? 'نعم' : 'لا',
+        "خدمة التحميل والتنزيل (دينا)": loadSummary,
         "عدد الكراتين": d.boxesCount + ' (' + d.boxesPrice + ' ريال)',
         "تركيب مطبخ جاهز": d.kitchenInstall ? 'نعم (100 ريال)' : 'لا',
         "تركيب مكيف اسبليت": d.acCount + ' مكيف (' + d.acInstallCost + ' ريال)',
