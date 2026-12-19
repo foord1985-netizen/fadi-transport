@@ -62,21 +62,8 @@
       padding-bottom: 92px;
     }
 
-    .utility-bar {
-      background: var(--navy-dark);
-      color: #e2e8f0;
-      font-size: 13px;
-      padding: 6px 16px;
-    }
-    .utility-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
+    .utility-bar { background: var(--navy-dark); color: #e2e8f0; font-size: 13px; padding: 6px 16px; }
+    .utility-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: flex-end; align-items: center; gap: 18px; flex-wrap: wrap; }
     .utility-inner a { color: #e2e8f0; text-decoration: none; font-weight: 700; }
 
     header {
@@ -219,9 +206,20 @@
       text-align: center;
       transition: 0.2s;
     }
-    .veh-btn small { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .veh-btn small { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+    .veh-btn .box-size-tag {
+      display: inline-block;
+      margin-top: 5px;
+      background: rgba(212, 168, 79, 0.2);
+      color: #9a7324;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+    }
     .veh-btn.active { background: var(--navy); color: var(--gold-bright); border-color: var(--gold); }
     .veh-btn.active small { color: #e2e8f0; }
+    .veh-btn.active .box-size-tag { background: rgba(234, 179, 8, 0.22); color: var(--gold-bright); }
 
     .map-search-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .map-search-row input {
@@ -331,6 +329,28 @@
     .addon-item span { font-size: 13px; font-weight: 800; color: var(--navy); }
     .addon-price { margin-right: auto; color: #b48224; font-weight: 900; font-size: 13px; }
 
+    /* قسم خدمات الدينا الإضافية (المطبخ والمكيفات) */
+    .dyna-extras-box {
+      display: none;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .dyna-extras-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .dyna-extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
     .dyna-note {
       display: none;
       background: #f0fdf4;
@@ -348,20 +368,18 @@
       background: var(--navy);
       color: var(--white);
       border-radius: 12px;
-      padding: 16px 20px;
+      padding: 18px 20px;
       margin-bottom: 16px;
-      border-right: 4px solid var(--gold);
-    }
-    .total-row { display: flex; justify-content: space-between; font-size: 14px; color: #cbd5e1; margin-bottom: 6px; }
-    .total-main {
+      border-right: 5px solid var(--gold);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid rgba(255,255,255,0.18);
-      padding-top: 10px;
-      margin-top: 8px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .total-number { font-size: 28px; font-weight: 900; color: var(--gold-bright); }
+    .total-label-wrap strong { display: block; font-size: 18px; color: #fff; }
+    .total-label-wrap small { font-size: 12px; color: #cbd5e1; }
+    .total-number { font-size: 32px; font-weight: 900; color: var(--gold-bright); }
 
     .btn-submit {
       width: 100%;
@@ -546,10 +564,12 @@
         <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">
           🛻 دينا مكشوفة
           <small>سعر موحد 250 ريال داخل الرياض</small>
+          <span class="box-size-tag">ملحوظة: طول الصندوق 4 متر</span>
         </button>
         <button type="button" class="veh-btn" id="veh-dyna-box" onclick="selectVehicle('dyna_box')">
           📦 دينا صندوق
           <small>سعر موحد 500 ريال داخل الرياض</small>
+          <span class="box-size-tag">ملحوظة: طول الصندوق 5 متر</span>
         </button>
       </div>
 
@@ -613,6 +633,26 @@
           <textarea id="cargoDesc" placeholder="اكتب وصف الأغراض المنقولة..." required></textarea>
         </div>
 
+        <!-- خدمات الدينا الإضافية (المطبخ الجاهز + مكيفات اسبليت) -->
+        <div class="dyna-extras-box" id="dynaExtrasBox">
+          <div class="dyna-extras-title">خدمات التركيب الإضافية للدينا:</div>
+          <div class="dyna-extras-grid">
+            <label class="addon-item" for="kitchenInstall" style="margin:0;">
+              <input type="checkbox" id="kitchenInstall" onchange="calculateTotal()" />
+              <span>تركيب مطبخ جاهز</span>
+              <span class="addon-price">+100 ريال</span>
+            </label>
+            <div>
+              <label style="margin-bottom:4px;">تركيب مكيف اسبليت (150 ريال للمكيف)</label>
+              <div class="counter-box">
+                <button type="button" class="counter-btn" onclick="changeAc(-1)">−</button>
+                <span class="counter-val" id="acCountDisplay">0</span>
+                <button type="button" class="counter-btn" onclick="changeAc(1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="addons-grid">
           <label class="addon-item" for="fragileGlass">
             <input type="checkbox" id="fragileGlass" onchange="calculateTotal()" />
@@ -641,23 +681,13 @@
           </label>
         </div>
 
+        <!-- السعر النهائي المحدث مباشرة -->
         <div class="total-box">
-          <div class="total-row">
-            <span id="baseLabel">سعر السيارة</span>
-            <span id="baseTripPrice">57 ريال</span>
-          </div>
-          <div class="total-row">
-            <span id="boxesRowLabel">الكراتين (0)</span>
-            <span id="boxesPriceDisplay">0 ريال</span>
-          </div>
-          <div class="total-row">
-            <span id="addonsLabel">الإضافات (الخدمات + التغليف)</span>
-            <span id="addonsPrice">0 ريال</span>
-          </div>
-          <div class="total-main">
+          <div class="total-label-wrap">
             <strong>السعر النهائي</strong>
-            <span class="total-number" id="grandTotal">57 ريال</span>
+            <small id="priceBreakdownHint">يتحدث مباشرة مع كل زيادة في الكراتين أو الخدمات</small>
           </div>
+          <span class="total-number" id="grandTotal">57 ريال</span>
         </div>
 
         <button type="submit" class="btn-submit" id="submitBtn">إرسال الطلب وتأكيد السعر النهائي</button>
@@ -700,10 +730,11 @@
   </div>
 
   <script>
-    const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord200@gmail.com';
+    const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
     const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
     let currentVehicle = 'wanet';
     let boxesCount = 0;
+    let acCount = 0;
 
     function getNextOrderNumber() {
       const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '100', 10);
@@ -838,6 +869,12 @@
       calculateTotal();
     }
 
+    function changeAc(delta) {
+      acCount = Math.max(0, acCount + delta);
+      document.getElementById('acCountDisplay').textContent = acCount;
+      calculateTotal();
+    }
+
     function selectVehicle(v) {
       currentVehicle = v;
       document.getElementById('veh-wanet').classList.toggle('active', v === 'wanet');
@@ -847,6 +884,7 @@
       const mapSec = document.getElementById('mapSection');
       const distWrap = document.getElementById('distanceFieldWrap');
       const dynaInfo = document.getElementById('dynaInfoBox');
+      const dynaExtras = document.getElementById('dynaExtrasBox');
       const wrapDriver = document.getElementById('wrapDriverHelp');
       const wrapWorker = document.getElementById('wrapExtraWorker');
       const normalPriceEl = document.getElementById('normalWrapPrice');
@@ -857,8 +895,12 @@
         mapSec.style.display = 'block';
         distWrap.style.display = 'block';
         dynaInfo.style.display = 'none';
+        dynaExtras.style.display = 'none';
         wrapDriver.style.display = 'flex';
         wrapWorker.style.display = 'flex';
+        document.getElementById('kitchenInstall').checked = false;
+        acCount = 0;
+        document.getElementById('acCountDisplay').textContent = '0';
         normalPriceEl.textContent = '+20 ريال';
         bubblePriceEl.textContent = '+50 ريال';
         boxesLabel.textContent = 'هل تحتاج كراتين؟ (5 ريال للكرتونة)';
@@ -867,17 +909,18 @@
         mapSec.style.display = 'none';
         distWrap.style.display = 'none';
         dynaInfo.style.display = 'block';
+        dynaExtras.style.display = 'block';
         wrapDriver.style.display = 'none';
         wrapWorker.style.display = 'none';
         document.getElementById('driverHelp').checked = false;
         document.getElementById('extraWorker').checked = false;
         normalPriceEl.textContent = '+50 ريال';
         bubblePriceEl.textContent = '+150 ريال';
-        boxesLabel.textContent = 'هل تحتاج كراتين إضافية؟ (10 مجاناً، الزيادة 5 ريال)';
+        boxesLabel.textContent = 'هل تحتاج كراتين إضافية؟ (10 مجاناً، الزيادة 5 ريال للكرتون)';
         if (v === 'dyna_open') {
-          dynaInfo.innerHTML = 'سعر الرد بالدينا المكشوفة داخل الرياض: 250 ريال شامل تركيب غرف النوم + 10 كراتين مجاناً.<small>هذا السعر سعر رد واحد</small>';
+          dynaInfo.innerHTML = 'سعر الرد بالدينا المكشوفة (طول الصندوق 4 متر) داخل الرياض: 250 ريال شامل تركيب غرف النوم + 10 كراتين مجاناً.<small>هذا السعر سعر رد واحد</small>';
         } else {
-          dynaInfo.innerHTML = 'سعر الرد بالدينا الصندوق داخل الرياض: 500 ريال + 10 كراتين مجاناً.<small>هذا السعر سعر رد واحد</small>';
+          dynaInfo.innerHTML = 'سعر الرد بالدينا الصندوق (طول الصندوق 5 متر) داخل الرياض: 500 ريال + 10 كراتين مجاناً.<small>هذا السعر سعر رد واحد</small>';
         }
       }
       calculateTotal();
@@ -901,13 +944,13 @@
         vehicleName = 'ونيت (2 غمارة)';
         basePrice = getWanetPrice(km);
       } else if (currentVehicle === 'dyna_open') {
-        vehicleName = 'دينا مكشوفة';
+        vehicleName = 'دينا مكشوفة (صندوق 4 متر)';
         basePrice = 250;
         normalWrapCost = 50;
         bubbleWrapCost = 150;
         paidBoxes = Math.max(0, boxesCount - 10);
       } else {
-        vehicleName = 'دينا صندوق';
+        vehicleName = 'دينا صندوق (صندوق 5 متر)';
         basePrice = 500;
         normalWrapCost = 50;
         bubbleWrapCost = 150;
@@ -917,6 +960,8 @@
       const boxesPrice = currentVehicle === 'wanet' ? (boxesCount * 5) : (paidBoxes * 5);
       const driverHelp = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked;
       const extraWorker = currentVehicle === 'wanet' && document.getElementById('extraWorker').checked;
+      const kitchenInstall = currentVehicle !== 'wanet' && document.getElementById('kitchenInstall').checked;
+      const acInstallCost = currentVehicle !== 'wanet' ? (acCount * 150) : 0;
       const normalWrap = document.getElementById('normalWrap').checked;
       const bubbleWrap = document.getElementById('bubbleWrap').checked;
       const fragileGlass = document.getElementById('fragileGlass').checked;
@@ -924,6 +969,8 @@
       const servicesAndWrapTotal =
         (driverHelp ? 30 : 0) +
         (extraWorker ? 30 : 0) +
+        (kitchenInstall ? 100 : 0) +
+        acInstallCost +
         (normalWrap ? normalWrapCost : 0) +
         (bubbleWrap ? bubbleWrapCost : 0);
 
@@ -931,7 +978,8 @@
 
       return {
         vehicleName, km, basePrice, boxesCount, paidBoxes, boxesPrice,
-        driverHelp, extraWorker, normalWrap, bubbleWrap, fragileGlass,
+        driverHelp, extraWorker, kitchenInstall, acCount, acInstallCost,
+        normalWrap, bubbleWrap, fragileGlass,
         servicesAndWrapTotal, grandTotal,
         clientName: document.getElementById('clientName').value.trim(),
         clientPhone: document.getElementById('clientPhone').value.trim(),
@@ -944,15 +992,17 @@
 
     function calculateTotal() {
       const d = getOrderDetails();
-      document.getElementById('baseLabel').textContent = 'سعر السيارة (' + d.vehicleName + ')';
-      document.getElementById('baseTripPrice').textContent = d.basePrice + ' ريال';
-      document.getElementById('boxesRowLabel').textContent =
-        currentVehicle === 'wanet'
-          ? `الكراتين (${d.boxesCount} × 5 ريال)`
-          : `الكراتين (${d.boxesCount} — المدفوع ${d.paidBoxes} × 5 ريال)`;
-      document.getElementById('boxesPriceDisplay').textContent = d.boxesPrice + ' ريال';
-      document.getElementById('addonsPrice').textContent = d.servicesAndWrapTotal + ' ريال';
       document.getElementById('grandTotal').textContent = d.grandTotal + ' ريال';
+      let hint = `السيارة: ${d.basePrice} ريال`;
+      if (d.boxesCount > 0) {
+        hint += currentVehicle === 'wanet'
+          ? ` | الكراتين (${d.boxesCount}): +${d.boxesPrice} ريال`
+          : ` | الكراتين (${d.boxesCount}، مدفوع ${d.paidBoxes}): +${d.boxesPrice} ريال`;
+      }
+      if (d.servicesAndWrapTotal > 0) {
+        hint += ` | الخدمات والتغليف: +${d.servicesAndWrapTotal} ريال`;
+      }
+      document.getElementById('priceBreakdownHint').textContent = hint;
     }
 
     function submitOrderToEmail(e) {
@@ -982,8 +1032,10 @@
           "توضيح الحمولة": d.cargoDesc,
           "زجاج قابل للكسر": d.fragileGlass ? 'نعم' : 'لا',
           "عدد الكراتين": d.boxesCount + ' (حساب الكراتين: ' + d.boxesPrice + ' ريال)',
-          "مساعدة السائق": d.driverHelp ? 'نعم (30)' : 'لا',
-          "عامل إضافي": d.extraWorker ? 'نعم (30)' : 'لا',
+          "تركيب مطبخ جاهز": d.kitchenInstall ? 'نعم (100 ريال)' : 'لا',
+          "تركيب مكيف اسبليت": d.acCount + ' مكيف (' + d.acInstallCost + ' ريال)',
+          "مساعدة السائق": d.driverHelp ? 'نعم (30 ريال)' : 'لا',
+          "عامل إضافي": d.extraWorker ? 'نعم (30 ريال)' : 'لا',
           "تغليف عادي": d.normalWrap ? 'نعم' : 'لا',
           "تغليف فقاعات": d.bubbleWrap ? 'نعم' : 'لا',
           "السعر النهائي": d.grandTotal + ' ريال'
