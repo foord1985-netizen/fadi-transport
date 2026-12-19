@@ -52,6 +52,7 @@
       --muted: #475569;
       --border: #cbd5e1;
       --danger: #dc2626;
+      --ok: #15803d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -157,24 +158,7 @@
       box-shadow: 0 12px 30px rgba(14,30,54,0.08);
       border-top: 4px solid var(--navy);
     }
-    .card-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .order-badge {
-      background: var(--navy);
-      color: var(--gold-bright);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 900;
-      border: 1.5px solid var(--gold);
-    }
-    .sec-title { font-size: 22px; font-weight: 900; color: var(--navy); }
+    .sec-title { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
     .notice-box {
       background: #fffbeb;
@@ -220,6 +204,25 @@
     .veh-btn.active { background: var(--navy); color: var(--gold-bright); border-color: var(--gold); }
     .veh-btn.active small { color: #e2e8f0; }
     .veh-btn.active .box-size-tag { background: rgba(234, 179, 8, 0.22); color: var(--gold-bright); }
+
+    .districts-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .dist-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dist-chip:hover { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
 
     .map-search-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .map-search-row input {
@@ -276,7 +279,7 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
-    input[type="text"], input[type="tel"], input[type="number"], input[type="time"], select, textarea {
+    input[type="text"], input[type="tel"], input[type="number"], select, textarea {
       width: 100%;
       padding: 11px 12px;
       border: 1.5px solid var(--border);
@@ -287,6 +290,15 @@
     }
     input[readonly] { background: #e2e8f0; font-weight: 900; color: var(--navy); cursor: not-allowed; }
     textarea { min-height: 75px; resize: vertical; }
+
+    .phone-status {
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      min-height: 18px;
+    }
+    .phone-status.valid { color: var(--ok); }
+    .phone-status.invalid { color: var(--danger); }
 
     .counter-box {
       display: flex;
@@ -542,10 +554,7 @@
 
   <section class="section-wrap" id="pricing-calc">
     <div class="card-box">
-      <div class="card-top-row">
-        <h2 class="sec-title">احسب بنفسك تكلفة نقل أغراضك (شحن داخلي)</h2>
-        <span class="order-badge" id="nextOrderBadge">رقم الطلب القادم: #101</span>
-      </div>
+      <h2 class="sec-title">احسب بنفسك تكلفة نقل أغراضك (شحن داخلي)</h2>
       <p class="sec-sub">اختر السيارة المطلوبة أولاً ليظهر لك التسعير المناسب تلقائياً.</p>
       <div class="notice-box">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
 
@@ -570,8 +579,21 @@
       <div id="dynaInfoBox" class="dyna-note"></div>
 
       <div id="mapSection">
+        <div class="districts-bar" aria-label="أحياء الرياض السريعة">
+          <button type="button" class="dist-chip" onclick="focusDistrict('العليا', 24.692, 46.685)">العليا</button>
+          <button type="button" class="dist-chip" onclick="focusDistrict('السلي', 24.654, 46.817)">السلي</button>
+          <button type="button" class="dist-chip" onclick="focusDistrict('النسيم', 24.725, 46.824)">النسيم</button>
+          <button type="button" class="dist-chip" onclick="focusDistrict('العزيزية', 24.614, 46.759)">العزيزية</button>
+          <button type="button" class="dist-chip" onclick="focusDistrict('الملز', 24.671, 46.727)">الملز</button>
+          <button type="button" class="dist-chip" onclick="focusDistrict('النرجس', 24.859, 46.632)">النرجس</button>
+          <button type="button" class="dist-chip" onclick="focusDistrict('ظهرة لبن', 24.648, 46.564)">ظهرة لبن</button>
+          <button type="button" class="dist-chip" onclick="focusDistrict('العريجاء', 24.642, 46.609)">العريجاء</button>
+          <button type="button" class="dist-chip" onclick="focusDistrict('الصناعية القديمة', 24.633, 46.736)">الصناعية القديمة</button>
+          <button type="button" class="dist-chip" onclick="focusDistrict('الملقا', 24.802, 46.601)">الملقا</button>
+        </div>
+
         <div class="map-search-row">
-          <input type="text" id="mapSearchInput" placeholder="ابحث عن الحي أو الشارع في الرياض (مثال: السلي، العليا، النسيم...)" />
+          <input type="text" id="mapSearchInput" placeholder="ابحث عن الحي أو الشارع في الرياض..." />
           <button type="button" class="btn-search-map" onclick="searchLocationOnMap()">🔍 بحث</button>
         </div>
 
@@ -582,7 +604,7 @@
         </div>
 
         <div id="map"></div>
-        <div class="map-hint">💡 يمكنك الضغط على الخريطة لوضع السهم، أو <strong>سحب السهم مباشرة</strong> لتعديل الموقع بسهولة.</div>
+        <div class="map-hint">💡 اختر حياً من الأعلى أو اضغط على الخريطة لوضع السهم، ويمكنك <strong>سحب السهم مباشرة</strong>.</div>
 
         <div class="coords-summary">
           <div>موقع التحميل: <span id="startText" style="color:var(--navy);">لم يتم التحديد</span></div>
@@ -598,8 +620,8 @@
             <input type="number" id="distanceKm" value="0" readonly />
           </div>
           <div>
-            <label for="arrivalTime">وقت التحميل</label>
-            <input type="time" id="arrivalTime" required />
+            <label for="arrivalTime">وقت التحميل (5 ص - 10 م)</label>
+            <select id="arrivalTime" required></select>
           </div>
           <div>
             <label id="boxesLabel">هل تحتاج كراتين؟ (5 ريال للكرتونة)</label>
@@ -617,8 +639,9 @@
             <input type="text" id="clientName" required />
           </div>
           <div>
-            <label for="clientPhone">رقم الجوال</label>
-            <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" required />
+            <label for="clientPhone">رقم الجوال (سعودي)</label>
+            <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" oninput="validateSaudiPhone()" required />
+            <div class="phone-status" id="phoneStatus"></div>
           </div>
         </div>
 
@@ -714,7 +737,7 @@
     <form class="chat-body" onsubmit="sendChatToEmail(event)">
       <p>اكتب رسالتك وسنرد عليك فوراً.</p>
       <input type="text" id="chatName" placeholder="اسمك" required />
-      <input type="tel" id="chatPhone" placeholder="رقم جوالك للرد الفوري" required />
+      <input type="tel" id="chatPhone" placeholder="رقم جوالك (05XXXXXXXX)" required />
       <textarea id="chatMsg" rows="3" placeholder="اكتب استفسارك..." required></textarea>
       <button type="submit" class="chat-send" id="chatSendBtn">إرسال الرسالة</button>
       <div class="chat-status" id="chatStatus"></div>
@@ -723,32 +746,112 @@
 
   <script>
     const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
-    const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
+    const ORDER_SEQ_KEY = 'fadi_order_seq_v2';
     let currentVehicle = 'wanet';
     let boxesCount = 0;
     let acCount = 0;
 
-    function getNextOrderNumber() {
-      const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '100', 10);
-      return Math.max(101, saved + 1);
+    /* تعبئة أوقات التحميل من 5 صباحاً إلى 10 مساءً */
+    (function populateArrivalTimes() {
+      const sel = document.getElementById('arrivalTime');
+      sel.innerHTML = '<option value="">اختر وقت التحميل</option>';
+      for (let h = 5; h <= 22; h++) {
+        for (let m = 0; m < 60; m += 30) {
+          if (h === 22 && m > 0) break;
+          const hh = String(h).padStart(2, '0');
+          const mm = String(m).padStart(2, '0');
+          const period = h < 12 ? 'صباحاً' : 'مساءً';
+          const h12 = h % 12 === 0 ? 12 : h % 12;
+          const opt = document.createElement('option');
+          opt.value = `${hh}:${mm}`;
+          opt.textContent = `${h12}:${mm} ${period}`;
+          sel.appendChild(opt);
+        }
+      }
+    })();
+
+    /* عداد مخفي يبدأ من 101 لكل عميل جديد */
+    function readSeq() {
+      let val = 100;
+      try {
+        const ls = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '0', 10);
+        if (ls > val) val = ls;
+      } catch (e) {}
+      try {
+        const ss = parseInt(sessionStorage.getItem(ORDER_SEQ_KEY) || '0', 10);
+        if (ss > val) val = ss;
+      } catch (e) {}
+      const match = document.cookie.match(/(?:^|;\s*)fadi_seq=(\d+)/);
+      if (match) {
+        const ck = parseInt(match[1], 10);
+        if (ck > val) val = ck;
+      }
+      return val;
     }
 
-    function consumeOrderNumber() {
-      const nextNum = getNextOrderNumber();
-      localStorage.setItem(ORDER_SEQ_KEY, String(nextNum));
-      updateOrderBadge();
-      return nextNum;
+    function nextHiddenOrderNumber() {
+      const nextNum = readSeq() + 1;
+      const finalNum = nextNum < 101 ? 101 : nextNum;
+      try { localStorage.setItem(ORDER_SEQ_KEY, String(finalNum)); } catch (e) {}
+      try { sessionStorage.setItem(ORDER_SEQ_KEY, String(finalNum)); } catch (e) {}
+      document.cookie = `fadi_seq=${finalNum}; path=/; max-age=31536000; SameSite=Lax`;
+      return finalNum;
     }
 
-    function updateOrderBadge() {
-      const el = document.getElementById('nextOrderBadge');
-      if (el) el.textContent = 'رقم الطلب القادم: #' + getNextOrderNumber();
+    /* التحقق من صحة رقم الجوال السعودي */
+    function normalizeSaudiPhone(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      if (/^05\d{8}$/.test(digits)) return digits;
+      if (/^5\d{8}$/.test(digits)) return '0' + digits;
+      if (/^9665\d{8}$/.test(digits)) return '0' + digits.slice(3);
+      return null;
     }
 
+    function validateSaudiPhone() {
+      const input = document.getElementById('clientPhone');
+      const status = document.getElementById('phoneStatus');
+      const val = input.value.trim();
+      if (!val) {
+        status.className = 'phone-status';
+        status.textContent = '';
+        return false;
+      }
+      const norm = normalizeSaudiPhone(val);
+      if (norm) {
+        status.className = 'phone-status valid';
+        status.textContent = '✓ رقم جوال صحيح (' + norm + ')';
+        return true;
+      } else {
+        status.className = 'phone-status invalid';
+        status.textContent = '✗ رقم غير صحيح — يجب أن يبدأ بـ 05 ويتكون من 10 أرقام';
+        return false;
+      }
+    }
+
+    /* إرسال سريع في الخلفية */
+    function fireEmailFast(payload) {
+      const bodyStr = JSON.stringify(payload);
+      try {
+        fetch(EMAIL_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: bodyStr,
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {
+        if (navigator.sendBeacon) {
+          const blob = new Blob([bodyStr], { type: 'application/json' });
+          navigator.sendBeacon(EMAIL_ENDPOINT, blob);
+        }
+      }
+    }
+
+    /* خريطة الرياض */
     const map = L.map('map').setView([24.7136, 46.6753], 11);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
 
     let pickMode = 'start', startMarker = null, endMarker = null, routeLayer = null, startLatLng = null, endLatLng = null;
+    let startLabel = 'لم يتم التحديد', endLabel = 'لم يتم التحديد';
 
     function setPickMode(mode) {
       pickMode = mode;
@@ -791,29 +894,41 @@
       calculateTotal();
     }
 
-    function placeMarker(type, latlng) {
+    function placeMarker(type, latlng, customLabel) {
+      const coordLabel = customLabel || (latlng.lat.toFixed(4) + ', ' + latlng.lng.toFixed(4));
       if (type === 'start') {
         startLatLng = latlng;
+        startLabel = coordLabel;
         if (startMarker) map.removeLayer(startMarker);
-        startMarker = L.marker(latlng, { draggable: true }).addTo(map).bindPopup('موقع التحميل (اسحب للتعديل)').openPopup();
-        document.getElementById('startText').textContent = latlng.lat.toFixed(4) + ', ' + latlng.lng.toFixed(4);
+        startMarker = L.marker(latlng, { draggable: true }).addTo(map).bindPopup('التحميل: ' + coordLabel).openPopup();
+        document.getElementById('startText').textContent = coordLabel;
         startMarker.on('dragend', function(ev) {
           startLatLng = ev.target.getLatLng();
-          document.getElementById('startText').textContent = startLatLng.lat.toFixed(4) + ', ' + startLatLng.lng.toFixed(4);
+          startLabel = startLatLng.lat.toFixed(4) + ', ' + startLatLng.lng.toFixed(4);
+          document.getElementById('startText').textContent = startLabel;
           updateRouteAndDistance();
         });
       } else {
         endLatLng = latlng;
+        endLabel = coordLabel;
         if (endMarker) map.removeLayer(endMarker);
-        endMarker = L.marker(latlng, { draggable: true }).addTo(map).bindPopup('موقع التنزيل (اسحب للتعديل)').openPopup();
-        document.getElementById('endText').textContent = latlng.lat.toFixed(4) + ', ' + latlng.lng.toFixed(4);
+        endMarker = L.marker(latlng, { draggable: true }).addTo(map).bindPopup('التنزيل: ' + coordLabel).openPopup();
+        document.getElementById('endText').textContent = coordLabel;
         endMarker.on('dragend', function(ev) {
           endLatLng = ev.target.getLatLng();
-          document.getElementById('endText').textContent = endLatLng.lat.toFixed(4) + ', ' + endLatLng.lng.toFixed(4);
+          endLabel = endLatLng.lat.toFixed(4) + ', ' + endLatLng.lng.toFixed(4);
+          document.getElementById('endText').textContent = endLabel;
           updateRouteAndDistance();
         });
       }
       updateRouteAndDistance();
+    }
+
+    function focusDistrict(name, lat, lng) {
+      const ll = L.latLng(lat, lng);
+      map.setView(ll, 13);
+      placeMarker(pickMode, ll, 'حي ' + name + ' - الرياض');
+      if (pickMode === 'start') setPickMode('end');
     }
 
     map.on('click', function(e) {
@@ -830,8 +945,9 @@
       if (endMarker) map.removeLayer(endMarker);
       if (routeLayer) map.removeLayer(routeLayer);
       startMarker = endMarker = routeLayer = startLatLng = endLatLng = null;
-      document.getElementById('startText').textContent = 'لم يتم التحديد';
-      document.getElementById('endText').textContent = 'لم يتم التحديد';
+      startLabel = endLabel = 'لم يتم التحديد';
+      document.getElementById('startText').textContent = startLabel;
+      document.getElementById('endText').textContent = endLabel;
       setPickMode('start');
       updateRouteAndDistance();
     }
@@ -846,13 +962,13 @@
             const lat = parseFloat(data[0].lat);
             const lon = parseFloat(data[0].lon);
             map.setView([lat, lon], 14);
-            placeMarker(pickMode, L.latLng(lat, lon));
+            placeMarker(pickMode, L.latLng(lat, lon), q + ' - الرياض');
             if (pickMode === 'start') setPickMode('end');
           } else {
-            alert('لم يتم العثور على الموقع، جرب كتابة اسم الحي.');
+            alert('لم يتم العثور على الموقع، اختر حياً من الأزرار أو اضغط على الخريطة.');
           }
         })
-        .catch(() => alert('تعذر البحث حالياً، يمكنك تحديد الموقع يدوياً بالضغط على الخريطة.'));
+        .catch(() => alert('تعذر البحث حالياً، يمكنك اختيار حي من الأزرار أو الضغط على الخريطة.'));
     }
 
     function changeBoxes(delta) {
@@ -972,11 +1088,11 @@
         normalWrap, bubbleWrap, fragileGlass,
         servicesAndWrapTotal, grandTotal,
         clientName: document.getElementById('clientName').value.trim(),
-        clientPhone: document.getElementById('clientPhone').value.trim(),
+        clientPhone: normalizeSaudiPhone(document.getElementById('clientPhone').value.trim()) || document.getElementById('clientPhone').value.trim(),
         arrivalTime: document.getElementById('arrivalTime').value,
         cargoDesc: document.getElementById('cargoDesc').value.trim(),
-        startCoords: startLatLng ? `https://maps.google.com/?q=${startLatLng.lat},${startLatLng.lng}` : 'لم يحدد',
-        endCoords: endLatLng ? `https://maps.google.com/?q=${endLatLng.lat},${endLatLng.lng}` : 'لم يحدد'
+        startCoords: startLatLng ? `${startLabel} — https://maps.google.com/?q=${startLatLng.lat},${startLatLng.lng}` : 'لم يحدد',
+        endCoords: endLatLng ? `${endLabel} — https://maps.google.com/?q=${endLatLng.lat},${endLatLng.lng}` : 'لم يحدد'
       };
     }
 
@@ -984,65 +1100,48 @@
       const d = getOrderDetails();
       document.getElementById('grandTotal').textContent = d.grandTotal + ' ريال';
       let hint = `السيارة: ${d.basePrice} ريال`;
-      if (d.boxesCount > 0) {
-        hint += ` | الكراتين (${d.boxesCount} × 5): +${d.boxesPrice} ريال`;
-      }
-      if (d.servicesAndWrapTotal > 0) {
-        hint += ` | الخدمات والتغليف: +${d.servicesAndWrapTotal} ريال`;
-      }
+      if (d.boxesCount > 0) hint += ` | الكراتين (${d.boxesCount} × 5): +${d.boxesPrice} ريال`;
+      if (d.servicesAndWrapTotal > 0) hint += ` | الخدمات والتغليف: +${d.servicesAndWrapTotal} ريال`;
       document.getElementById('priceBreakdownHint').textContent = hint;
     }
 
     function submitOrderToEmail(e) {
       e.preventDefault();
+      if (!validateSaudiPhone()) {
+        document.getElementById('clientPhone').focus();
+        return;
+      }
       const d = getOrderDetails();
-      const orderNum = consumeOrderNumber();
+      const orderNum = nextHiddenOrderNumber();
       const status = document.getElementById('statusMsg');
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.textContent = 'جاري إرسال الطلب...';
 
-      fetch(EMAIL_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: `طلب رقم #${orderNum} (${d.vehicleName}) - ${d.clientName} - ${d.grandTotal} ريال`,
-          _template: 'table',
-          _captcha: 'false',
-          "رقم الطلب": '#' + orderNum,
-          "السيارة المطلوبة": d.vehicleName,
-          "اسم العميل": d.clientName,
-          "رقم الجوال": d.clientPhone,
-          "وقت التحميل": d.arrivalTime,
-          "مسافة الطرق": currentVehicle === 'wanet' ? (d.km + ' كم') : 'داخل الرياض (رد واحد)',
-          "موقع التحميل": currentVehicle === 'wanet' ? d.startCoords : 'داخل الرياض',
-          "موقع التنزيل": currentVehicle === 'wanet' ? d.endCoords : 'داخل الرياض',
-          "توضيح الحمولة": d.cargoDesc,
-          "زجاج قابل للكسر": d.fragileGlass ? 'نعم' : 'لا',
-          "عدد الكراتين": d.boxesCount + ' (حساب الكراتين: ' + d.boxesPrice + ' ريال)',
-          "تركيب مطبخ جاهز": d.kitchenInstall ? 'نعم (100 ريال)' : 'لا',
-          "تركيب مكيف اسبليت": d.acCount + ' مكيف (' + d.acInstallCost + ' ريال)',
-          "مساعدة السائق": d.driverHelp ? 'نعم (30 ريال)' : 'لا',
-          "عامل إضافي": d.extraWorker ? 'نعم (30 ريال)' : 'لا',
-          "تغليف عادي": d.normalWrap ? 'نعم' : 'لا',
-          "تغليف فقاعات": d.bubbleWrap ? 'نعم' : 'لا',
-          "السعر النهائي": d.grandTotal + ' ريال'
-        })
-      })
-      .then(r => r.json())
-      .then(() => {
-        status.className = 'status-msg ok';
-        status.textContent = `تم إرسال الطلب رقم #${orderNum} بنجاح! السعر النهائي: ${d.grandTotal} ريال.`;
-        gtag_report_conversion();
-      })
-      .catch(() => {
-        status.className = 'status-msg err';
-        status.textContent = `تعذر الإرسال التلقائي للطلب #${orderNum}، يرجى المحاولة مرة أخرى.`;
-      })
-      .finally(() => {
-        btn.disabled = false;
-        btn.textContent = 'إرسال الطلب وتأكيد السعر النهائي';
+      fireEmailFast({
+        _subject: `طلب رقم #${orderNum} (${d.vehicleName}) - ${d.clientName} - ${d.grandTotal} ريال`,
+        _template: 'table',
+        _captcha: 'false',
+        "رقم الطلب": '#' + orderNum,
+        "السيارة المطلوبة": d.vehicleName,
+        "اسم العميل": d.clientName,
+        "رقم الجوال": d.clientPhone,
+        "وقت التحميل": d.arrivalTime,
+        "مسافة الطرق": currentVehicle === 'wanet' ? (d.km + ' كم') : 'داخل الرياض (رد واحد)',
+        "موقع التحميل": currentVehicle === 'wanet' ? d.startCoords : 'داخل الرياض',
+        "موقع التنزيل": currentVehicle === 'wanet' ? d.endCoords : 'داخل الرياض',
+        "توضيح الحمولة": d.cargoDesc,
+        "زجاج قابل للكسر": d.fragileGlass ? 'نعم' : 'لا',
+        "عدد الكراتين": d.boxesCount + ' (حساب الكراتين: ' + d.boxesPrice + ' ريال)',
+        "تركيب مطبخ جاهز": d.kitchenInstall ? 'نعم (100 ريال)' : 'لا',
+        "تركيب مكيف اسبليت": d.acCount + ' مكيف (' + d.acInstallCost + ' ريال)',
+        "مساعدة السائق": d.driverHelp ? 'نعم (30 ريال)' : 'لا',
+        "عامل إضافي": d.extraWorker ? 'نعم (30 ريال)' : 'لا',
+        "تغليف عادي": d.normalWrap ? 'نعم' : 'لا',
+        "تغليف فقاعات": d.bubbleWrap ? 'نعم' : 'لا',
+        "السعر النهائي": d.grandTotal + ' ريال'
       });
+
+      status.className = 'status-msg ok';
+      status.textContent = `تم إرسال الطلب (#${orderNum}) فوراً! السعر النهائي: ${d.grandTotal} ريال.`;
+      gtag_report_conversion();
     }
 
     function toggleChatModal() {
@@ -1051,45 +1150,28 @@
 
     function sendChatToEmail(e) {
       e.preventDefault();
-      const orderNum = consumeOrderNumber();
+      const orderNum = nextHiddenOrderNumber();
       const name = document.getElementById('chatName').value.trim();
-      const phone = document.getElementById('chatPhone').value.trim();
+      const rawPhone = document.getElementById('chatPhone').value.trim();
+      const phone = normalizeSaudiPhone(rawPhone) || rawPhone;
       const msg = document.getElementById('chatMsg').value.trim();
       const status = document.getElementById('chatStatus');
-      const btn = document.getElementById('chatSendBtn');
-      btn.disabled = true;
-      btn.textContent = 'جاري الإرسال...';
 
-      fetch(EMAIL_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: `دردشة فورية #${orderNum} - ${name}`,
-          _template: 'table',
-          _captcha: 'false',
-          "رقم التذكرة": '#' + orderNum,
-          "الاسم": name,
-          "رقم الجوال": phone,
-          "الرسالة": msg
-        })
-      })
-      .then(r => r.json())
-      .then(() => {
-        status.style.color = '#166534';
-        status.textContent = `تم إرسال رسالتك (#${orderNum})، سنرد عليك فوراً.`;
-        document.getElementById('chatMsg').value = '';
-      })
-      .catch(() => {
-        status.style.color = '#dc2626';
-        status.textContent = 'تعذر الإرسال، حاول مرة أخرى.';
-      })
-      .finally(() => {
-        btn.disabled = false;
-        btn.textContent = 'إرسال الرسالة';
+      fireEmailFast({
+        _subject: `دردشة فورية #${orderNum} - ${name}`,
+        _template: 'table',
+        _captcha: 'false',
+        "رقم التذكرة": '#' + orderNum,
+        "الاسم": name,
+        "رقم الجوال": phone,
+        "الرسالة": msg
       });
+
+      status.style.color = '#166534';
+      status.textContent = `تم إرسال رسالتك (#${orderNum}) فوراً، سنرد عليك قريباً.`;
+      document.getElementById('chatMsg').value = '';
     }
 
-    updateOrderBadge();
     calculateTotal();
   </script>
 </body>
