@@ -32,7 +32,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فدي للنقليات | FADI TRANSPORT - حلول نقل وشحن لوجستية</title>
-  <meta name="description" content="فدي للنقليات - نقل أغراض بالونيت 2 غمارة يبدأ من 57 ريال ونقل أثاث مع التركيب 250 ريال داخل الرياض." />
+  <meta name="description" content="فدي للنقليات - نقل أغراض بالونيت 2 غمارة يبدأ من 57 ريال ونقل أثاث وشحن داخل الرياض وبين مدن السعودية." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -237,7 +237,7 @@
       border: 1.5px solid var(--navy);
       border-radius: 10px;
       box-shadow: 0 14px 30px rgba(14,30,54,0.18);
-      max-height: 250px;
+      max-height: 260px;
       overflow-y: auto;
       z-index: 900;
       margin-top: 4px;
@@ -373,6 +373,13 @@
       margin-bottom: 14px;
     }
     .dyna-note small { display: block; margin-top: 4px; font-size: 13px; color: #0f172a; }
+    .dyna-limit-warn {
+      display: block;
+      margin-top: 6px;
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: 900;
+    }
 
     .total-box {
       background: var(--navy);
@@ -558,8 +565,8 @@
 
   <section class="section-wrap" id="pricing-calc">
     <div class="card-box">
-      <h2 class="sec-title">احسب بنفسك تكلفة نقل أغراضك (شحن داخلي)</h2>
-      <p class="sec-sub">اختر السيارة المطلوبة أولاً ليظهر لك التسعير المناسب تلقائياً.</p>
+      <h2 class="sec-title">احسب بنفسك تكلفة نقل أغراضك (داخل الرياض وبين المدن)</h2>
+      <p class="sec-sub">اختر السيارة المطلوبة وحدد موقع التحميل والتنزيل ليظهر لك التسعير الدقيق تلقائياً.</p>
       <div class="notice-box">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
 
       <label style="font-size:15px; margin-bottom:8px;">السيارة المطلوبة:</label>
@@ -570,12 +577,12 @@
         </button>
         <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">
           🛻 دينا مكشوفة
-          <small>سعر موحد 250 ريال داخل الرياض</small>
+          <small>داخل الرياض 250 ريال | خارج الرياض 1500 ريال / 1000 كم</small>
           <span class="box-size-tag">ملحوظة: طول الصندوق 4 متر</span>
         </button>
         <button type="button" class="veh-btn" id="veh-dyna-box" onclick="selectVehicle('dyna_box')">
           📦 دينا صندوق
-          <small>سعر موحد 500 ريال داخل الرياض</small>
+          <small>داخل الرياض 500 ريال | خارج الرياض 2000 ريال / 1000 كم</small>
           <span class="box-size-tag">ملحوظة: طول الصندوق 5 متر</span>
         </button>
       </div>
@@ -589,7 +596,7 @@
               type="text"
               id="mapSearchInput"
               autocomplete="off"
-              placeholder="ابحث في الرياض: حي، شارع، محل، معلم، أو رمز وطني..."
+              placeholder="ابحث في الرياض أو أي مدينة بالسعودية: حي، شارع، محل، معلم..."
               oninput="handleLiveMapSearch()"
             />
             <button type="button" class="btn-search-map" onclick="searchLocationOnMap()">🔍 بحث</button>
@@ -604,7 +611,7 @@
         </div>
 
         <div id="map"></div>
-        <div class="map-hint">💡 ابدأ بالكتابة للبحث الذكي عن أي مكان في الرياض، أو اضغط/اسحب السهم مباشرة على الخريطة.</div>
+        <div class="map-hint">💡 اكتب اسم الحي أو المدينة أو الشارع في السعودية، أو اضغط/اسحب السهم مباشرة على الخريطة.</div>
 
         <div class="coords-summary">
           <div>موقع التحميل: <span id="startText" style="color:var(--navy);">لم يتم التحديد</span></div>
@@ -828,7 +835,7 @@
       }
     }
 
-    const map = L.map('map').setView([24.7136, 46.6753], 11);
+    const map = L.map('map').setView([24.7136, 46.6753], 10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
 
     let pickMode = 'start', startMarker = null, endMarker = null, routeLayer = null, startLatLng = null, endLatLng = null;
@@ -858,15 +865,17 @@
           const km = Math.max(1, Math.round((route.distance / 1000) * 10) / 10);
           if (routeLayer) map.removeLayer(routeLayer);
           routeLayer = L.geoJSON(route.geometry, { style: { color: '#0e1e36', weight: 5 } }).addTo(map);
+          map.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
           document.getElementById('distanceKm').value = km;
           document.getElementById('distText').textContent = km + ' كم';
           calculateTotal();
           return;
         }
       } catch (e) {}
-      const fallbackKm = Math.max(1, Math.round((startLatLng.distanceTo(endLatLng) / 1000) * 1.35 * 10) / 10);
+      const fallbackKm = Math.max(1, Math.round((startLatLng.distanceTo(endLatLng) / 1000) * 1.25 * 10) / 10);
       if (routeLayer) map.removeLayer(routeLayer);
       routeLayer = L.polyline([startLatLng, endLatLng], { color: '#0e1e36', weight: 4, dashArray: '6,6' }).addTo(map);
+      map.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
       document.getElementById('distanceKm').value = fallbackKm;
       document.getElementById('distText').textContent = fallbackKm + ' كم';
       calculateTotal();
@@ -917,9 +926,55 @@
       updateRouteAndDistance();
     }
 
-    function queryRiyadhPlaces(q) {
-      const url = 'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=sa&limit=8&viewbox=46.35,25.05,47.15,24.35&q=' + encodeURIComponent(q + ' الرياض');
-      return fetch(url).then(r => r.json()).catch(() => []);
+    /* محرك بحث حديث مزدوج (Photon + Nominatim) لكل السعودية والرياض */
+    async function querySaudiPlaces(q) {
+      const results = [];
+      const seen = new Set();
+
+      const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=24.7136&lon=46.6753&limit=8`;
+      const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=sa&accept-language=ar&limit=8&q=${encodeURIComponent(q)}`;
+
+      const [pRes, nRes] = await Promise.allSettled([
+        fetch(photonUrl).then(r => r.json()),
+        fetch(nomUrl).then(r => r.json())
+      ]);
+
+      if (pRes.status === 'fulfilled' && pRes.value && Array.isArray(pRes.value.features)) {
+        for (const f of pRes.value.features) {
+          const props = f.properties || {};
+          const country = (props.countrycode || props.country || '').toLowerCase();
+          if (country && country !== 'sa' && !country.includes('saudi') && !country.includes('السعودية')) continue;
+          const [lon, lat] = f.geometry.coordinates;
+          const parts = [props.name, props.district || props.suburb, props.city || props.state].filter(Boolean);
+          const label = parts.join(' - ') || q;
+          const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            results.push({ lat, lon, label });
+          }
+        }
+      }
+
+      if (nRes.status === 'fulfilled' && Array.isArray(nRes.value)) {
+        for (const item of nRes.value) {
+          const lat = parseFloat(item.lat);
+          const lon = parseFloat(item.lon);
+          const addr = item.address || {};
+          const parts = [
+            item.name,
+            addr.suburb || addr.neighbourhood || addr.road,
+            addr.city || addr.town || addr.state
+          ].filter(Boolean);
+          const label = parts.length ? [...new Set(parts)].join(' - ') : item.display_name.split(',').slice(0, 3).join(' - ');
+          const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            results.push({ lat, lon, label });
+          }
+        }
+      }
+
+      return results.slice(0, 10);
     }
 
     function handleLiveMapSearch() {
@@ -928,19 +983,18 @@
       clearTimeout(searchDebounceTimer);
       if (q.length < 2) { box.classList.remove('open'); box.innerHTML = ''; return; }
       searchDebounceTimer = setTimeout(async () => {
-        const results = await queryRiyadhPlaces(q);
-        if (!results || !results.length) { box.classList.remove('open'); return; }
-        box.innerHTML = results.map(item => {
-          const title = item.display_name.split(',').slice(0, 3).join(' - ');
-          return `<div class="suggestion-item" onclick="selectSearchResult(${item.lat}, ${item.lon}, '${title.replace(/'/g, "\\'")}')">📍 ${title}</div>`;
-        }).join('');
+        const results = await querySaudiPlaces(q);
+        if (!results.length) { box.classList.remove('open'); return; }
+        box.innerHTML = results.map(item =>
+          `<div class="suggestion-item" onclick="selectSearchResult(${item.lat}, ${item.lon}, '${item.label.replace(/'/g, "\\'")}')">📍 ${item.label}</div>`
+        ).join('');
         box.classList.add('open');
-      }, 260);
+      }, 220);
     }
 
     function selectSearchResult(lat, lon, label) {
       const ll = L.latLng(parseFloat(lat), parseFloat(lon));
-      map.setView(ll, 15);
+      map.setView(ll, 14);
       placeMarker(pickMode, ll, label);
       document.getElementById('mapSearchInput').value = label;
       document.getElementById('searchSuggestions').classList.remove('open');
@@ -950,13 +1004,11 @@
     async function searchLocationOnMap() {
       const q = document.getElementById('mapSearchInput').value.trim();
       if (!q) return;
-      const results = await queryRiyadhPlaces(q);
-      if (results && results.length > 0) {
-        const item = results[0];
-        const title = item.display_name.split(',').slice(0, 3).join(' - ');
-        selectSearchResult(item.lat, item.lon, title);
+      const results = await querySaudiPlaces(q);
+      if (results.length > 0) {
+        selectSearchResult(results[0].lat, results[0].lon, results[0].label);
       } else {
-        alert('لم يتم العثور على الموقع، جرب كتابة اسم أقرب شارع أو حي أو اضغط على الخريطة.');
+        alert('لم يتم العثور على الموقع، جرب كتابة اسم أقرب مدينة أو حي أو شارع.');
       }
     }
 
@@ -969,36 +1021,108 @@
     function changeBoxes(delta) { boxesCount = Math.max(0, boxesCount + delta); document.getElementById('boxesCountDisplay').textContent = boxesCount; calculateTotal(); }
     function changeAc(delta) { acCount = Math.max(0, acCount + delta); document.getElementById('acCountDisplay').textContent = acCount; calculateTotal(); }
 
+    function isInsideRiyadh(km) {
+      const riyadhCenter = L.latLng(24.7136, 46.6753);
+      if (startLatLng && endLatLng) {
+        const dStart = startLatLng.distanceTo(riyadhCenter) / 1000;
+        const dEnd = endLatLng.distanceTo(riyadhCenter) / 1000;
+        return dStart <= 55 && dEnd <= 55 && km <= 60;
+      }
+      return km <= 50;
+    }
+
     function selectVehicle(v) {
       currentVehicle = v;
       document.getElementById('veh-wanet').classList.toggle('active', v === 'wanet');
       document.getElementById('veh-dyna-open').classList.toggle('active', v === 'dyna_open');
       document.getElementById('veh-dyna-box').classList.toggle('active', v === 'dyna_box');
-      const mapSec = document.getElementById('mapSection'), distWrap = document.getElementById('distanceFieldWrap'), dynaInfo = document.getElementById('dynaInfoBox'), dynaExtras = document.getElementById('dynaExtrasBox'), wrapDriver = document.getElementById('wrapDriverHelp'), wrapWorker = document.getElementById('wrapExtraWorker'), normalPriceEl = document.getElementById('normalWrapPrice'), bubblePriceEl = document.getElementById('bubbleWrapPrice'), boxesLabel = document.getElementById('boxesLabel');
+
+      const dynaInfo = document.getElementById('dynaInfoBox');
+      const dynaExtras = document.getElementById('dynaExtrasBox');
+      const wrapDriver = document.getElementById('wrapDriverHelp');
+      const wrapWorker = document.getElementById('wrapExtraWorker');
+      const normalPriceEl = document.getElementById('normalWrapPrice');
+      const bubblePriceEl = document.getElementById('bubbleWrapPrice');
+      const boxesLabel = document.getElementById('boxesLabel');
+
       if (v === 'wanet') {
-        mapSec.style.display = 'block'; distWrap.style.display = 'block'; dynaInfo.style.display = 'none'; dynaExtras.style.display = 'none'; wrapDriver.style.display = 'flex'; wrapWorker.style.display = 'flex';
-        document.getElementById('kitchenInstall').checked = false; acCount = 0; document.getElementById('acCountDisplay').textContent = '0';
-        normalPriceEl.textContent = '+20 ريال'; bubblePriceEl.textContent = '+50 ريال'; boxesLabel.textContent = 'هل تحتاج كراتين؟ (5 ريال للكرتونة)';
-        setTimeout(() => map.invalidateSize(), 150);
+        dynaInfo.style.display = 'none';
+        dynaExtras.style.display = 'none';
+        wrapDriver.style.display = 'flex';
+        wrapWorker.style.display = 'flex';
+        document.getElementById('kitchenInstall').checked = false;
+        acCount = 0;
+        document.getElementById('acCountDisplay').textContent = '0';
+        normalPriceEl.textContent = '+20 ريال';
+        bubblePriceEl.textContent = '+50 ريال';
+        boxesLabel.textContent = 'هل تحتاج كراتين؟ (5 ريال للكرتونة)';
       } else {
-        mapSec.style.display = 'none'; distWrap.style.display = 'none'; dynaInfo.style.display = 'block'; dynaExtras.style.display = 'block'; wrapDriver.style.display = 'none'; wrapWorker.style.display = 'none';
-        document.getElementById('driverHelp').checked = false; document.getElementById('extraWorker').checked = false;
-        normalPriceEl.textContent = '+50 ريال'; bubblePriceEl.textContent = '+150 ريال'; boxesLabel.textContent = 'كراتين إضافية (5 ريال للكرتونة من أول كرتونة)';
-        dynaInfo.innerHTML = v === 'dyna_open'
-          ? 'سعر الرد بالدينا المكشوفة (طول الصندوق 4 متر) داخل الرياض: 250 ريال شامل تركيب غرف النوم + الكراتين الإضافية من أول كرتونة بـ 5 ريال.<small>هذا السعر سعر رد واحد</small>'
-          : 'سعر الرد بالدينا الصندوق (طول الصندوق 5 متر) داخل الرياض: 500 ريال + الكراتين الإضافية من أول كرتونة بـ 5 ريال.<small>هذا السعر سعر رد واحد</small>';
+        dynaInfo.style.display = 'block';
+        dynaExtras.style.display = 'block';
+        wrapDriver.style.display = 'none';
+        wrapWorker.style.display = 'none';
+        document.getElementById('driverHelp').checked = false;
+        document.getElementById('extraWorker').checked = false;
+        boxesLabel.textContent = 'كراتين إضافية (5 ريال للكرتونة من أول كرتونة)';
+
+        if (v === 'dyna_open') {
+          normalPriceEl.textContent = '+50 ريال';
+          bubblePriceEl.textContent = '+150 ريال';
+          dynaInfo.innerHTML =
+            'دينا مكشوفة (طول الصندوق 4 متر): داخل الرياض 250 ريال شامل تركيب غرف النوم (رد واحد) | خارج الرياض 1500 ريال لكل 1000 كم ويزيد السعر بزيادة المسافة.' +
+            '<span class="dyna-limit-warn">⚠️ ملحوظة هامة: الحمولة لا تتعدى المسموح به لحمولة السيارة.</span>';
+        } else {
+          normalPriceEl.textContent = '+200 ريال';
+          bubblePriceEl.textContent = '+300 ريال';
+          dynaInfo.innerHTML =
+            'دينا صندوق (طول الصندوق 5 متر): داخل الرياض 500 ريال (رد واحد) | خارج الرياض 2000 ريال لكل 1000 كم ويزيد السعر بزيادة المسافة.' +
+            '<span class="dyna-limit-warn">⚠️ ملحوظة هامة: الحمولة لا تتعدى المسموح به لحمولة السيارة.</span>';
+        }
       }
       calculateTotal();
     }
 
-    function getWanetPrice(km) { if (km <= 5) return 57; if (km >= 50) return 180; return Math.round(57 + ((km - 5) * ((180 - 57) / 45))); }
+    /* تسعير الونيت: داخل الرياض (57 - 180) | خارج الرياض (1200 ريال لكل 1000 كم = 1.2 ريال/كم) */
+    function getWanetPrice(km, insideRiyadh) {
+      if (insideRiyadh) {
+        if (km <= 5) return 57;
+        if (km >= 50) return 180;
+        return Math.round(57 + ((km - 5) * ((180 - 57) / 45)));
+      }
+      return Math.max(100, Math.round(km * 1.2));
+    }
+
+    /* تسعير الدينا: داخل الرياض (250 / 500) | خارج الرياض (1500 / 2000 لكل 1000 كم) */
+    function getDynaPrice(type, km, insideRiyadh) {
+      if (insideRiyadh) {
+        return type === 'dyna_open' ? 250 : 500;
+      }
+      const ratePerKm = type === 'dyna_open' ? 1.5 : 2.0; // 1500/1000 = 1.5 | 2000/1000 = 2.0
+      return Math.round(km * ratePerKm);
+    }
 
     function getOrderDetails() {
       const km = parseFloat(document.getElementById('distanceKm').value) || 0;
-      let vehicleName = 'ونيت (2 غمارة)', basePrice = 0, normalWrapCost = 20, bubbleWrapCost = 50;
-      if (currentVehicle === 'wanet') { basePrice = getWanetPrice(km); }
-      else if (currentVehicle === 'dyna_open') { vehicleName = 'دينا مكشوفة (صندوق 4 متر)'; basePrice = 250; normalWrapCost = 50; bubbleWrapCost = 150; }
-      else { vehicleName = 'دينا صندوق (صندوق 5 متر)'; basePrice = 500; normalWrapCost = 50; bubbleWrapCost = 150; }
+      const insideRiyadh = isInsideRiyadh(km);
+      let vehicleName = 'ونيت (2 غمارة)';
+      let basePrice = 0;
+      let normalWrapCost = 20;
+      let bubbleWrapCost = 50;
+
+      if (currentVehicle === 'wanet') {
+        basePrice = getWanetPrice(km, insideRiyadh);
+      } else if (currentVehicle === 'dyna_open') {
+        vehicleName = 'دينا مكشوفة (صندوق 4 متر)';
+        basePrice = getDynaPrice('dyna_open', km, insideRiyadh);
+        normalWrapCost = 50;
+        bubbleWrapCost = 150;
+      } else {
+        vehicleName = 'دينا صندوق (صندوق 5 متر)';
+        basePrice = getDynaPrice('dyna_box', km, insideRiyadh);
+        normalWrapCost = 200;
+        bubbleWrapCost = 300;
+      }
+
       const boxesPrice = boxesCount * 5;
       const driverHelp = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked;
       const extraWorker = currentVehicle === 'wanet' && document.getElementById('extraWorker').checked;
@@ -1007,10 +1131,21 @@
       const normalWrap = document.getElementById('normalWrap').checked;
       const bubbleWrap = document.getElementById('bubbleWrap').checked;
       const fragileGlass = document.getElementById('fragileGlass').checked;
-      const servicesAndWrapTotal = (driverHelp ? 30 : 0) + (extraWorker ? 30 : 0) + (kitchenInstall ? 100 : 0) + acInstallCost + (normalWrap ? normalWrapCost : 0) + (bubbleWrap ? bubbleWrapCost : 0);
+
+      const servicesAndWrapTotal =
+        (driverHelp ? 30 : 0) +
+        (extraWorker ? 30 : 0) +
+        (kitchenInstall ? 100 : 0) +
+        acInstallCost +
+        (normalWrap ? normalWrapCost : 0) +
+        (bubbleWrap ? bubbleWrapCost : 0);
+
       const grandTotal = basePrice + boxesPrice + servicesAndWrapTotal;
+      const scopeLabel = insideRiyadh ? 'داخل الرياض' : `خارج الرياض / بين المدن (${km} كم)`;
+
       return {
-        vehicleName, km, basePrice, boxesCount, boxesPrice, driverHelp, extraWorker, kitchenInstall, acCount, acInstallCost,
+        vehicleName, km, insideRiyadh, scopeLabel, basePrice, boxesCount, boxesPrice,
+        driverHelp, extraWorker, kitchenInstall, acCount, acInstallCost,
         normalWrap, bubbleWrap, fragileGlass, servicesAndWrapTotal, grandTotal,
         clientName: document.getElementById('clientName').value.trim(),
         clientPhone: normalizeSaudiPhone(document.getElementById('clientPhone').value.trim()) || document.getElementById('clientPhone').value.trim(),
@@ -1024,7 +1159,7 @@
     function calculateTotal() {
       const d = getOrderDetails();
       document.getElementById('grandTotal').textContent = d.grandTotal + ' ريال';
-      let hint = `السيارة: ${d.basePrice} ريال`;
+      let hint = `${d.scopeLabel} | السيارة: ${d.basePrice} ريال`;
       if (d.boxesCount > 0) hint += ` | الكراتين (${d.boxesCount} × 5): +${d.boxesPrice} ريال`;
       if (d.servicesAndWrapTotal > 0) hint += ` | الخدمات والتغليف: +${d.servicesAndWrapTotal} ريال`;
       document.getElementById('priceBreakdownHint').textContent = hint;
@@ -1042,7 +1177,7 @@
         client_name: d.clientName,
         client_phone: d.clientPhone,
         arrival_time: d.arrivalTime,
-        distance_text: currentVehicle === 'wanet' ? (d.km + ' كم') : 'داخل الرياض (رد واحد)',
+        distance_text: `${d.km} كم (${d.scopeLabel})`,
         cargo_desc: d.cargoDesc,
         boxes_summary: d.boxesCount + ' (' + d.boxesPrice + ' ريال)',
         kitchen_text: d.kitchenInstall ? 'نعم (100 ريال)' : 'لا',
@@ -1055,10 +1190,11 @@
         _subject: `طلب جديد (${d.vehicleName}) - ${d.clientName} - ${d.grandTotal} ريال`,
         _template: 'table', _captcha: 'false',
         "وقت التسجيل": new Date().toLocaleString('ar-SA'),
+        "النطاق": d.scopeLabel,
         "السيارة المطلوبة": d.vehicleName, "اسم العميل": d.clientName, "رقم الجوال": d.clientPhone,
-        "وقت التحميل": d.arrivalTime, "مسافة الطرق": currentVehicle === 'wanet' ? (d.km + ' كم') : 'داخل الرياض (رد واحد)',
-        "موقع التحميل": currentVehicle === 'wanet' ? d.startCoords : 'داخل الرياض',
-        "موقع التنزيل": currentVehicle === 'wanet' ? d.endCoords : 'داخل الرياض',
+        "وقت التحميل": d.arrivalTime, "مسافة الطرق": d.km + ' كم',
+        "موقع التحميل": d.startCoords,
+        "موقع التنزيل": d.endCoords,
         "توضيح الحمولة": d.cargoDesc, "زجاج قابل للكسر": d.fragileGlass ? 'نعم' : 'لا',
         "عدد الكراتين": d.boxesCount + ' (' + d.boxesPrice + ' ريال)',
         "تركيب مطبخ جاهز": d.kitchenInstall ? 'نعم (100 ريال)' : 'لا',
