@@ -8,227 +8,538 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
   </script>
-  <script>
-    function gtag_report_conversion(url) {
-      var opened = false;
-      var callback = function () {
-        if (opened) return;
-        opened = true;
-        if (typeof url !== 'undefined' && url) {
-          window.open(url, '_blank', 'noopener,noreferrer');
-        }
-      };
-      if (typeof gtag === 'function') {
-        gtag('event', 'conversion', {
-          'send_to': 'AW-17608324927/vf4HCIfv3aQbEL_upsxB',
-          'event_callback': callback
-        });
-      }
-      setTimeout(callback, 400);
-      return false;
-    }
-  </script>
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شراء الأثاث المستعمل بالرياض | فدي للنقليات</title>
-  <meta name="description" content="نشتري الأثاث المستعمل وغرف النوم والمجالس والمكيفات والأجهزة الكهربائية في جميع أحياء الرياض. أرسل الحي والصور واتساب للتسعير الفوري." />
+  <title>فدي للنقليات | الأثاث المستعمل - FADI TRANSPORT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "شراء الأثاث المستعمل بالرياض",
-    "serviceType": "شراء أثاث مستعمل",
-    "provider": {
-      "@type": "MovingCompany",
-      "name": "فدي للنقليات",
-      "telephone": "+966530395663",
-      "url": "https://fadi-transport.vercel.app/used.html"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Riyadh"
-    }
-  }
-  </script>
-
   <style>
-    :root { --navy:#0f172a; --navy-2:#1e293b; --white:#fff; --bg:#f8fafc; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --orange:#f97316; --orange-dark:#ea580c; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding-bottom:84px; }
-    header { position:sticky; top:0; z-index:1000; background:var(--navy); color:var(--white); border-bottom:2px solid var(--orange); }
-    .nav-wrap { max-width:1120px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    .brand { color:var(--white); text-decoration:none; font-weight:900; font-size:19px; display:flex; align-items:center; gap:8px; }
-    .brand span { background:var(--orange); color:var(--white); padding:2px 10px; border-radius:8px; font-size:14px; }
-    .top-btn { background:var(--orange); color:var(--white); text-decoration:none; padding:8px 15px; border-radius:999px; font-weight:800; font-size:13px; }
-    .pages-bar { background:var(--navy-2); overflow-x:auto; -webkit-overflow-scrolling:touch; }
-    .pages-inner { max-width:1120px; margin:0 auto; padding:8px 16px; display:flex; gap:8px; min-width:max-content; }
-    .pages-inner a { color:#e2e8f0; text-decoration:none; font-size:13px; font-weight:700; padding:6px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.12); white-space:nowrap; }
-    .pages-inner a.active, .pages-inner a:hover { background:var(--orange); color:var(--white); border-color:var(--orange); }
-    .hero { background:linear-gradient(160deg,var(--navy) 0%,#172554 100%); color:var(--white); padding:28px 16px 38px; }
-    .container { max-width:960px; margin:0 auto; }
-    .hero-top { text-align:center; margin-bottom:20px; }
-    .hero-top h1 { font-size:clamp(24px,5vw,34px); font-weight:900; margin-bottom:8px; }
-    .hero-top h1 span { color:var(--orange); }
-    .hero-top p { color:#cbd5e1; font-size:15px; max-width:640px; margin:0 auto; }
-    .form-box { background:var(--white); color:var(--text); border-radius:18px; padding:22px; box-shadow:0 18px 36px rgba(0,0,0,0.25); border-top:4px solid var(--orange); }
-    .form-box h2 { font-size:18px; font-weight:900; color:var(--navy); margin-bottom:14px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
-    label { display:block; font-size:13px; font-weight:800; color:var(--navy); margin-bottom:5px; }
-    input, select, textarea { width:100%; padding:11px 12px; border:1.5px solid #cbd5e1; border-radius:10px; font-family:'Cairo',sans-serif; font-size:14px; background:#f8fafc; color:var(--text); }
-    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--orange); background:var(--white); }
-    textarea { min-height:95px; resize:vertical; }
-    .note-box { background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:800; margin-bottom:14px; }
-    .btn-send { width:100%; background:var(--orange); color:var(--white); border:none; border-radius:12px; padding:15px; font-family:'Cairo',sans-serif; font-size:16px; font-weight:900; cursor:pointer; }
-    .btn-send:hover { background:var(--orange-dark); }
-    section.sec { padding:34px 16px; }
-    .cards-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-    .card { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:18px; }
-    .card h3 { font-size:16px; font-weight:800; color:var(--navy); margin-bottom:8px; }
-    .card ul { padding-right:18px; font-size:14px; color:var(--muted); }
-    .card li { margin-bottom:6px; }
-    footer { background:var(--navy); color:#cbd5e1; text-align:center; padding:20px 16px; font-size:13px; }
-    footer a { color:var(--orange); text-decoration:none; font-weight:700; }
-    .bottom-bar { position:fixed; bottom:0; left:0; right:0; background:var(--navy); border-top:2px solid var(--orange); padding:10px 14px; display:flex; gap:10px; justify-content:center; z-index:1000; }
-    .bottom-bar a { flex:1; max-width:220px; text-align:center; text-decoration:none; padding:11px; border-radius:10px; font-weight:800; font-size:14px; }
-    .bb-wa { background:var(--orange); color:var(--white); }
-    .bb-call { background:var(--navy-2); color:var(--white); border:1px solid rgba(255,255,255,0.2); }
+    :root {
+      --navy: #0e1e36;
+      --navy-dark: #081224;
+      --gold: #d4a84f;
+      --gold-bright: #eab308;
+      --white: #ffffff;
+      --bg: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 70px;
+    }
+    .utility-bar { background: var(--navy-dark); color: #e2e8f0; font-size: 13px; padding: 6px 16px; }
+    .utility-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+    .lang-btn {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    header {
+      background: var(--white);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(14,30,54,0.08);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-titles strong { display: block; color: var(--navy); font-size: 20px; font-weight: 900; line-height: 1.1; }
+    .logo-titles span { color: #9a7324; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 800; }
+    .nav-links a:hover, .nav-links a.active { color: #b48224; }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(10,22,42,0.94) 0%, rgba(10,22,42,0.80) 58%, rgba(10,22,42,0.40) 100%),
+        url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white);
+      padding: 42px 16px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(28px, 4.5vw, 42px); font-weight: 900; margin-bottom: 8px; }
+    .hero p { color: #f8fafc; font-size: 15px; max-width: 760px; font-weight: 700; }
+
+    .section-wrap { max-width: 1040px; margin: 28px auto; padding: 0 16px; }
+    .card-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(14,30,54,0.08);
+      border-top: 4px solid var(--navy);
+    }
+    .lead-banner {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .choice-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: center;
+    }
+    .choice-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice-card.selected {
+      background: var(--navy);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    label.field-label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    input[type="text"], input[type="tel"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      background: #f8fafc;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .photo-box {
+      background: #f8fafc;
+      border: 2px dashed var(--navy);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .photo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .photo-head strong { color: var(--navy); font-size: 15px; font-weight: 900; }
+    .photo-counter {
+      background: var(--navy);
+      color: var(--gold-bright);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .photo-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .btn-photo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-photo.primary {
+      background: linear-gradient(135deg, #e5c16c, #b98b2e);
+      color: var(--navy-dark);
+      border-color: var(--navy-dark);
+    }
+    .photo-hint { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+    }
+    .preview-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      aspect-ratio: 1 / 1;
+    }
+    .preview-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .preview-del {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .preview-num {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(14, 30, 54, 0.85);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .phone-status { margin-top: 5px; font-size: 12px; font-weight: 800; min-height: 18px; }
+    .phone-status.valid { color: var(--ok); }
+    .phone-status.invalid { color: var(--danger); }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--navy);
+      color: var(--gold-bright);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 15px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .status-msg { display: none; margin-top: 14px; padding: 13px; border-radius: 10px; font-weight: 800; text-align: center; }
+    .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
+
+    footer { max-width: 1040px; margin: 24px auto 0; padding: 16px; text-align: center; font-size: 13px; color: var(--muted); font-weight: 700; }
+    footer a { color: var(--navy); text-decoration: none; margin: 0 8px; }
   </style>
 </head>
 <body>
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <button type="button" class="lang-btn" onclick="toggleLang()" id="langToggle">EN</button>
+    </div>
+  </div>
 
   <header>
-    <div class="nav-wrap">
-      <a href="index.html" class="brand"><span>فدي</span> فدي للنقليات</a>
-      <a href="#" id="top-wa" class="top-btn">واتساب: <span class="js-phone">0530395663</span></a>
+    <div class="header-inner">
+      <a href="index.html" class="logo-wrap">
+        <svg width="50" height="36" viewBox="0 0 80 56" fill="none"><path d="M8 34C22 16 44 10 72 12C54 18 42 26 32 38L8 34Z" fill="#d4a84f"/><path d="M18 42C32 28 50 22 74 22C58 29 46 37 38 47L18 42Z" fill="#0e1e36"/></svg>
+        <div class="logo-titles">
+          <strong data-ar="فدي للنقليات" data-en="FADI TRANSPORT">فدي للنقليات</strong>
+          <span>FADI TRANSPORT</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
+        <a href="used.html" class="active" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
+        <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
+        <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
+        <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
+      </nav>
     </div>
-    <nav class="pages-bar" aria-label="صفحات الخدمات">
-      <div class="pages-inner">
-        <a href="index.html">الونيت ونقل الأغراض</a>
-        <a href="dyna.html">دينا نقل العفش</a>
-        <a href="domestic.html">الشحن الداخلي</a>
-        <a href="uae.html">الشحن إلى الإمارات</a>
-        <a href="qatar.html">الشحن إلى قطر</a>
-        <a href="jordan.html">الشحن إلى الأردن</a>
-        <a href="lebanon.html">الشحن إلى لبنان</a>
-        <a href="palestine.html">الشحن إلى فلسطين</a>
-        <a href="parcels.html">توصيل الطرود للشركات</a>
-        <a href="used.html" class="active">شراء الأثاث المستعمل</a>
-      </div>
-    </nav>
   </header>
 
   <section class="hero">
-    <div class="container">
-      <div class="hero-top">
-        <h1>شراء الأثاث المستعمل <span>في الرياض</span></h1>
-        <p>اكتب اسم الحي وتفاصيل الأغراض وأرسل صورها عبر واتساب لتقييمها وإرسال السعر فوراً.</p>
-      </div>
-
-      <div class="form-box">
-        <h2>نموذج تسعير وبيع الأثاث المستعمل</h2>
-
-        <div class="grid-2">
-          <div>
-            <label for="district">من حي (في الرياض)</label>
-            <input type="text" id="district" placeholder="مثال: حي السويدي / العريجاء / النرجس / الروضة" />
-          </div>
-          <div>
-            <label for="category">تصنيف الأغراض</label>
-            <select id="category">
-              <option value="أثاث منزلي كامل (عفش شقة أو فيلا)">أثاث منزلي كامل (عفش شقة أو فيلا)</option>
-              <option value="غرف نوم ومجالس وكنب">غرف نوم ومجالس وكنب</option>
-              <option value="مكيفات وثلاجات وغسالات وأجهزة">مكيفات وثلاجات وغسالات وأجهزة</option>
-              <option value="مطابخ مستعملة">مطابخ مستعملة</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="margin-bottom:14px;">
-          <label for="details">تفاصيل الأغراض وحالتها</label>
-          <textarea id="details" placeholder="اكتب عدد القطع وحالتها (مثال: غرفة نوم نظيفة + مجلس + مكيفين اسبليت + ثلاجة...)"></textarea>
-        </div>
-
-        <div class="note-box">أرسل صور الأغراض بوضوح في محادثة الواتساب لتقييمها وتحديد السعر بدقة.</div>
-
-        <button type="button" class="btn-send" onclick="sendUsedOrder()">أرسل الحي والتفاصيل والصور عبر واتساب</button>
-      </div>
+    <div class="hero-inner">
+      <h1 data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</h1>
+      <p data-ar="نقدم خدمة عرض أثاثك والأجهزة المستعملة أو التي ترغب ببيعها لتجار ومعارض الأثاث المستعمل أو التخلص منها." data-en="We offer a service to list your used furniture and appliances for sale to dealers and showrooms, or for disposal.">نقدم خدمة عرض أثاثك والأجهزة المستعملة أو التي ترغب ببيعها لتجار ومعارض الأثاث المستعمل أو التخلص منها.</p>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="container">
-      <div class="cards-3">
-        <div class="card">
-          <h3>ماذا نشتري في الرياض؟</h3>
-          <ul>
-            <li>غرف النوم الكاملة، الدواليب، والأسرة.</li>
-            <li>المجالس العربية، الكنب، وطاولات الضيافة.</li>
-            <li>المكيفات، الثلاجات، الغسالات، والأجهزة الكهربائية.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>خطوات البيع والتسعير</h3>
-          <ul>
-            <li>أدخل اسم الحي وتفاصيل الأغراض في النموذج أعلاه.</li>
-            <li>اضغط على زر واتساب وأرفق صوراً واضحة للقطع.</li>
-            <li>يتم الاتفاق على السعر وموعد المعاينة والاستلام.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>تغطية أحياء الرياض</h3>
-          <ul>
-            <li>شرق وغرب الرياض (السويدي، العريجاء، الروضة، النسيم...).</li>
-            <li>شمال وجنوب الرياض (النرجس، الملقا، الياسمين، الشفا...).</li>
-          </ul>
-        </div>
+  <section class="section-wrap">
+    <div class="card-box">
+      <div class="lead-banner" data-ar="نقدم خدمة عرض أثاثك والأجهزة المستعملة أو التي ترغب ببيعها لتجار ومعارض الأثاث المستعمل أو التخلص منها." data-en="We offer a service to list your used furniture and appliances for sale to dealers and showrooms, or for disposal.">
+        نقدم خدمة عرض أثاثك والأجهزة المستعملة أو التي ترغب ببيعها لتجار ومعارض الأثاث المستعمل أو التخلص منها.
       </div>
+
+      <form id="usedForm" onsubmit="submitUsedFurniture(event)">
+        <div class="choice-grid" id="usedTypeGroup">
+          <label class="choice-card selected">
+            <input type="radio" name="usedRequestType" value="أثاث وأجهزة للبيع" checked />
+            <span>🛋️ <span data-ar="أثاث وأجهزة للبيع" data-en="Furniture & Appliances for Sale">أثاث وأجهزة للبيع</span></span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="usedRequestType" value="أجهزة وأثاث أرغب بالتخلص منها" />
+            <span>♻️ <span data-ar="أجهزة وأثاث أرغب بالتخلص منها" data-en="Furniture & Appliances for Disposal">أجهزة وأثاث أرغب بالتخلص منها</span></span>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="clientName" data-ar="الاسم" data-en="Full Name">الاسم</label>
+            <input type="text" id="clientName" required />
+          </div>
+          <div>
+            <label class="field-label" for="clientPhone" data-ar="الجوال" data-en="Mobile Number">الجوال</label>
+            <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" oninput="validateSaudiPhone()" required />
+            <div class="phone-status" id="phoneStatus"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label class="field-label" for="furnitureNotes" data-ar="وصف مختصر للأثاث أو الأجهزة (اختياري)" data-en="Brief Description (Optional)">وصف مختصر للأثاث أو الأجهزة (اختياري)</label>
+          <textarea id="furnitureNotes" placeholder="مثال: غرفة نوم كاملة، مكيف اسبليت، ثلاجة..."></textarea>
+        </div>
+
+        <div class="photo-box">
+          <div class="photo-head">
+            <strong data-ar="صور الأثاث (إمكانية تصوير أو رفع حتى 24 صورة)" data-en="Furniture Photos (Capture or upload up to 24 photos)">صور الأثاث (إمكانية تصوير أو رفع حتى 24 صورة)</strong>
+            <span class="photo-counter" id="photoCounter">0 / 24</span>
+          </div>
+
+          <div class="photo-actions">
+            <label class="btn-photo primary" for="cameraInput">
+              📷 <span data-ar="تصوير بالكاميرا" data-en="Take Photo">تصوير بالكاميرا</span>
+            </label>
+            <label class="btn-photo" for="galleryInput">
+              🖼️ <span data-ar="اختيار صور من الجهاز" data-en="Choose Photos">اختيار صور من الجهاز</span>
+            </label>
+            <button type="button" class="btn-photo" onclick="clearPhotos()" data-ar="مسح الكل" data-en="Clear All">مسح الكل</button>
+          </div>
+
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFiles(this.files)" />
+          <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" onchange="handleFiles(this.files)" />
+
+          <div class="photo-hint" data-ar="الحد الأقصى 24 صورة. يمكنك حذف أي صورة قبل الإرسال." data-en="Maximum 24 photos. You can remove any photo before submitting.">الحد الأقصى 24 صورة. يمكنك حذف أي صورة قبل الإرسال.</div>
+          <div class="preview-grid" id="previewGrid"></div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn" data-ar="إرسال" data-en="Submit">إرسال</button>
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 <strong id="ft-brand">فدي للنقليات</strong> | <a href="index.html">الونيت ونقل الأغراض</a> · <a href="dyna.html">دينا نقل العفش</a></p>
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a> |
+    <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
+    <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
+    <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a> |
+    <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
   </footer>
 
-  <div class="bottom-bar">
-    <a href="#" id="bb-wa" class="bb-wa">واتساب مباشر</a>
-    <a href="#" id="bb-call" class="bb-call">اتصال: <span class="js-phone">0530395663</span></a>
-  </div>
-
   <script>
-    const PAGE_CONFIG = {
-      brandName: "فدي للنقليات",
-      phone: "0530395663",
-      whatsapp: "966530395663"
-    };
-    (function () {
-      const waBase = "https://wa.me/" + PAGE_CONFIG.whatsapp;
-      const telBase = "tel:" + PAGE_CONFIG.phone;
-      document.querySelectorAll(".js-phone").forEach(function (el) { el.textContent = PAGE_CONFIG.phone; });
-      document.getElementById("ft-brand").textContent = PAGE_CONFIG.brandName;
-      document.getElementById("top-wa").href = waBase;
-      document.getElementById("top-wa").onclick = function () { return gtag_report_conversion(waBase); };
-      document.getElementById("bb-wa").href = waBase;
-      document.getElementById("bb-wa").onclick = function () { return gtag_report_conversion(waBase); };
-      document.getElementById("bb-call").href = telBase;
-      document.getElementById("bb-call").onclick = function () { return gtag_report_conversion(telBase); };
-    })();
+    const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_GZ1mgzvxyw9AgpDYRlhTrQ_ahe-OtxS';
+    const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
+    const MAX_PHOTOS = 24;
 
-    function sendUsedOrder() {
-      const district = document.getElementById("district").value.trim() || "غير محدد";
-      const category = document.getElementById("category").value;
-      const details = document.getElementById("details").value.trim() || "سأرسل الصور الآن";
-      const msg =
-        "السلام عليكم " + PAGE_CONFIG.brandName + "، لدي *أثاث مستعمل للبيع بالرياض*:\n" +
-        "• الحي: " + district + "\n" +
-        "• التصنيف: " + category + "\n" +
-        "• التفاصيل: " + details + "\n" +
-        "سأرسل صور الأغراض الآن لتقييمها وتسعيرها.";
-      gtag_report_conversion("https://wa.me/" + PAGE_CONFIG.whatsapp + "?text=" + encodeURIComponent(msg));
+    let lang = 'ar';
+    let selectedPhotos = []; // { name, url }
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+      validateSaudiPhone();
+    }
+
+    document.querySelectorAll('#usedTypeGroup .choice-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#usedTypeGroup .choice-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        const radio = card.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+      });
+    });
+
+    function normalizeSaudiPhone(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      if (/^05\d{8}$/.test(digits)) return digits;
+      if (/^5\d{8}$/.test(digits)) return '0' + digits;
+      if (/^9665\d{8}$/.test(digits)) return '0' + digits.slice(3);
+      return null;
+    }
+
+    function validateSaudiPhone() {
+      const val = document.getElementById('clientPhone').value.trim();
+      const status = document.getElementById('phoneStatus');
+      if (!val) { status.className = 'phone-status'; status.textContent = ''; return false; }
+      const norm = normalizeSaudiPhone(val);
+      status.className = 'phone-status ' + (norm ? 'valid' : 'invalid');
+      status.textContent = norm ? ('✓ ' + norm) : (lang === 'ar' ? '✗ رقم غير صحيح — يجب أن يبدأ بـ 05' : '✗ Invalid number — must start with 05');
+      return !!norm;
+    }
+
+    function handleFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      const remaining = MAX_PHOTOS - selectedPhotos.length;
+      if (remaining <= 0) {
+        alert(lang === 'ar' ? 'تم الوصول للحد الأقصى (24 صورة).' : 'Maximum limit reached (24 photos).');
+        return;
+      }
+      const filesToAdd = Array.from(fileList).slice(0, remaining);
+      for (const file of filesToAdd) {
+        if (!file.type.startsWith('image/')) continue;
+        selectedPhotos.push({
+          name: file.name || ('photo_' + (selectedPhotos.length + 1) + '.jpg'),
+          url: URL.createObjectURL(file)
+        });
+      }
+      document.getElementById('cameraInput').value = '';
+      document.getElementById('galleryInput').value = '';
+      renderPreviews();
+    }
+
+    function removePhoto(index) {
+      const item = selectedPhotos[index];
+      if (item && item.url) URL.revokeObjectURL(item.url);
+      selectedPhotos.splice(index, 1);
+      renderPreviews();
+    }
+
+    function clearPhotos() {
+      selectedPhotos.forEach(item => item.url && URL.revokeObjectURL(item.url));
+      selectedPhotos = [];
+      renderPreviews();
+    }
+
+    function renderPreviews() {
+      document.getElementById('photoCounter').textContent = `${selectedPhotos.length} / ${MAX_PHOTOS}`;
+      const grid = document.getElementById('previewGrid');
+      grid.innerHTML = selectedPhotos.map((item, idx) => `
+        <div class="preview-item">
+          <img src="${item.url}" alt="صورة ${idx + 1}" />
+          <button type="button" class="preview-del" onclick="removePhoto(${idx})" aria-label="حذف">×</button>
+          <span class="preview-num">${idx + 1}</span>
+        </div>
+      `).join('');
+    }
+
+    function saveToSupabaseFast(row) {
+      try {
+        fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify(row),
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function fireEmailFast(payload) {
+      const bodyStr = JSON.stringify(payload);
+      try {
+        fetch(EMAIL_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: bodyStr,
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(EMAIL_ENDPOINT, new Blob([bodyStr], { type: 'application/json' }));
+        }
+      }
+    }
+
+    function submitUsedFurniture(e) {
+      e.preventDefault();
+      if (!validateSaudiPhone()) {
+        document.getElementById('clientPhone').focus();
+        return;
+      }
+
+      const usedType = document.querySelector('input[name="usedRequestType"]:checked')?.value || 'أثاث وأجهزة للبيع';
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientPhone = normalizeSaudiPhone(document.getElementById('clientPhone').value.trim());
+      const notes = document.getElementById('furnitureNotes').value.trim();
+      const photoNames = selectedPhotos.map((p, i) => `${i + 1}:${p.name}`).join(' | ');
+
+      saveToSupabaseFast({
+        kind: 'used_furniture',
+        vehicle_name: usedType,
+        client_name: clientName,
+        client_phone: clientPhone,
+        cargo_desc: notes || 'بدون وصف إضافي',
+        grand_total: `${selectedPhotos.length} صورة`,
+        chat_message: photoNames || 'لم يتم إرفاق صور'
+      });
+
+      fireEmailFast({
+        _subject: `أثاث مستعمل - ${usedType} - ${clientName}`,
+        _template: 'table',
+        _captcha: 'false',
+        'وقت التسجيل': new Date().toLocaleString('ar-SA'),
+        'نوع الطلب': usedType,
+        'الاسم': clientName,
+        'الجوال': clientPhone,
+        'الوصف': notes || 'لا يوجد',
+        'عدد الصور': `${selectedPhotos.length} / ${MAX_PHOTOS}`,
+        'أسماء الصور': photoNames || 'لم يتم إرفاق صور'
+      });
+
+      const status = document.getElementById('statusMsg');
+      status.className = 'status-msg ok';
+      status.textContent = lang === 'ar'
+        ? `تم إرسال طلبك بنجاح (${selectedPhotos.length} صورة مسجلة).`
+        : `Submitted successfully (${selectedPhotos.length} photos recorded).`;
+
+      e.target.reset();
+      clearPhotos();
+      document.querySelectorAll('#usedTypeGroup .choice-card').forEach((c, idx) => {
+        c.classList.toggle('selected', idx === 0);
+      });
+      document.getElementById('phoneStatus').textContent = '';
     }
   </script>
 </body>
