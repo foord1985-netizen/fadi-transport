@@ -370,8 +370,8 @@
   </footer>
 
   <script>
-    const CLOUDINARY_CLOUD_NAME = '';
-    const CLOUDINARY_UPLOAD_PRESET = '';
+    const CLOUDINARY_CLOUD_NAME = 'aqkgre7r';
+    const CLOUDINARY_UPLOAD_PRESET = 'fadi_used_furniture';
     const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
     const MAX_PHOTOS = 10;
 
@@ -463,7 +463,9 @@
     }
 
     async function uploadPhotoToCloudinary(file) {
-      if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) return null;
+      if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
+        return { url: null, err: 'missing_preset' };
+      }
       const fd = new FormData();
       fd.append('file', file);
       fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
@@ -473,11 +475,14 @@
           method: 'POST',
           body: fd
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+          const txt = await res.text().catch(() => '');
+          return { url: null, err: `HTTP ${res.status} ${txt.slice(0, 60)}` };
+        }
         const data = await res.json();
-        return data.secure_url || null;
+        return { url: data.secure_url || null, err: null };
       } catch (e) {
-        return null;
+        return { url: null, err: e?.message || 'failed_to_fetch' };
       }
     }
 
@@ -492,15 +497,18 @@
 
     async function runBackgroundPipeline(photos, basePayload) {
       const urls = [];
-      for (const item of photos) {
+      const errs = [];
+      for (let i = 0; i < photos.length; i++) {
+        const item = photos[i];
         if (!item.file) continue;
-        const uploadedUrl = await uploadPhotoToCloudinary(item.file);
-        if (uploadedUrl) urls.push(uploadedUrl);
+        const r = await uploadPhotoToCloudinary(item.file);
+        if (r.url) urls.push(r.url);
+        else if (r.err) errs.push(`#${i + 1}: ${r.err}`);
       }
 
       sendEmailAjax({
         ...basePayload,
-        'حالة الصور': urls.length ? `تم رفع ${urls.length} صورة` : 'بانتظار إعداد Cloudinary لروابط الصور',
+        'حالة الصور': urls.length ? `تم رفع ${urls.length} صورة` : (errs.join(' | ') || 'فشل الرفع'),
         'روابط الصور': urls.length ? urls.join('\n') : (basePayload['أسماء الصور'] || 'لا يوجد')
       });
     }
