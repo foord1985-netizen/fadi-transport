@@ -32,7 +32,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فدي للنقليات | FADI TRANSPORT - حلول نقل وشحن لوجستية</title>
-  <meta name="description" content="فدي للنقليات - حلول نقل وشحن لوجستية متكاملة وسريعة. احسب بنفسك تكلفة نقل أغراضك على الخريطة وأرسل طلبك فوراً." />
+  <meta name="description" content="فدي للنقليات - نقل أغراض بالونيت يبدأ من 57 ريال ونقل أثاث مع التركيب 250 ريال داخل الرياض. احسب تكلفة نقل أغراضك بنفسك." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -52,6 +52,7 @@
       --muted: #475569;
       --border: #cbd5e1;
       --green: #16a34a;
+      --danger: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -152,13 +153,13 @@
     .gold-ticker a {
       display: inline-flex;
       align-items: center;
-      gap: 36px;
+      gap: 42px;
       color: var(--navy-dark);
       text-decoration: none;
       font-weight: 900;
       font-size: 15px;
       padding: 8px 16px;
-      animation: tickerMove 16s linear infinite;
+      animation: tickerMove 22s linear infinite;
     }
     @keyframes tickerMove {
       0% { transform: translateX(0); }
@@ -172,37 +173,14 @@
         linear-gradient(90deg, rgba(10,22,42,0.94) 0%, rgba(10,22,42,0.78) 55%, rgba(10,22,42,0.35) 100%),
         url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       color: var(--white);
-      padding: 50px 16px 58px;
+      padding: 46px 16px 54px;
     }
-    .hero-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .hero-content {
-      max-width: 640px;
-    }
-    .hero-content h1 {
-      font-size: clamp(30px, 5vw, 46px);
-      font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-    .hero-content h2 {
-      font-size: clamp(20px, 3.5vw, 30px);
-      font-weight: 800;
-      color: #f8fafc;
-      margin-bottom: 12px;
-    }
-    .hero-content p {
-      color: #cbd5e1;
-      font-size: 15px;
-      margin-bottom: 22px;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; }
+    .hero-content { max-width: 640px; }
+    .hero-content h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 900; line-height: 1.25; margin-bottom: 10px; }
+    .hero-content h2 { font-size: clamp(20px, 3.5vw, 30px); font-weight: 800; color: #f8fafc; margin-bottom: 12px; }
+    .hero-content p { color: #cbd5e1; font-size: 15px; margin-bottom: 22px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn-gold {
       background: linear-gradient(135deg, #e5c16c, #b98b2e);
       color: var(--navy-dark);
@@ -223,12 +201,8 @@
       font-size: 15px;
     }
 
-    /* قسم الحاسبة والنظام السابق */
-    .section-wrap {
-      max-width: 1120px;
-      margin: 28px auto;
-      padding: 0 16px;
-    }
+    /* قسم الحاسبة */
+    .section-wrap { max-width: 1120px; margin: 28px auto; padding: 0 16px; }
     .card-box {
       background: var(--white);
       border-radius: 16px;
@@ -236,36 +210,89 @@
       box-shadow: 0 12px 30px rgba(14,30,54,0.08);
       border-top: 4px solid var(--navy);
     }
-    .sec-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .sec-sub {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 14px;
-    }
+    .sec-title { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
     .notice-box {
-      background: #fef2f2;
-      border: 1.5px solid #fecaca;
-      color: #991b1b;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
       padding: 10px 14px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    /* اختيار السيارة المطلوبة */
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .veh-btn {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 14px 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .veh-btn small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .veh-btn.active {
+      background: var(--navy);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+    .veh-btn.active small { color: #e2e8f0; }
+
+    /* البحث والخريطة */
+    .map-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .map-search-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+    }
+    .btn-search-map {
+      background: var(--navy);
+      color: var(--gold-bright);
+      border: none;
+      border-radius: 8px;
+      padding: 0 18px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
     }
     .map-controls {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
     .map-btn {
       flex: 1;
-      min-width: 160px;
+      min-width: 140px;
       padding: 10px 12px;
       border-radius: 8px;
       border: 1.5px solid var(--border);
@@ -281,13 +308,25 @@
       color: var(--gold-bright);
       border-color: var(--navy);
     }
+    .map-btn.reset-btn {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+      flex: 0.7;
+    }
     #map {
       width: 100%;
-      height: 310px;
+      height: 320px;
       border-radius: 12px;
       border: 2px solid var(--border);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       z-index: 1;
+    }
+    .map-hint {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 10px;
     }
     .coords-summary {
       display: grid;
@@ -301,8 +340,10 @@
       font-size: 13px;
       font-weight: 700;
     }
+
+    /* الحقول والعداد */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
     input[type="text"], input[type="tel"], input[type="number"], input[type="time"], select, textarea {
       width: 100%;
@@ -313,7 +354,38 @@
       font-size: 14px;
       background: #f8fafc;
     }
+    input[readonly] { background: #e2e8f0; font-weight: 900; color: var(--navy); cursor: not-allowed; }
     textarea { min-height: 75px; resize: vertical; }
+
+    /* عداد الكراتين */
+    .counter-box {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+      height: 46px;
+    }
+    .counter-btn {
+      width: 46px;
+      height: 100%;
+      border: none;
+      background: var(--navy);
+      color: var(--gold-bright);
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .counter-val {
+      flex: 1;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    /* الإضافات */
     .addons-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -334,6 +406,19 @@
     .addon-item span { font-size: 13px; font-weight: 800; color: var(--navy); }
     .addon-price { margin-right: auto; color: #b48224; font-weight: 900; font-size: 13px; }
 
+    .dyna-note {
+      display: none;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #166534;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    /* ملخص السعر */
     .total-box {
       background: var(--navy);
       color: var(--white);
@@ -468,9 +553,11 @@
     <div class="gold-ticker" aria-label="شريط إخباري">
       <a href="#pricing-calc">
         <span>⚡ احسب بنفسك تكلفة نقل أغراضك</span>
+        <span>🚚 نقل أغراض بالونيت يبدأ من 57 ريال</span>
+        <span>🛋️ نقل أثاث مع التركيب 250 ريال</span>
         <span>⚡ احسب بنفسك تكلفة نقل أغراضك</span>
-        <span>⚡ احسب بنفسك تكلفة نقل أغراضك</span>
-        <span>⚡ احسب بنفسك تكلفة نقل أغراضك</span>
+        <span>🚚 نقل أغراض بالونيت يبدأ من 57 ريال</span>
+        <span>🛋️ نقل أثاث مع التركيب 250 ريال</span>
       </a>
     </div>
   </header>
@@ -481,8 +568,7 @@
       <div class="hero-content">
         <h1>فدي للنقليات</h1>
         <h2>حلول نقل وشحن لوجستية متكاملة وسريعة</h2>
-        <p>نقل البضائع، الشحن الداخلي، والخدمات اللوجستية عبر المملكة والخليج بأعلى معايير الأمان والسرعة.</p>
-
+        <p>نقل البضائع، الشحن الداخلي، ونقل الأثاث داخل الرياض وبين المدن بأعلى معايير الأمان والسرعة.</p>
         <div class="hero-actions">
           <a href="#pricing-calc" class="btn-gold">طلب تسعيرة</a>
           <a href="#services" class="btn-outline">خدماتنا</a>
@@ -491,37 +577,73 @@
     </div>
   </section>
 
-  <!-- حاسبة التسعير والنظام السابق -->
+  <!-- حاسبة التسعير -->
   <section class="section-wrap" id="pricing-calc">
     <div class="card-box">
       <h2 class="sec-title">احسب بنفسك تكلفة نقل أغراضك (شحن داخلي)</h2>
-      <p class="sec-sub">حدد موقع التحميل وموقع التنزيل على الخريطة ليُحسب السعر تلقائياً ثم أرسل طلبك.</p>
-      <div class="notice-box">تنبيه مهم: الحمولة لا تتعدى المسموح به بالأنظمة المرورية ووزن الونيت النظامي.</div>
+      <p class="sec-sub">اختر السيارة المطلوبة أولاً ليظهر لك التسعير المناسب تلقائياً.</p>
+      <div class="notice-box">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
 
-      <div class="map-controls">
-        <button type="button" class="map-btn active-pick" id="btnPickStart" onclick="setPickMode('start')">📍 اضغط لتحديد موقع التحميل</button>
-        <button type="button" class="map-btn" id="btnPickEnd" onclick="setPickMode('end')">🏁 اضغط لتحديد موقع التنزيل</button>
+      <!-- اختيار السيارة المطلوبة -->
+      <label style="font-size:15px; margin-bottom:8px;">السيارة المطلوبة:</label>
+      <div class="vehicle-grid">
+        <button type="button" class="veh-btn active" id="veh-wanet" onclick="selectVehicle('wanet')">
+          🚚 ونيت
+          <small>يُحسب تلقائياً حسب المسافة</small>
+        </button>
+        <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">
+          🛻 دينا مكشوفة
+          <small>سعر موحد 250 ريال داخل الرياض</small>
+        </button>
+        <button type="button" class="veh-btn" id="veh-dyna-box" onclick="selectVehicle('dyna_box')">
+          📦 دينا صندوق
+          <small>سعر موحد 500 ريال داخل الرياض</small>
+        </button>
       </div>
-      <div id="map"></div>
-      <div class="coords-summary">
-        <div>موقع التحميل: <span id="startText" style="color:var(--navy);">لم يتم التحديد</span></div>
-        <div>موقع التنزيل: <span id="endText" style="color:var(--green);">لم يتم التحديد</span></div>
-        <div>المسافة المحسوبة: <span id="distText" style="color:#b48224;">5 كم</span></div>
+
+      <!-- ملاحظة الدينا (تظهر عند اختيار دينا مكشوفة أو صندوق) -->
+      <div id="dynaInfoBox" class="dyna-note"></div>
+
+      <!-- قسم الخريطة (يظهر فقط عند اختيار الونيت) -->
+      <div id="mapSection">
+        <div class="map-search-row">
+          <input type="text" id="mapSearchInput" placeholder="ابحث عن الحي أو الشارع في الرياض (مثال: السلي، العليا، النسيم...)" />
+          <button type="button" class="btn-search-map" onclick="searchLocationOnMap()">🔍 بحث</button>
+        </div>
+
+        <div class="map-controls">
+          <button type="button" class="map-btn active-pick" id="btnPickStart" onclick="setPickMode('start')">📍 تحديد موقع التحميل</button>
+          <button type="button" class="map-btn" id="btnPickEnd" onclick="setPickMode('end')">🏁 تحديد موقع التنزيل</button>
+          <button type="button" class="map-btn reset-btn" onclick="resetMapPins()">🔄 إعادة تعيين</button>
+        </div>
+
+        <div id="map"></div>
+        <div class="map-hint">💡 يمكنك الضغط على الخريطة لوضع السهم، أو <strong>سحب السهم مباشرة</strong> لتعديل الموقع بسهولة.</div>
+
+        <div class="coords-summary">
+          <div>موقع التحميل: <span id="startText" style="color:var(--navy);">لم يتم التحديد</span></div>
+          <div>موقع التنزيل: <span id="endText" style="color:var(--green);">لم يتم التحديد</span></div>
+          <div>المسافة المحسوبة تلقائياً: <span id="distText" style="color:#b48224;">0 كم</span></div>
+        </div>
       </div>
 
       <form id="orderForm" onsubmit="submitOrderToEmail(event)">
         <div class="grid-3">
-          <div>
-            <label for="distanceKm">المسافة (كم)</label>
-            <input type="number" id="distanceKm" min="1" max="50" step="0.5" value="5" oninput="calculateTotal()" required />
+          <div id="distanceFieldWrap">
+            <label for="distanceKm">المسافة (كم) — تُحسب تلقائياً</label>
+            <input type="number" id="distanceKm" value="0" readonly />
           </div>
           <div>
-            <label for="arrivalTime">محتاج السيارة على الساعة كام؟</label>
+            <label for="arrivalTime">وقت التحميل</label>
             <input type="time" id="arrivalTime" required />
           </div>
           <div>
-            <label for="boxesCount">عدد الكراتين (5 ريال للكرتونة)</label>
-            <input type="number" id="boxesCount" min="0" value="0" oninput="calculateTotal()" />
+            <label id="boxesLabel">هل تحتاج كراتين؟ (5 ريال للكرتونة)</label>
+            <div class="counter-box">
+              <button type="button" class="counter-btn" onclick="changeBoxes(-1)">−</button>
+              <span class="counter-val" id="boxesCountDisplay">0</span>
+              <button type="button" class="counter-btn" onclick="changeBoxes(1)">+</button>
+            </div>
           </div>
         </div>
 
@@ -547,31 +669,31 @@
             <span>زجاج قابل للكسر</span>
             <span class="addon-price">تنبيه</span>
           </label>
-          <label class="addon-item" for="driverHelp">
+          <label class="addon-item" for="driverHelp" id="wrapDriverHelp">
             <input type="checkbox" id="driverHelp" onchange="calculateTotal()" />
             <span>مساعدة السائق في التحميل</span>
             <span class="addon-price">+30 ريال</span>
           </label>
-          <label class="addon-item" for="extraWorker">
+          <label class="addon-item" for="extraWorker" id="wrapExtraWorker">
             <input type="checkbox" id="extraWorker" onchange="calculateTotal()" />
             <span>عامل إضافي</span>
             <span class="addon-price">+30 ريال</span>
           </label>
           <label class="addon-item" for="normalWrap">
             <input type="checkbox" id="normalWrap" onchange="calculateTotal()" />
-            <span>تغليف عادي للكرتون</span>
-            <span class="addon-price">+20 ريال</span>
+            <span>تغليف عادي</span>
+            <span class="addon-price" id="normalWrapPrice">+20 ريال</span>
           </label>
           <label class="addon-item" for="bubbleWrap">
             <input type="checkbox" id="bubbleWrap" onchange="calculateTotal()" />
-            <span>تغليف فقاعات للكرتون</span>
-            <span class="addon-price">+50 ريال</span>
+            <span>تغليف فقاعات</span>
+            <span class="addon-price" id="bubbleWrapPrice">+50 ريال</span>
           </label>
         </div>
 
         <div class="total-box">
           <div class="total-row">
-            <span>سعر الونيت (1-5 كم = 57 ريال | حتى 50 كم = 180 ريال)</span>
+            <span id="baseLabel">سعر السيارة</span>
             <span id="baseTripPrice">57 ريال</span>
           </div>
           <div class="total-row">
@@ -616,6 +738,10 @@
   </div>
 
   <script>
+    let currentVehicle = 'wanet';
+    let boxesCount = 0;
+
+    // إعداد الخريطة
     const map = L.map('map').setView([24.7136, 46.6753], 11);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
 
@@ -627,62 +753,198 @@
       document.getElementById('btnPickEnd').classList.toggle('active-pick', mode === 'end');
     }
 
-    map.on('click', function(e) {
-      if (pickMode === 'start') {
-        startLatLng = e.latlng;
-        if (startMarker) map.removeLayer(startMarker);
-        startMarker = L.marker(e.latlng).addTo(map).bindPopup('موقع التحميل').openPopup();
-        document.getElementById('startText').textContent = e.latlng.lat.toFixed(4) + ', ' + e.latlng.lng.toFixed(4);
-        setPickMode('end');
-      } else {
-        endLatLng = e.latlng;
-        if (endMarker) map.removeLayer(endMarker);
-        endMarker = L.marker(e.latlng).addTo(map).bindPopup('موقع التنزيل').openPopup();
-        document.getElementById('endText').textContent = e.latlng.lat.toFixed(4) + ', ' + e.latlng.lng.toFixed(4);
-      }
+    function updateRouteAndDistance() {
       if (startLatLng && endLatLng) {
         if (routeLine) map.removeLayer(routeLine);
         routeLine = L.polyline([startLatLng, endLatLng], { color: '#0e1e36', weight: 4 }).addTo(map);
         let km = Math.max(1, Math.round((startLatLng.distanceTo(endLatLng) / 1000) * 1.25 * 10) / 10);
         if (km > 50) km = 50;
         document.getElementById('distanceKm').value = km;
-        calculateTotal();
+        document.getElementById('distText').textContent = km + ' كم';
+      } else {
+        document.getElementById('distanceKm').value = 0;
+        document.getElementById('distText').textContent = '0 كم';
+      }
+      calculateTotal();
+    }
+
+    function placeMarker(type, latlng) {
+      if (type === 'start') {
+        startLatLng = latlng;
+        if (startMarker) map.removeLayer(startMarker);
+        startMarker = L.marker(latlng, { draggable: true }).addTo(map).bindPopup('موقع التحميل (اسحب للتعديل)').openPopup();
+        document.getElementById('startText').textContent = latlng.lat.toFixed(4) + ', ' + latlng.lng.toFixed(4);
+        startMarker.on('dragend', function(ev) {
+          startLatLng = ev.target.getLatLng();
+          document.getElementById('startText').textContent = startLatLng.lat.toFixed(4) + ', ' + startLatLng.lng.toFixed(4);
+          updateRouteAndDistance();
+        });
+      } else {
+        endLatLng = latlng;
+        if (endMarker) map.removeLayer(endMarker);
+        endMarker = L.marker(latlng, { draggable: true }).addTo(map).bindPopup('موقع التنزيل (اسحب للتعديل)').openPopup();
+        document.getElementById('endText').textContent = latlng.lat.toFixed(4) + ', ' + latlng.lng.toFixed(4);
+        endMarker.on('dragend', function(ev) {
+          endLatLng = ev.target.getLatLng();
+          document.getElementById('endText').textContent = endLatLng.lat.toFixed(4) + ', ' + endLatLng.lng.toFixed(4);
+          updateRouteAndDistance();
+        });
+      }
+      updateRouteAndDistance();
+    }
+
+    map.on('click', function(e) {
+      if (pickMode === 'start') {
+        placeMarker('start', e.latlng);
+        setPickMode('end');
+      } else {
+        placeMarker('end', e.latlng);
       }
     });
 
-    function getTripPrice(km) {
+    function resetMapPins() {
+      if (startMarker) map.removeLayer(startMarker);
+      if (endMarker) map.removeLayer(endMarker);
+      if (routeLine) map.removeLayer(routeLine);
+      startMarker = endMarker = routeLine = startLatLng = endLatLng = null;
+      document.getElementById('startText').textContent = 'لم يتم التحديد';
+      document.getElementById('endText').textContent = 'لم يتم التحديد';
+      setPickMode('start');
+      updateRouteAndDistance();
+    }
+
+    function searchLocationOnMap() {
+      const q = document.getElementById('mapSearchInput').value.trim();
+      if (!q) return;
+      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q + ' الرياض السعودية'))
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.length > 0) {
+            const lat = parseFloat(data[0].lat);
+            const lon = parseFloat(data[0].lon);
+            map.setView([lat, lon], 14);
+            placeMarker(pickMode, L.latLng(lat, lon));
+            if (pickMode === 'start') setPickMode('end');
+          } else {
+            alert('لم يتم العثور على الموقع، جرب كتابة اسم الحي.');
+          }
+        })
+        .catch(() => alert('تعذر البحث حالياً، يمكنك تحديد الموقع يدوياً بالضغط على الخريطة.'));
+    }
+
+    function changeBoxes(delta) {
+      boxesCount = Math.max(0, boxesCount + delta);
+      document.getElementById('boxesCountDisplay').textContent = boxesCount;
+      calculateTotal();
+    }
+
+    function selectVehicle(v) {
+      currentVehicle = v;
+      document.getElementById('veh-wanet').classList.toggle('active', v === 'wanet');
+      document.getElementById('veh-dyna-open').classList.toggle('active', v === 'dyna_open');
+      document.getElementById('veh-dyna-box').classList.toggle('active', v === 'dyna_box');
+
+      const mapSec = document.getElementById('mapSection');
+      const distWrap = document.getElementById('distanceFieldWrap');
+      const dynaInfo = document.getElementById('dynaInfoBox');
+      const wrapDriver = document.getElementById('wrapDriverHelp');
+      const wrapWorker = document.getElementById('wrapExtraWorker');
+      const normalPriceEl = document.getElementById('normalWrapPrice');
+      const bubblePriceEl = document.getElementById('bubbleWrapPrice');
+      const boxesLabel = document.getElementById('boxesLabel');
+
+      if (v === 'wanet') {
+        mapSec.style.display = 'block';
+        distWrap.style.display = 'block';
+        dynaInfo.style.display = 'none';
+        wrapDriver.style.display = 'flex';
+        wrapWorker.style.display = 'flex';
+        normalPriceEl.textContent = '+20 ريال';
+        bubblePriceEl.textContent = '+50 ريال';
+        boxesLabel.textContent = 'هل تحتاج كراتين؟ (5 ريال للكرتونة)';
+        setTimeout(() => map.invalidateSize(), 150);
+      } else {
+        mapSec.style.display = 'none';
+        distWrap.style.display = 'none';
+        dynaInfo.style.display = 'block';
+        wrapDriver.style.display = 'none';
+        wrapWorker.style.display = 'none';
+        document.getElementById('driverHelp').checked = false;
+        document.getElementById('extraWorker').checked = false;
+        normalPriceEl.textContent = '+50 ريال';
+        bubblePriceEl.textContent = '+150 ريال';
+        boxesLabel.textContent = 'هل تحتاج كراتين إضافية؟ (10 مجاناً، الزيادة 5 ريال)';
+        if (v === 'dyna_open') {
+          dynaInfo.textContent = 'سعر الرد بالدينا المكشوفة داخل الرياض: 250 ريال شامل تركيب غرف النوم + 10 كراتين مجاناً.';
+        } else {
+          dynaInfo.textContent = 'سعر الرد بالدينا الصندوق داخل الرياض: 500 ريال + 10 كراتين مجاناً.';
+        }
+      }
+      calculateTotal();
+    }
+
+    function getWanetPrice(km) {
       if (km <= 5) return 57;
       if (km >= 50) return 180;
       return Math.round(57 + ((km - 5) * ((180 - 57) / 45)));
     }
 
     function getOrderDetails() {
-      const km = Math.max(1, Math.min(50, parseFloat(document.getElementById('distanceKm').value) || 1));
-      const tripPrice = getTripPrice(km);
-      const boxes = Math.max(0, parseInt(document.getElementById('boxesCount').value, 10) || 0);
-      const boxesPrice = boxes * 5;
-      const driverHelp = document.getElementById('driverHelp').checked;
-      const extraWorker = document.getElementById('extraWorker').checked;
+      const km = parseFloat(document.getElementById('distanceKm').value) || 0;
+      let vehicleName = 'ونيت';
+      let basePrice = 0;
+      let normalWrapCost = 20;
+      let bubbleWrapCost = 50;
+      let paidBoxes = boxesCount;
+
+      if (currentVehicle === 'wanet') {
+        vehicleName = 'ونيت';
+        basePrice = getWanetPrice(km);
+      } else if (currentVehicle === 'dyna_open') {
+        vehicleName = 'دينا مكشوفة';
+        basePrice = 250;
+        normalWrapCost = 50;
+        bubbleWrapCost = 150;
+        paidBoxes = Math.max(0, boxesCount - 10);
+      } else {
+        vehicleName = 'دينا صندوق';
+        basePrice = 500;
+        normalWrapCost = 50;
+        bubbleWrapCost = 150;
+        paidBoxes = Math.max(0, boxesCount - 10);
+      }
+
+      const boxesPrice = currentVehicle === 'wanet' ? (boxesCount * 5) : (paidBoxes * 5);
+      const driverHelp = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked;
+      const extraWorker = currentVehicle === 'wanet' && document.getElementById('extraWorker').checked;
       const normalWrap = document.getElementById('normalWrap').checked;
       const bubbleWrap = document.getElementById('bubbleWrap').checked;
       const fragileGlass = document.getElementById('fragileGlass').checked;
-      const addonsTotal = boxesPrice + (driverHelp ? 30 : 0) + (extraWorker ? 30 : 0) + (normalWrap ? 20 : 0) + (bubbleWrap ? 50 : 0);
+
+      const addonsTotal =
+        boxesPrice +
+        (driverHelp ? 30 : 0) +
+        (extraWorker ? 30 : 0) +
+        (normalWrap ? normalWrapCost : 0) +
+        (bubbleWrap ? bubbleWrapCost : 0);
+
       return {
-        km, tripPrice, boxes, boxesPrice, driverHelp, extraWorker, normalWrap, bubbleWrap, fragileGlass, addonsTotal,
-        grandTotal: tripPrice + addonsTotal,
+        vehicleName, km, basePrice, boxesCount, boxesPrice,
+        driverHelp, extraWorker, normalWrap, bubbleWrap, fragileGlass,
+        addonsTotal, grandTotal: basePrice + addonsTotal,
         clientName: document.getElementById('clientName').value.trim(),
         clientPhone: document.getElementById('clientPhone').value.trim(),
         arrivalTime: document.getElementById('arrivalTime').value,
         cargoDesc: document.getElementById('cargoDesc').value.trim(),
-        startCoords: startLatLng ? `https://maps.google.com/?q=${startLatLng.lat},${startLatLng.lng}` : 'لم يحدد على الخريطة',
-        endCoords: endLatLng ? `https://maps.google.com/?q=${endLatLng.lat},${endLatLng.lng}` : 'لم يحدد على الخريطة'
+        startCoords: startLatLng ? `https://maps.google.com/?q=${startLatLng.lat},${startLatLng.lng}` : 'لم يحدد',
+        endCoords: endLatLng ? `https://maps.google.com/?q=${endLatLng.lat},${endLatLng.lng}` : 'لم يحدد'
       };
     }
 
     function calculateTotal() {
       const d = getOrderDetails();
-      document.getElementById('distText').textContent = d.km + ' كم';
-      document.getElementById('baseTripPrice').textContent = d.tripPrice + ' ريال';
+      document.getElementById('baseLabel').textContent = 'سعر السيارة (' + d.vehicleName + ')';
+      document.getElementById('baseTripPrice').textContent = d.basePrice + ' ريال';
       document.getElementById('addonsPrice').textContent = d.addonsTotal + ' ريال';
       document.getElementById('grandTotal').textContent = d.grandTotal + ' ريال';
     }
@@ -699,22 +961,23 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: 'طلب شحن داخلي - ' + d.clientName + ' (' + d.grandTotal + ' ريال)',
+          _subject: 'طلب نقل جديد (' + d.vehicleName + ') - ' + d.clientName + ' (' + d.grandTotal + ' ريال)',
           _template: 'table',
           _captcha: 'false',
+          "السيارة المطلوبة": d.vehicleName,
           "اسم العميل": d.clientName,
           "رقم الجوال": d.clientPhone,
-          "موعد السيارة": d.arrivalTime,
-          "المسافة": d.km + ' كم',
-          "موقع التحميل": d.startCoords,
-          "موقع التنزيل": d.endCoords,
+          "وقت التحميل": d.arrivalTime,
+          "المسافة": d.vehicleName === 'ونيت' ? (d.km + ' كم') : 'داخل الرياض (سعر موحد)',
+          "موقع التحميل": d.vehicleName === 'ونيت' ? d.startCoords : 'داخل الرياض',
+          "موقع التنزيل": d.vehicleName === 'ونيت' ? d.endCoords : 'داخل الرياض',
           "توضيح الحمولة": d.cargoDesc,
           "زجاج قابل للكسر": d.fragileGlass ? 'نعم' : 'لا',
+          "عدد الكراتين المطلوبة": d.boxesCount + ' (' + d.boxesPrice + ' ريال)',
           "مساعدة السائق": d.driverHelp ? 'نعم (30)' : 'لا',
           "عامل إضافي": d.extraWorker ? 'نعم (30)' : 'لا',
-          "الكراتين": d.boxes + ' (' + d.boxesPrice + ' ريال)',
-          "تغليف عادي": d.normalWrap ? 'نعم (20)' : 'لا',
-          "تغليف فقاعات": d.bubbleWrap ? 'نعم (50)' : 'لا',
+          "تغليف عادي": d.normalWrap ? 'نعم' : 'لا',
+          "تغليف فقاعات": d.bubbleWrap ? 'نعم' : 'لا',
           "الإجمالي النهائي": d.grandTotal + ' ريال'
         })
       })
@@ -737,16 +1000,13 @@
     function sendViaWhatsApp() {
       const d = getOrderDetails();
       const msg =
-`السلام عليكم فدي للنقليات، طلب *شحن داخلي*:
+`السلام عليكم فدي للنقليات، طلب *${d.vehicleName}*:
 • العميل: ${d.clientName || 'غير محدد'}
 • الجوال: ${d.clientPhone || 'غير محدد'}
-• موعد السيارة: ${d.arrivalTime || 'غير محدد'}
-• المسافة: ${d.km} كم
-• التحميل: ${d.startCoords}
-• التنزيل: ${d.endCoords}
-• الحمولة: ${d.cargoDesc || 'غير محددة'}
-• زجاج قابل للكسر: ${d.fragileGlass ? 'نعم' : 'لا'}
-• الإجمالي: ${d.grandTotal} ريال`;
+• وقت التحميل: ${d.arrivalTime || 'غير محدد'}
+${d.vehicleName === 'ونيت' ? '• المسافة: ' + d.km + ' كم\n• التحميل: ' + d.startCoords + '\n• التنزيل: ' + d.endCoords + '\n' : '• النطاق: داخل الرياض (سعر موحد)\n'}• الحمولة: ${d.cargoDesc || 'غير محددة'}
+• عدد الكراتين: ${d.boxesCount}
+• الإجمالي النهائي: ${d.grandTotal} ريال`;
       gtag_report_conversion('https://wa.me/966530395663?text=' + encodeURIComponent(msg));
     }
 
