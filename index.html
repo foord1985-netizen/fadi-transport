@@ -329,7 +329,6 @@
     .addon-item span { font-size: 13px; font-weight: 800; color: var(--navy); }
     .addon-price { margin-right: auto; color: #b48224; font-weight: 900; font-size: 13px; }
 
-    /* قسم خدمات الدينا الإضافية (المطبخ والمكيفات) */
     .dyna-extras-box {
       display: none;
       background: #f8fafc;
@@ -338,12 +337,7 @@
       padding: 14px;
       margin-bottom: 16px;
     }
-    .dyna-extras-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
+    .dyna-extras-title { font-size: 14px; font-weight: 900; color: var(--navy); margin-bottom: 10px; }
     .dyna-extras-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -633,7 +627,6 @@
           <textarea id="cargoDesc" placeholder="اكتب وصف الأغراض المنقولة..." required></textarea>
         </div>
 
-        <!-- خدمات الدينا الإضافية (المطبخ الجاهز + مكيفات اسبليت) -->
         <div class="dyna-extras-box" id="dynaExtrasBox">
           <div class="dyna-extras-title">خدمات التركيب الإضافية للدينا:</div>
           <div class="dyna-extras-grid">
@@ -681,7 +674,6 @@
           </label>
         </div>
 
-        <!-- السعر النهائي المحدث مباشرة -->
         <div class="total-box">
           <div class="total-label-wrap">
             <strong>السعر النهائي</strong>
@@ -916,11 +908,11 @@
         document.getElementById('extraWorker').checked = false;
         normalPriceEl.textContent = '+50 ريال';
         bubblePriceEl.textContent = '+150 ريال';
-        boxesLabel.textContent = 'هل تحتاج كراتين إضافية؟ (10 مجاناً، الزيادة 5 ريال للكرتون)';
+        boxesLabel.textContent = 'كراتين إضافية (5 ريال للكرتونة من أول كرتونة)';
         if (v === 'dyna_open') {
-          dynaInfo.innerHTML = 'سعر الرد بالدينا المكشوفة (طول الصندوق 4 متر) داخل الرياض: 250 ريال شامل تركيب غرف النوم + 10 كراتين مجاناً.<small>هذا السعر سعر رد واحد</small>';
+          dynaInfo.innerHTML = 'سعر الرد بالدينا المكشوفة (طول الصندوق 4 متر) داخل الرياض: 250 ريال شامل تركيب غرف النوم + الكراتين الإضافية من أول كرتونة بـ 5 ريال.<small>هذا السعر سعر رد واحد</small>';
         } else {
-          dynaInfo.innerHTML = 'سعر الرد بالدينا الصندوق (طول الصندوق 5 متر) داخل الرياض: 500 ريال + 10 كراتين مجاناً.<small>هذا السعر سعر رد واحد</small>';
+          dynaInfo.innerHTML = 'سعر الرد بالدينا الصندوق (طول الصندوق 5 متر) داخل الرياض: 500 ريال + الكراتين الإضافية من أول كرتونة بـ 5 ريال.<small>هذا السعر سعر رد واحد</small>';
         }
       }
       calculateTotal();
@@ -938,7 +930,6 @@
       let basePrice = 0;
       let normalWrapCost = 20;
       let bubbleWrapCost = 50;
-      let paidBoxes = boxesCount;
 
       if (currentVehicle === 'wanet') {
         vehicleName = 'ونيت (2 غمارة)';
@@ -948,16 +939,15 @@
         basePrice = 250;
         normalWrapCost = 50;
         bubbleWrapCost = 150;
-        paidBoxes = Math.max(0, boxesCount - 10);
       } else {
         vehicleName = 'دينا صندوق (صندوق 5 متر)';
         basePrice = 500;
         normalWrapCost = 50;
         bubbleWrapCost = 150;
-        paidBoxes = Math.max(0, boxesCount - 10);
       }
 
-      const boxesPrice = currentVehicle === 'wanet' ? (boxesCount * 5) : (paidBoxes * 5);
+      const paidBoxes = boxesCount;
+      const boxesPrice = boxesCount * 5;
       const driverHelp = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked;
       const extraWorker = currentVehicle === 'wanet' && document.getElementById('extraWorker').checked;
       const kitchenInstall = currentVehicle !== 'wanet' && document.getElementById('kitchenInstall').checked;
@@ -995,9 +985,7 @@
       document.getElementById('grandTotal').textContent = d.grandTotal + ' ريال';
       let hint = `السيارة: ${d.basePrice} ريال`;
       if (d.boxesCount > 0) {
-        hint += currentVehicle === 'wanet'
-          ? ` | الكراتين (${d.boxesCount}): +${d.boxesPrice} ريال`
-          : ` | الكراتين (${d.boxesCount}، مدفوع ${d.paidBoxes}): +${d.boxesPrice} ريال`;
+        hint += ` | الكراتين (${d.boxesCount} × 5): +${d.boxesPrice} ريال`;
       }
       if (d.servicesAndWrapTotal > 0) {
         hint += ` | الخدمات والتغليف: +${d.servicesAndWrapTotal} ريال`;
