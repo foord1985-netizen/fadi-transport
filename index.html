@@ -32,7 +32,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فدي للنقليات | FADI TRANSPORT - حلول نقل وشحن لوجستية</title>
-  <meta name="description" content="فدي للنقليات - نقل أغراض بالونيت يبدأ من 57 ريال ونقل أثاث مع التركيب 250 ريال داخل الرياض. احسب تكلفة نقل أغراضك بنفسك." />
+  <meta name="description" content="فدي للنقليات - نقل أغراض بالونيت 2 غمارة يبدأ من 57 ريال ونقل أثاث مع التركيب 250 ريال داخل الرياض." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -62,7 +62,6 @@
       padding-bottom: 92px;
     }
 
-    /* الشريط العلوي الداكن */
     .utility-bar {
       background: var(--navy-dark);
       color: #e2e8f0;
@@ -78,13 +77,8 @@
       gap: 18px;
       flex-wrap: wrap;
     }
-    .utility-inner a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-weight: 700;
-    }
+    .utility-inner a { color: #e2e8f0; text-decoration: none; font-weight: 700; }
 
-    /* الهيدر الأبيض بالشعار والروابط */
     header {
       background: var(--white);
       border-bottom: 3px solid var(--gold);
@@ -103,45 +97,14 @@
       gap: 14px;
       flex-wrap: wrap;
     }
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-    .logo-titles {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-    .logo-titles strong {
-      color: var(--navy);
-      font-size: 20px;
-      font-weight: 900;
-    }
-    .logo-titles span {
-      color: #9a7324;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: var(--navy);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 800;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: #b48224;
-    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-titles { display: flex; flex-direction: column; line-height: 1.15; }
+    .logo-titles strong { color: var(--navy); font-size: 20px; font-weight: 900; }
+    .logo-titles span { color: #9a7324; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 800; }
+    .nav-links a:hover, .nav-links a.active { color: #b48224; }
 
-    /* الشريط الذهبي الإخباري */
     .gold-ticker {
       background: linear-gradient(90deg, #b98b2e 0%, #eab308 50%, #b98b2e 100%);
       color: var(--navy-dark);
@@ -165,7 +128,6 @@
       100% { transform: translateX(50%); }
     }
 
-    /* الواجهة الرئيسية (Hero) */
     .hero {
       position: relative;
       background:
@@ -200,7 +162,6 @@
       font-size: 15px;
     }
 
-    /* قسم الحاسبة */
     .section-wrap { max-width: 1120px; margin: 28px auto; padding: 0 16px; }
     .card-box {
       background: var(--white);
@@ -209,7 +170,24 @@
       box-shadow: 0 12px 30px rgba(14,30,54,0.08);
       border-top: 4px solid var(--navy);
     }
-    .sec-title { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .order-badge {
+      background: var(--navy);
+      color: var(--gold-bright);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      border: 1.5px solid var(--gold);
+    }
+    .sec-title { font-size: 22px; font-weight: 900; color: var(--navy); }
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
     .notice-box {
       background: #fffbeb;
@@ -222,7 +200,6 @@
       margin-bottom: 18px;
     }
 
-    /* اختيار السيارة المطلوبة */
     .vehicle-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -242,27 +219,11 @@
       text-align: center;
       transition: 0.2s;
     }
-    .veh-btn small {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .veh-btn.active {
-      background: var(--navy);
-      color: var(--gold-bright);
-      border-color: var(--gold);
-    }
+    .veh-btn small { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .veh-btn.active { background: var(--navy); color: var(--gold-bright); border-color: var(--gold); }
     .veh-btn.active small { color: #e2e8f0; }
 
-    /* البحث والخريطة */
-    .map-search-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
+    .map-search-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .map-search-row input {
       flex: 1;
       min-width: 200px;
@@ -283,12 +244,7 @@
       cursor: pointer;
       min-height: 44px;
     }
-    .map-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    .map-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .map-btn {
       flex: 1;
       min-width: 140px;
@@ -302,31 +258,10 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .map-btn.active-pick {
-      background: var(--navy);
-      color: var(--gold-bright);
-      border-color: var(--navy);
-    }
-    .map-btn.reset-btn {
-      background: #fef2f2;
-      color: var(--danger);
-      border-color: #fecaca;
-      flex: 0.7;
-    }
-    #map {
-      width: 100%;
-      height: 320px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      margin-bottom: 10px;
-      z-index: 1;
-    }
-    .map-hint {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
+    .map-btn.active-pick { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
+    .map-btn.reset-btn { background: #fef2f2; color: var(--danger); border-color: #fecaca; flex: 0.7; }
+    #map { width: 100%; height: 320px; border-radius: 12px; border: 2px solid var(--border); margin-bottom: 10px; z-index: 1; }
+    .map-hint { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
     .coords-summary {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -340,7 +275,6 @@
       font-weight: 700;
     }
 
-    /* الحقول والعداد */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
@@ -356,7 +290,6 @@
     input[readonly] { background: #e2e8f0; font-weight: 900; color: var(--navy); cursor: not-allowed; }
     textarea { min-height: 75px; resize: vertical; }
 
-    /* عداد الكراتين */
     .counter-box {
       display: flex;
       align-items: center;
@@ -376,15 +309,8 @@
       font-weight: 900;
       cursor: pointer;
     }
-    .counter-val {
-      flex: 1;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--navy);
-    }
+    .counter-val { flex: 1; text-align: center; font-size: 16px; font-weight: 900; color: var(--navy); }
 
-    /* الإضافات */
     .addons-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -416,14 +342,8 @@
       font-weight: 800;
       margin-bottom: 14px;
     }
-    .dyna-note small {
-      display: block;
-      margin-top: 4px;
-      font-size: 13px;
-      color: #0f172a;
-    }
+    .dyna-note small { display: block; margin-top: 4px; font-size: 13px; color: #0f172a; }
 
-    /* ملخص السعر */
     .total-box {
       background: var(--navy);
       color: var(--white);
@@ -459,7 +379,6 @@
     .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
     .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
 
-    /* أقسام الخدمات */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -480,7 +399,6 @@
     }
     .srv-link:hover { background: var(--navy); color: var(--white); }
 
-    /* زر السماعة العائم للدردشة الفورية (تُرسل إلى الإيميل) */
     .headset-btn {
       position: fixed;
       bottom: 22px;
@@ -500,7 +418,6 @@
       z-index: 1200;
     }
 
-    /* نافذة الدردشة المباشرة */
     .chat-modal {
       display: none;
       position: fixed;
@@ -525,13 +442,7 @@
       justify-content: space-between;
       font-weight: 900;
     }
-    .chat-head button {
-      background: none;
-      border: none;
-      color: var(--gold-bright);
-      font-size: 20px;
-      cursor: pointer;
-    }
+    .chat-head button { background: none; border: none; color: var(--gold-bright); font-size: 20px; cursor: pointer; }
     .chat-body { padding: 14px; }
     .chat-body p { font-size: 13px; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
     .chat-body input, .chat-body textarea {
@@ -559,7 +470,6 @@
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
   <div class="utility-bar">
     <div class="utility-inner">
       <a href="index.html">AR</a>
@@ -567,7 +477,6 @@
     </div>
   </div>
 
-  <!-- الهيدر الأبيض بالشعار -->
   <header>
     <div class="header-inner">
       <a href="index.html" class="logo-wrap">
@@ -593,7 +502,6 @@
       </nav>
     </div>
 
-    <!-- الشريط الذهبي الإخباري -->
     <div class="gold-ticker" aria-label="شريط إخباري">
       <a href="#pricing-calc">
         <span>⚡ احسب بنفسك تكلفة نقل أغراضك</span>
@@ -606,7 +514,6 @@
     </div>
   </header>
 
-  <!-- الواجهة الرئيسية -->
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-content">
@@ -621,19 +528,20 @@
     </div>
   </section>
 
-  <!-- حاسبة التسعير -->
   <section class="section-wrap" id="pricing-calc">
     <div class="card-box">
-      <h2 class="sec-title">احسب بنفسك تكلفة نقل أغراضك (شحن داخلي)</h2>
+      <div class="card-top-row">
+        <h2 class="sec-title">احسب بنفسك تكلفة نقل أغراضك (شحن داخلي)</h2>
+        <span class="order-badge" id="nextOrderBadge">رقم الطلب القادم: #101</span>
+      </div>
       <p class="sec-sub">اختر السيارة المطلوبة أولاً ليظهر لك التسعير المناسب تلقائياً.</p>
       <div class="notice-box">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
 
-      <!-- اختيار السيارة المطلوبة -->
       <label style="font-size:15px; margin-bottom:8px;">السيارة المطلوبة:</label>
       <div class="vehicle-grid">
         <button type="button" class="veh-btn active" id="veh-wanet" onclick="selectVehicle('wanet')">
           🚚 ونيت
-          <small>يُحسب تلقائياً حسب مسار الطرق</small>
+          <small>ملحوظة: ونيت 2 غمارة</small>
         </button>
         <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">
           🛻 دينا مكشوفة
@@ -645,10 +553,8 @@
         </button>
       </div>
 
-      <!-- ملاحظة الدينا -->
       <div id="dynaInfoBox" class="dyna-note"></div>
 
-      <!-- قسم الخريطة (يظهر فقط عند اختيار الونيت) -->
       <div id="mapSection">
         <div class="map-search-row">
           <input type="text" id="mapSearchInput" placeholder="ابحث عن الحي أو الشارع في الرياض (مثال: السلي، العليا، النسيم...)" />
@@ -674,7 +580,7 @@
       <form id="orderForm" onsubmit="submitOrderToEmail(event)">
         <div class="grid-3">
           <div id="distanceFieldWrap">
-            <label for="distanceKm">مسافة الطرق (كم) — تلقائية</label>
+            <label for="distanceKm">مسافة الطرق (كم)</label>
             <input type="number" id="distanceKm" value="0" readonly />
           </div>
           <div>
@@ -741,7 +647,11 @@
             <span id="baseTripPrice">57 ريال</span>
           </div>
           <div class="total-row">
-            <span id="addonsLabel">الإضافات (الكراتين + الخدمات + التغليف)</span>
+            <span id="boxesRowLabel">الكراتين (0)</span>
+            <span id="boxesPriceDisplay">0 ريال</span>
+          </div>
+          <div class="total-row">
+            <span id="addonsLabel">الإضافات (الخدمات + التغليف)</span>
             <span id="addonsPrice">0 ريال</span>
           </div>
           <div class="total-main">
@@ -756,7 +666,6 @@
     </div>
   </section>
 
-  <!-- أقسام الخدمات -->
   <section class="section-wrap" id="services">
     <h2 class="sec-title">خدماتنا وصفحات الشحن</h2>
     <div class="services-grid">
@@ -773,7 +682,6 @@
     </div>
   </section>
 
-  <!-- أيقونة السماعة: خدمة العملاء والدردشة المباشرة (ترسل إلى الإيميل) -->
   <button type="button" class="headset-btn" onclick="toggleChatModal()" aria-label="خدمة العملاء والدردشة">🎧</button>
 
   <div class="chat-modal" id="chatModal" role="dialog" aria-label="خدمة العملاء">
@@ -793,10 +701,27 @@
 
   <script>
     const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord200@gmail.com';
+    const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
     let currentVehicle = 'wanet';
     let boxesCount = 0;
 
-    // إعداد الخريطة
+    function getNextOrderNumber() {
+      const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '100', 10);
+      return Math.max(101, saved + 1);
+    }
+
+    function consumeOrderNumber() {
+      const nextNum = getNextOrderNumber();
+      localStorage.setItem(ORDER_SEQ_KEY, String(nextNum));
+      updateOrderBadge();
+      return nextNum;
+    }
+
+    function updateOrderBadge() {
+      const el = document.getElementById('nextOrderBadge');
+      if (el) el.textContent = 'رقم الطلب القادم: #' + getNextOrderNumber();
+    }
+
     const map = L.map('map').setView([24.7136, 46.6753], 11);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
 
@@ -833,9 +758,7 @@
           calculateTotal();
           return;
         }
-      } catch (e) {
-        // احتياط في حال تعذر الوصول لخدمة الطرق
-      }
+      } catch (e) {}
 
       const fallbackKm = Math.max(1, Math.round((startLatLng.distanceTo(endLatLng) / 1000) * 1.35 * 10) / 10);
       if (routeLayer) map.removeLayer(routeLayer);
@@ -968,14 +891,14 @@
 
     function getOrderDetails() {
       const km = parseFloat(document.getElementById('distanceKm').value) || 0;
-      let vehicleName = 'ونيت';
+      let vehicleName = 'ونيت (2 غمارة)';
       let basePrice = 0;
       let normalWrapCost = 20;
       let bubbleWrapCost = 50;
       let paidBoxes = boxesCount;
 
       if (currentVehicle === 'wanet') {
-        vehicleName = 'ونيت';
+        vehicleName = 'ونيت (2 غمارة)';
         basePrice = getWanetPrice(km);
       } else if (currentVehicle === 'dyna_open') {
         vehicleName = 'دينا مكشوفة';
@@ -998,17 +921,18 @@
       const bubbleWrap = document.getElementById('bubbleWrap').checked;
       const fragileGlass = document.getElementById('fragileGlass').checked;
 
-      const addonsTotal =
-        boxesPrice +
+      const servicesAndWrapTotal =
         (driverHelp ? 30 : 0) +
         (extraWorker ? 30 : 0) +
         (normalWrap ? normalWrapCost : 0) +
         (bubbleWrap ? bubbleWrapCost : 0);
 
+      const grandTotal = basePrice + boxesPrice + servicesAndWrapTotal;
+
       return {
-        vehicleName, km, basePrice, boxesCount, boxesPrice,
+        vehicleName, km, basePrice, boxesCount, paidBoxes, boxesPrice,
         driverHelp, extraWorker, normalWrap, bubbleWrap, fragileGlass,
-        addonsTotal, grandTotal: basePrice + addonsTotal,
+        servicesAndWrapTotal, grandTotal,
         clientName: document.getElementById('clientName').value.trim(),
         clientPhone: document.getElementById('clientPhone').value.trim(),
         arrivalTime: document.getElementById('arrivalTime').value,
@@ -1022,13 +946,19 @@
       const d = getOrderDetails();
       document.getElementById('baseLabel').textContent = 'سعر السيارة (' + d.vehicleName + ')';
       document.getElementById('baseTripPrice').textContent = d.basePrice + ' ريال';
-      document.getElementById('addonsPrice').textContent = d.addonsTotal + ' ريال';
+      document.getElementById('boxesRowLabel').textContent =
+        currentVehicle === 'wanet'
+          ? `الكراتين (${d.boxesCount} × 5 ريال)`
+          : `الكراتين (${d.boxesCount} — المدفوع ${d.paidBoxes} × 5 ريال)`;
+      document.getElementById('boxesPriceDisplay').textContent = d.boxesPrice + ' ريال';
+      document.getElementById('addonsPrice').textContent = d.servicesAndWrapTotal + ' ريال';
       document.getElementById('grandTotal').textContent = d.grandTotal + ' ريال';
     }
 
     function submitOrderToEmail(e) {
       e.preventDefault();
       const d = getOrderDetails();
+      const orderNum = consumeOrderNumber();
       const status = document.getElementById('statusMsg');
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
@@ -1038,19 +968,20 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: 'طلب نقل جديد (' + d.vehicleName + ') - ' + d.clientName + ' (' + d.grandTotal + ' ريال)',
+          _subject: `طلب رقم #${orderNum} (${d.vehicleName}) - ${d.clientName} - ${d.grandTotal} ريال`,
           _template: 'table',
           _captcha: 'false',
+          "رقم الطلب": '#' + orderNum,
           "السيارة المطلوبة": d.vehicleName,
           "اسم العميل": d.clientName,
           "رقم الجوال": d.clientPhone,
           "وقت التحميل": d.arrivalTime,
-          "مسافة الطرق": d.vehicleName === 'ونيت' ? (d.km + ' كم') : 'داخل الرياض (رد واحد)',
-          "موقع التحميل": d.vehicleName === 'ونيت' ? d.startCoords : 'داخل الرياض',
-          "موقع التنزيل": d.vehicleName === 'ونيت' ? d.endCoords : 'داخل الرياض',
+          "مسافة الطرق": currentVehicle === 'wanet' ? (d.km + ' كم') : 'داخل الرياض (رد واحد)',
+          "موقع التحميل": currentVehicle === 'wanet' ? d.startCoords : 'داخل الرياض',
+          "موقع التنزيل": currentVehicle === 'wanet' ? d.endCoords : 'داخل الرياض',
           "توضيح الحمولة": d.cargoDesc,
           "زجاج قابل للكسر": d.fragileGlass ? 'نعم' : 'لا',
-          "عدد الكراتين المطلوبة": d.boxesCount + ' (' + d.boxesPrice + ' ريال)',
+          "عدد الكراتين": d.boxesCount + ' (حساب الكراتين: ' + d.boxesPrice + ' ريال)',
           "مساعدة السائق": d.driverHelp ? 'نعم (30)' : 'لا',
           "عامل إضافي": d.extraWorker ? 'نعم (30)' : 'لا',
           "تغليف عادي": d.normalWrap ? 'نعم' : 'لا',
@@ -1061,12 +992,12 @@
       .then(r => r.json())
       .then(() => {
         status.className = 'status-msg ok';
-        status.textContent = 'تم إرسال طلبك بنجاح! السعر النهائي: ' + d.grandTotal + ' ريال.';
+        status.textContent = `تم إرسال الطلب رقم #${orderNum} بنجاح! السعر النهائي: ${d.grandTotal} ريال.`;
         gtag_report_conversion();
       })
       .catch(() => {
         status.className = 'status-msg err';
-        status.textContent = 'تعذر إرسال الطلب حالياً، يرجى المحاولة مرة أخرى.';
+        status.textContent = `تعذر الإرسال التلقائي للطلب #${orderNum}، يرجى المحاولة مرة أخرى.`;
       })
       .finally(() => {
         btn.disabled = false;
@@ -1080,6 +1011,7 @@
 
     function sendChatToEmail(e) {
       e.preventDefault();
+      const orderNum = consumeOrderNumber();
       const name = document.getElementById('chatName').value.trim();
       const phone = document.getElementById('chatPhone').value.trim();
       const msg = document.getElementById('chatMsg').value.trim();
@@ -1092,9 +1024,10 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: 'دردشة فورية من الموقع - ' + name,
+          _subject: `دردشة فورية #${orderNum} - ${name}`,
           _template: 'table',
           _captcha: 'false',
+          "رقم التذكرة": '#' + orderNum,
           "الاسم": name,
           "رقم الجوال": phone,
           "الرسالة": msg
@@ -1103,7 +1036,7 @@
       .then(r => r.json())
       .then(() => {
         status.style.color = '#166534';
-        status.textContent = 'تم إرسال رسالتك، سنرد عليك فوراً.';
+        status.textContent = `تم إرسال رسالتك (#${orderNum})، سنرد عليك فوراً.`;
         document.getElementById('chatMsg').value = '';
       })
       .catch(() => {
@@ -1116,6 +1049,7 @@
       });
     }
 
+    updateOrderBadge();
     calculateTotal();
   </script>
 </body>
