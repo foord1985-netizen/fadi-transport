@@ -371,7 +371,7 @@
 
   <script>
     const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_GZ1mgzvxyw9AgpDYRlhTrQ_ahe-OtxS';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
     const STORAGE_BUCKET = 'used-furniture-photos';
     const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
     const MAX_PHOTOS = 10;
@@ -490,33 +490,39 @@
     async function uploadAndSendInBackground(photos, clientPhone, basePayload) {
       const safePhone = (clientPhone || 'client').replace(/\D/g, '');
       const stamp = Date.now();
+      const urls = [];
+      const errs = [];
 
-      const urls = await Promise.all(
-        photos.map(async (item, i) => {
-          if (!item.file) return null;
-          const ext = (item.name.split('.').pop() || 'jpg').toLowerCase();
-          const path = `${safePhone}/${stamp}_${i + 1}.${ext}`;
-          try {
-            const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${path}`, {
-              method: 'POST',
-              headers: {
-                'apikey': SUPABASE_KEY,
-                'Authorization': 'Bearer ' + SUPABASE_KEY,
-                'Content-Type': item.file.type || 'image/jpeg',
-                'x-upsert': 'true'
-              },
-              body: item.file
-            });
-            if (res.ok) {
-              return `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`;
-            }
-          } catch (e) {}
-          return null;
-        })
-      );
+      for (let i = 0; i < photos.length; i++) {
+        const item = photos[i];
+        if (!item.file) continue;
+        const ext = (item.name.split('.').pop() || 'jpg').toLowerCase();
+        const path = `${safePhone}/${stamp}_${i + 1}.${ext}`;
 
-      const validUrls = urls.filter(Boolean);
-      const linksText = validUrls.length ? validUrls.join('\n') : (basePayload['أسماء الصور'] || 'لا يوجد');
+        try {
+          const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${path}`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': 'Bearer ' + SUPABASE_KEY,
+              'Content-Type': item.file.type || 'image/jpeg',
+              'x-upsert': 'false'
+            },
+            body: item.file
+          });
+
+          if (res.ok) {
+            urls.push(`${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`);
+          } else {
+            const txt = await res.text().catch(() => '');
+            errs.push(`#${i + 1}: HTTP ${res.status} ${txt.slice(0, 80)}`);
+          }
+        } catch (e) {
+          errs.push(`#${i + 1}: ${e?.message || 'failed_to_fetch'}`);
+        }
+      }
+
+      const linksText = urls.length ? urls.join('\n') : 'لم يتم رفع أي صورة إلى Storage';
 
       saveToSupabaseFast({
         kind: 'used_furniture',
@@ -525,11 +531,12 @@
         client_phone: basePayload['الجوال'],
         cargo_desc: basePayload['الوصف'] || 'بدون وصف إضافي',
         grand_total: `${photos.length} صورة`,
-        chat_message: linksText
+        chat_message: errs.length ? `${linksText}\nERR: ${errs.join(' | ')}` : linksText
       });
 
       fireEmailFast({
         ...basePayload,
+        'حالة التخزين': errs.length ? errs.join(' | ') : `تم رفع ${urls.length} صورة`,
         'روابط الصور': linksText
       });
     }
@@ -564,12 +571,10 @@
         'أسماء الصور': photoNames || 'لا يوجد'
       };
 
-      // عرض "جاري الإرسال..." لمدة ثانية واحدة فقط
       submitBtn.disabled = true;
       status.className = 'status-msg sending';
       status.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Sending...';
 
-      // تشغيل الرفع والإرسال في الخلفية فوراً دون تعطيل الواجهة
       if (photosSnapshot.length) {
         uploadAndSendInBackground(photosSnapshot, clientPhone, basePayload);
       } else {
@@ -585,7 +590,6 @@
         fireEmailFast(basePayload);
       }
 
-      // بعد ثانية واحدة فقط: رسالة النجاح وتفريغ النموذج
       setTimeout(() => {
         status.className = 'status-msg ok';
         status.textContent = lang === 'ar'
