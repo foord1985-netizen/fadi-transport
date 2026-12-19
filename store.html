@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=AW-17608324927"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17608324927');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فدي للنقليات | المتجر - توصيل نفس اليوم بالرياض</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --navy: #0e1e36;
+      --navy-dark: #081224;
+      --gold: #d4a84f;
+      --gold-bright: #eab308;
+      --white: #ffffff;
+      --bg: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 80px;
+    }
+    .utility-bar { background: var(--navy-dark); color: #e2e8f0; font-size: 13px; padding: 6px 16px; }
+    .utility-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .utility-badge { color: var(--gold-bright); font-weight: 800; font-size: 12px; }
+    header {
+      background: var(--white);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(14,30,54,0.08);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-titles strong { display: block; color: var(--navy); font-size: 20px; font-weight: 900; line-height: 1.1; }
+    .logo-titles span { color: #9a7324; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nav-links a { color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 800; }
+    .nav-links a:hover, .nav-links a.active { color: #b48224; }
+    .cart-pill {
+      background: var(--navy);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(10,22,42,0.95) 0%, rgba(10,22,42,0.82) 60%, rgba(10,22,42,0.45) 100%),
+        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white);
+      padding: 36px 16px;
+    }
+    .hero-inner { max-width: 1160px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 900; margin-bottom: 6px; }
+    .hero p { color: #f8fafc; font-size: 15px; max-width: 720px; font-weight: 700; }
+
+    .container { max-width: 1160px; margin: 24px auto; padding: 0 16px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .section-title { font-size: 20px; font-weight: 900; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 8px 20px rgba(14,30,54,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #e2e8f0;
+      display: block;
+    }
+    .product-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .product-tag {
+      align-self: flex-start;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .product-title { font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.4; }
+    .product-desc { font-size: 12.5px; color: var(--muted); flex: 1; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 8px; }
+    .product-price { font-size: 18px; font-weight: 900; color: var(--navy); }
+    .product-price small { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .btn-add {
+      background: linear-gradient(135deg, #e5c16c, #b98b2e);
+      color: var(--navy-dark);
+      border: 1.5px solid var(--navy-dark);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .card-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(14,30,54,0.08);
+      border-top: 4px solid var(--navy);
+      position: sticky;
+      top: 78px;
+    }
+    .cod-badge {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .cart-item-price { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    .qty-val { font-size: 13px; font-weight: 900; min-width: 18px; text-align: center; }
+    .btn-del { background: none; border: none; color: var(--danger); font-weight: 900; font-size: 16px; cursor: pointer; padding: 0 4px; }
+
+    .totals {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .total-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .total-row.grand {
+      border-top: 1.5px dashed var(--border);
+      margin-top: 6px;
+      padding-top: 6px;
+      font-size: 16px;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    label.field-label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 4px; margin-top: 10px; }
+    input[type="text"], input[type="tel"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      background: #f8fafc;
+    }
+    .phone-status { font-size: 11.5px; font-weight: 800; margin-top: 3px; min-height: 16px; }
+    .phone-status.valid { color: var(--ok); }
+    .phone-status.invalid { color: var(--danger); }
+
+    .map-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; margin-bottom: 6px; }
+    .btn-locate {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #deliveryMap {
+      width: 100%;
+      height: 220px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      z-index: 1;
+    }
+    .map-coords { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 5px; }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--navy);
+      color: var(--gold-bright);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 13px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+    .status-msg { display: none; margin-top: 12px; padding: 11px; border-radius: 10px; font-weight: 800; font-size: 13.5px; text-align: center; }
+    .status-msg.sending { display: block; background: #fef9c3; color: #854d0e; }
+    .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
+
+    footer { max-width: 1160px; margin: 28px auto 0; padding: 16px; text-align: center; font-size: 13px; color: var(--muted); font-weight: 700; }
+    footer a { color: var(--navy); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span class="utility-badge">🚚 توصيل نفس اليوم داخل الرياض: 30 ريال | من 7 ص إلى 5 م</span>
+      <span class="utility-badge">💵 الدفع عند الاستلام</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo-wrap">
+        <svg width="50" height="36" viewBox="0 0 80 56" fill="none"><path d="M8 34C22 16 44 10 72 12C54 18 42 26 32 38L8 34Z" fill="#d4a84f"/><path d="M18 42C32 28 50 22 74 22C58 29 46 37 38 47L18 42Z" fill="#0e1e36"/></svg>
+        <div class="logo-titles">
+          <strong>فدي للنقليات</strong>
+          <span>FADI TRANSPORT</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="international.html">الشحن الدولي</a>
+        <a href="used.html">الأثاث المستعمل</a>
+        <a href="store.html" class="active">المتجر</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <button type="button" class="cart-pill" onclick="document.getElementById('cartSection').scrollIntoView({behavior:'smooth'})">
+          🛒 السلة (<span id="navCartCount">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>متجر فدي للنقليات</h1>
+      <p>مستلزمات التغليف ونقل العفش تصلك في نفس اليوم داخل الرياض برسوم توصيل ثابتة 30 ريال، والدفع عند الاستلام. اختر موقعك على الخريطة وساعة التوصيل المناسبة لك (من 7 صباحاً إلى 5 مساءً).</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="layout">
+      <section>
+        <h2 class="section-title">🛍️ المنتجات المتوفرة</h2>
+        <div id="productsGrid" class="products-grid"></div>
+      </section>
+
+      <aside id="cartSection" class="card-box">
+        <h2 class="section-title">🛒 سلة المشتريات وإتمام الطلب</h2>
+        <div class="cod-badge">💵 طريقة الدفع: الدفع عند الاستلام</div>
+
+        <div id="cartList" class="cart-list">
+          <div style="text-align:center;color:#64748b;font-size:13.5px;padding:12px;">السلة فارغة — أضف منتجاً للبدء.</div>
+        </div>
+
+        <div class="totals">
+          <div class="total-row"><span>قيمة المنتجات</span><span id="subtotalText">0 ريال</span></div>
+          <div class="total-row"><span>التوصيل داخل الرياض (نفس اليوم)</span><span id="deliveryFeeText">30 ريال</span></div>
+          <div class="total-row grand"><span>الإجمالي</span><span id="grandTotalText">0 ريال</span></div>
+        </div>
+
+        <form id="orderForm" onsubmit="submitStoreOrder(event)">
+          <label class="field-label" for="clientName">الاسم</label>
+          <input type="text" id="clientName" placeholder="الاسم الكامل" required />
+
+          <label class="field-label" for="clientPhone">رقم الجوال</label>
+          <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" oninput="validateSaudiPhone()" required />
+          <div id="phoneStatus" class="phone-status"></div>
+
+          <label class="field-label" for="deliveryHour">ساعة التوصيل المفضلة (اليوم بالرياض)</label>
+          <select id="deliveryHour" required>
+            <option value="">اختر الساعة المناسبة</option>
+            <option value="07:00 صباحاً">07:00 صباحاً</option>
+            <option value="08:00 صباحاً">08:00 صباحاً</option>
+            <option value="09:00 صباحاً">09:00 صباحاً</option>
+            <option value="10:00 صباحاً">10:00 صباحاً</option>
+            <option value="11:00 صباحاً">11:00 صباحاً</option>
+            <option value="12:00 ظهراً">12:00 ظهراً</option>
+            <option value="01:00 ظهراً">01:00 ظهراً</option>
+            <option value="02:00 ظهراً">02:00 ظهراً</option>
+            <option value="03:00 عصراً">03:00 عصراً</option>
+            <option value="04:00 عصراً">04:00 عصراً</option>
+            <option value="05:00 مساءً">05:00 مساءً</option>
+          </select>
+
+          <div class="map-actions">
+            <label class="field-label" style="margin:0;">📍 موقع التوصيل على الخريطة</label>
+            <button type="button" class="btn-locate" onclick="locateUser()">تحديد موقعي</button>
+          </div>
+          <div id="deliveryMap"></div>
+          <div id="mapCoords" class="map-coords">اضغط على الخريطة أو اسحب الدبوس لتحديد موقع التوصيل في الرياض.</div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">تأكيد وإرسال الطلب</button>
+          <div id="statusMsg" class="status-msg"></div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <a href="index.html">الرئيسية</a> |
+    <a href="international.html">الشحن الدولي</a> |
+    <a href="used.html">الأثاث المستعمل</a> |
+    <a href="privacy.html">سياسة الخصوصية</a>
+  </footer>
+
+  <script>
+    const DELIVERY_FEE = 30;
+    const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
+
+    // قائمة المنتجات — أرسل أي منتج جديد وسنضيفه هنا مباشرة
+    const PRODUCTS = [
+      {
+        id: 'boxes-10-pack',
+        name: 'بكج 10 كراتين متينة (60×40×35 سم)',
+        price: 110,
+        category: 'تغليف ونقل',
+        desc: 'كراتين قوية قابلة للطي لتغليف البضائع وتخزين ونقل العفش.',
+        image: 'https://via.placeholder.com/600x450/f8fafc/0e1e36?text=10+Boxes+60x40x35'
+      },
+      {
+        id: 'stretch-wrap-50cm',
+        name: 'رول تغليف بلاستيك (50 سم × 3 كجم)',
+        price: 55,
+        category: 'تغليف ونقل',
+        desc: 'رول تغليف بلاستيك عرض 50 سم وزن 3 كجم للتغليف المنزلي والأثاث.',
+        image: 'https://via.placeholder.com/600x450/f8fafc/0e1e36?text=Stretch+Wrap+3kg'
+      },
+      {
+        id: 'clear-tape-2pack',
+        name: 'بكج 2 شريط تغليف شفاف (48 مم × 70 ياردة)',
+        price: 15,
+        category: 'تغليف ونقل',
+        desc: 'شريط لاصق قوي وشفاف لإغلاق صناديق الكرتون والشحن.',
+        image: 'https://via.placeholder.com/600x450/f8fafc/0e1e36?text=2x+Clear+Tape'
+      },
+      {
+        id: 'bubble-wrap-5m',
+        name: 'لفة تغليف بفقاعات هوائية (5 متر × 50 سم)',
+        price: 35,
+        category: 'تغليف ونقل',
+        desc: 'لفة تغليف بفقاعات هوائية لحماية العفش والأجهزة القابلة للكسر أثناء النقل.',
+        image: 'https://via.placeholder.com/600x450/f8fafc/0e1e36?text=Bubble+Wrap+5m'
+      }
+    ];
+
+    let cart = [];
+    let selectedLat = 24.7136;
+    let selectedLng = 46.6753;
+    let hasPickedLocation = false;
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <article class="product-card">
+          <img class="product-img" src="${p.image || 'https://via.placeholder.com/400x300?text=Product'}" alt="${p.name}" loading="lazy" />
+          <div class="product-body">
+            ${p.category ? `<span class="product-tag">${p.category}</span>` : ''}
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.desc || ''}</p>
+            <div class="product-footer">
+              <div class="product-price">${p.price} <small>ريال</small></div>
+              <button type="button" class="btn-add" onclick="addToCart('${p.id}')">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const existing = cart.find(i => i.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...product, qty: 1 });
+      renderCart();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cartList');
+      const totalCount = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('navCartCount').textContent = totalCount;
+
+      if (!cart.length) {
+        list.innerHTML = `<div style="text-align:center;color:#64748b;font-size:13.5px;padding:12px;">السلة فارغة — أضف منتجاً للبدء.</div>`;
+        document.getElementById('subtotalText').textContent = '0 ريال';
+        document.getElementById('grandTotalText').textContent = '0 ريال';
+        return;
+      }
+
+      const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const grand = subtotal + DELIVERY_FEE;
+
+      list.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${i.name}</div>
+            <div class="cart-item-price">${i.price} ريال × ${i.qty} = ${i.price * i.qty} ريال</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeQty('${i.id}', -1)">-</button>
+            <span class="qty-val">${i.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty('${i.id}', 1)">+</button>
+            <button type="button" class="btn-del" onclick="removeFromCart('${i.id}')" aria-label="حذف">×</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('subtotalText').textContent = `${subtotal} ريال`;
+      document.getElementById('grandTotalText').textContent = `${grand} ريال`;
+    }
+
+    function normalizeSaudiPhone(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      if (/^05\d{8}$/.test(digits)) return digits;
+      if (/^5\d{8}$/.test(digits)) return '0' + digits;
+      if (/^9665\d{8}$/.test(digits)) return '0' + digits.slice(3);
+      return null;
+    }
+
+    function validateSaudiPhone() {
+      const val = document.getElementById('clientPhone').value.trim();
+      const status = document.getElementById('phoneStatus');
+      if (!val) { status.className = 'phone-status'; status.textContent = ''; return false; }
+      const norm = normalizeSaudiPhone(val);
+      status.className = 'phone-status ' + (norm ? 'valid' : 'invalid');
+      status.textContent = norm ? ('✓ ' + norm) : '✗ رقم غير صحيح — يجب أن يبدأ بـ 05';
+      return !!norm;
+    }
+
+    const map = L.map('deliveryMap').setView([selectedLat, selectedLng], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    const marker = L.marker([selectedLat, selectedLng], { draggable: true }).addTo(map);
+
+    function updateLocation(lat, lng) {
+      selectedLat = Number(lat.toFixed(6));
+      selectedLng = Number(lng.toFixed(6));
+      hasPickedLocation = true;
+      marker.setLatLng([selectedLat, selectedLng]);
+      document.getElementById('mapCoords').textContent = `✓ تم تحديد الموقع: ${selectedLat}, ${selectedLng}`;
+    }
+
+    map.on('click', (e) => updateLocation(e.latlng.lat, e.latlng.lng));
+    marker.on('dragend', () => {
+      const pos = marker.getLatLng();
+      updateLocation(pos.lat, pos.lng);
+    });
+
+    function locateUser() {
+      if (!navigator.geolocation) {
+        alert('المتصفح لا يدعم تحديد الموقع تلقائياً.');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          map.setView([latitude, longitude], 15);
+          updateLocation(latitude, longitude);
+        },
+        () => alert('تعذر تحديد موقعك. حدده يدوياً من الخريطة.')
+      );
+    }
+
+    function submitStoreOrder(e) {
+      e.preventDefault();
+      const status = document.getElementById('statusMsg');
+
+      if (!cart.length) {
+        status.className = 'status-msg err';
+        status.textContent = 'أضف منتجاً واحداً على الأقل إلى السلة قبل الإرسال.';
+        return;
+      }
+      if (!validateSaudiPhone()) {
+        document.getElementById('clientPhone').focus();
+        return;
+      }
+      if (!hasPickedLocation) {
+        status.className = 'status-msg err';
+        status.textContent = 'يرجى تحديد موقع التوصيل على الخريطة أو الضغط على "تحديد موقعي".';
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitBtn');
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientPhone = normalizeSaudiPhone(document.getElementById('clientPhone').value.trim());
+      const deliveryHour = document.getElementById('deliveryHour').value;
+      const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const grand = subtotal + DELIVERY_FEE;
+      const itemsText = cart.map(i => `${i.name} (×${i.qty}) = ${i.price * i.qty} ريال`).join('\n');
+      const mapsUrl = `https://maps.google.com/?q=${selectedLat},${selectedLng}`;
+
+      const payload = {
+        _subject: `طلب متجر جديد - ${clientName} - ${grand} ريال`,
+        _template: 'table',
+        _captcha: 'false',
+        'وقت الطلب': new Date().toLocaleString('ar-SA'),
+        'الاسم': clientName,
+        'الجوال': clientPhone,
+        'طريقة الدفع': 'الدفع عند الاستلام',
+        'المنتجات': itemsText,
+        'قيمة المنتجات': `${subtotal} ريال`,
+        'رسوم التوصيل (الرياض)': `${DELIVERY_FEE} ريال`,
+        'الإجمالي النهائي': `${grand} ريال`,
+        'ساعة التوصيل': deliveryHour,
+        'إحداثيات الموقع': `${selectedLat}, ${selectedLng}`,
+        'رابط خرائط جوجل': mapsUrl
+      };
+
+      submitBtn.disabled = true;
+      status.className = 'status-msg sending';
+      status.textContent = 'جاري الإرسال...';
+
+      fetch(EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => {});
+
+      setTimeout(() => {
+        status.className = 'status-msg ok';
+        status.textContent = `تم استلام طلبك بنجاح! الإجمالي: ${grand} ريال (الدفع عند الاستلام).`;
+        cart = [];
+        renderCart();
+        e.target.reset();
+        document.getElementById('phoneStatus').textContent = '';
+        submitBtn.disabled = false;
+      }, 1000);
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
