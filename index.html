@@ -32,7 +32,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فدي للنقليات | FADI TRANSPORT - حلول نقل وشحن لوجستية</title>
-  <meta name="description" content="فدي للنقليات - حلول نقل وشحن لوجستية متكاملة وسريعة. سعّر نقل أغراضك بنفسك على الخريطة وأرسل طلبك فوراً." />
+  <meta name="description" content="فدي للنقليات - حلول نقل وشحن لوجستية متكاملة وسريعة. احسب بنفسك تكلفة نقل أغراضك على الخريطة وأرسل طلبك فوراً." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -140,17 +140,29 @@
     .nav-links a:hover, .nav-links a.active {
       color: #b48224;
     }
-    .calc-pill-btn {
-      background: linear-gradient(135deg, #e5c16c, #b98b2e);
+
+    /* الشريط الذهبي الإخباري */
+    .gold-ticker {
+      background: linear-gradient(90deg, #b98b2e 0%, #eab308 50%, #b98b2e 100%);
       color: var(--navy-dark);
-      border: none;
-      border-radius: 8px;
-      padding: 9px 16px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      font-weight: 900;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--navy-dark);
+    }
+    .gold-ticker a {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      color: var(--navy-dark);
       text-decoration: none;
-      cursor: pointer;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 8px 16px;
+      animation: tickerMove 16s linear infinite;
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
     }
 
     /* الواجهة الرئيسية (Hero) */
@@ -160,7 +172,7 @@
         linear-gradient(90deg, rgba(10,22,42,0.94) 0%, rgba(10,22,42,0.78) 55%, rgba(10,22,42,0.35) 100%),
         url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       color: var(--white);
-      padding: 46px 16px 54px;
+      padding: 50px 16px 58px;
     }
     .hero-inner {
       max-width: 1200px;
@@ -170,7 +182,7 @@
       max-width: 640px;
     }
     .hero-content h1 {
-      font-size: clamp(28px, 5vw, 44px);
+      font-size: clamp(30px, 5vw, 46px);
       font-weight: 900;
       line-height: 1.25;
       margin-bottom: 10px;
@@ -179,59 +191,13 @@
       font-size: clamp(20px, 3.5vw, 30px);
       font-weight: 800;
       color: #f8fafc;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .hero-content p {
       color: #cbd5e1;
       font-size: 15px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-
-    /* صندوق تتبع الشحنة */
-    .track-box {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(212, 168, 79, 0.55);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 18px;
-      max-width: 500px;
-    }
-    .track-label {
-      color: var(--gold-bright);
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      display: block;
-    }
-    .track-row {
-      display: flex;
-      gap: 8px;
-    }
-    .track-row input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: none;
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-    }
-    .track-row button {
-      background: linear-gradient(135deg, #e5c16c, #b98b2e);
-      color: var(--navy-dark);
-      border: none;
-      border-radius: 6px;
-      padding: 0 18px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .track-result {
-      margin-top: 8px;
-      font-size: 13px;
-      color: #fde68a;
-      display: none;
-    }
-
     .hero-actions {
       display: flex;
       gap: 12px;
@@ -496,8 +462,16 @@
         <a href="lebanon.html">لبنان</a>
         <a href="used.html">الأثاث المستعمل</a>
       </nav>
+    </div>
 
-      <a href="#pricing-calc" class="calc-pill-btn">🧮 احسب تكلفة الشحن</a>
+    <!-- الشريط الذهبي الإخباري -->
+    <div class="gold-ticker" aria-label="شريط إخباري">
+      <a href="#pricing-calc">
+        <span>⚡ احسب بنفسك تكلفة نقل أغراضك</span>
+        <span>⚡ احسب بنفسك تكلفة نقل أغراضك</span>
+        <span>⚡ احسب بنفسك تكلفة نقل أغراضك</span>
+        <span>⚡ احسب بنفسك تكلفة نقل أغراضك</span>
+      </a>
     </div>
   </header>
 
@@ -508,15 +482,6 @@
         <h1>فدي للنقليات</h1>
         <h2>حلول نقل وشحن لوجستية متكاملة وسريعة</h2>
         <p>نقل البضائع، الشحن الداخلي، والخدمات اللوجستية عبر المملكة والخليج بأعلى معايير الأمان والسرعة.</p>
-
-        <div class="track-box">
-          <label class="track-label" for="trackInput">📍 تتبع شحنتك</label>
-          <div class="track-row">
-            <input type="text" id="trackInput" placeholder="أدخل رقم الشحنة..." />
-            <button type="button" onclick="trackShipment()">تتبع الآن</button>
-          </div>
-          <div class="track-result" id="trackResult"></div>
-        </div>
 
         <div class="hero-actions">
           <a href="#pricing-calc" class="btn-gold">طلب تسعيرة</a>
@@ -529,7 +494,7 @@
   <!-- حاسبة التسعير والنظام السابق -->
   <section class="section-wrap" id="pricing-calc">
     <div class="card-box">
-      <h2 class="sec-title">سعّر نقل أغراضك بنفسك (شحن داخلي)</h2>
+      <h2 class="sec-title">احسب بنفسك تكلفة نقل أغراضك (شحن داخلي)</h2>
       <p class="sec-sub">حدد موقع التحميل وموقع التنزيل على الخريطة ليُحسب السعر تلقائياً ثم أرسل طلبك.</p>
       <div class="notice-box">تنبيه مهم: الحمولة لا تتعدى المسموح به بالأنظمة المرورية ووزن الونيت النظامي.</div>
 
@@ -651,17 +616,6 @@
   </div>
 
   <script>
-    function trackShipment() {
-      const code = document.getElementById('trackInput').value.trim();
-      const box = document.getElementById('trackResult');
-      box.style.display = 'block';
-      if (!code) {
-        box.textContent = 'يرجى إدخال رقم الشحنة أولاً.';
-        return;
-      }
-      box.innerHTML = 'رقم الشحنة <strong>' + code + '</strong>: لمتابعة الحالة المباشرة تواصل عبر <a href="https://wa.me/966530395663" style="color:#fff;text-decoration:underline;">واتساب 0530395663</a>.';
-    }
-
     const map = L.map('map').setView([24.7136, 46.6753], 11);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
 
