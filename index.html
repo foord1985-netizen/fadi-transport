@@ -224,7 +224,7 @@
     const FLEET_ORIGIN = { label: 'المستودع', lat: 24.592528, lng: 46.615583 };
     const fleetLatLng = L.latLng(FLEET_ORIGIN.lat, FLEET_ORIGIN.lng);
     const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
-    const SEND_TIMEOUT_MS = 4000;
+    const SEND_TIMEOUT_MS = 10000;
 
     let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null;
 
@@ -487,12 +487,8 @@
       btn.disabled = true;
       btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
 
-      const hardCap = new Promise(resolve => setTimeout(() => resolve('timeout'), SEND_TIMEOUT_MS));
-      const sendRace = Promise.allSettled([supaReq, tgReq]);
-
       try {
-        await Promise.race([sendRace, hardCap]);
-        sendRace.catch(() => {});
+        await Promise.allSettled([supaReq, tgReq]);
         st.className = 'status-msg ok';
         st.textContent = lang === 'ar' ? `تم تسجيل الطلب #${orderNo}` : `Order #${orderNo} recorded`;
       } finally {
