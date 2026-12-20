@@ -1,507 +1,371 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=AW-17608324927"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-17608324927');
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فدي للنقليات | FADI TRANSPORT</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>فدي للنقليات | حجز نقل العفش والونيت في الرياض</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
-    :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --white:#fff; --bg:#f1f5f9; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --danger:#dc2626; --ok:#15803d; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding-bottom:92px; }
-    .utility-bar { background:var(--navy-dark); color:#e2e8f0; font-size:13px; padding:6px 16px; }
-    .utility-inner { max-width:1200px; margin:0 auto; display:flex; justify-content:flex-end; align-items:center; gap:10px; }
-    .lang-btn { background:var(--gold); color:var(--navy-dark); border:none; border-radius:6px; padding:3px 10px; font-family:'Cairo',sans-serif; font-weight:900; font-size:12px; cursor:pointer; }
-    header { background:var(--white); border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:1000; box-shadow:0 4px 16px rgba(14,30,54,0.08); }
-    .header-inner { max-width:1200px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
-    .logo-wrap { display:flex; align-items:center; gap:10px; text-decoration:none; }
-    .logo-titles strong { display:block; color:var(--navy); font-size:20px; font-weight:900; line-height:1.1; }
-    .logo-titles span { color:#9a7324; font-size:11px; font-weight:800; letter-spacing:0.6px; }
-    .nav-links { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-    .nav-links a { color:var(--navy); text-decoration:none; font-size:14px; font-weight:800; }
-    .nav-links a:hover, .nav-links a.active { color:#b48224; }
-    .gold-ticker { background:linear-gradient(90deg,#b98b2e 0%,#eab308 50%,#b98b2e 100%); color:var(--navy-dark); overflow:hidden; white-space:nowrap; border-bottom:2px solid var(--navy-dark); }
-    .gold-ticker a { display:inline-flex; gap:42px; color:var(--navy-dark); text-decoration:none; font-weight:900; font-size:15px; padding:8px 16px; animation:tickerMove 22s linear infinite; }
-    @keyframes tickerMove { 0%{transform:translateX(0)} 100%{transform:translateX(50%)} }
-    .hero { background:linear-gradient(90deg,rgba(10,22,42,0.94) 0%,rgba(10,22,42,0.78) 55%,rgba(10,22,42,0.35) 100%),url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color:#fff; padding:46px 16px 54px; }
-    .hero-inner { max-width:1200px; margin:0 auto; }
-    .hero h1 { font-size:clamp(28px,5vw,42px); font-weight:900; margin-bottom:8px; }
-    .hero p { color:#cbd5e1; font-size:15px; margin-bottom:20px; max-width:650px; }
-    .btn-gold { background:linear-gradient(135deg,#e5c16c,#b98b2e); color:var(--navy-dark); padding:11px 24px; border-radius:8px; text-decoration:none; font-weight:900; font-size:15px; display:inline-block; }
-    .section-wrap { max-width:1120px; margin:28px auto; padding:0 16px; }
-    .card-box { background:#fff; border-radius:16px; padding:24px; box-shadow:0 12px 30px rgba(14,30,54,0.08); border-top:4px solid var(--navy); }
-    .sec-title { font-size:22px; font-weight:900; color:var(--navy); margin-bottom:4px; }
-    .sec-sub { color:var(--muted); font-size:14px; margin-bottom:14px; }
-    .notice-box { background:#fffbeb; border:1.5px solid #fcd34d; color:#92400e; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:800; margin-bottom:18px; }
-    .vehicle-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:18px; }
-    .veh-btn { border:2px solid var(--border); background:#f8fafc; color:var(--navy); border-radius:12px; padding:14px 12px; font-family:'Cairo',sans-serif; font-size:15px; font-weight:900; cursor:pointer; text-align:center; }
-    .veh-btn small { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-top:3px; }
-    .veh-btn.active { background:var(--navy); color:var(--gold-bright); border-color:var(--gold); }
-    .veh-btn.active small { color:#e2e8f0; }
-    .map-search-wrap { position:relative; margin-bottom:10px; }
-    .map-search-row { display:flex; gap:8px; flex-wrap:wrap; }
-    .map-search-row input { flex:1; min-width:200px; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'Cairo',sans-serif; font-size:14px; }
-    .btn-search-map { background:var(--navy); color:var(--gold-bright); border:none; border-radius:8px; padding:0 18px; font-family:'Cairo',sans-serif; font-weight:800; cursor:pointer; min-height:44px; }
-    .search-suggestions { display:none; position:absolute; top:100%; right:0; left:0; background:#fff; border:1.5px solid var(--navy); border-radius:10px; box-shadow:0 14px 30px rgba(14,30,54,0.18); max-height:240px; overflow-y:auto; z-index:900; margin-top:4px; }
-    .search-suggestions.open { display:block; }
-    .suggestion-item { padding:10px 12px; font-size:13px; font-weight:700; color:var(--navy); border-bottom:1px solid #e2e8f0; cursor:pointer; }
-    .suggestion-item:hover { background:#f1f5f9; }
-    .map-controls { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-    .map-btn { flex:1; min-width:140px; padding:10px 12px; border-radius:8px; border:1.5px solid var(--border); background:#f8fafc; color:var(--navy); font-family:'Cairo',sans-serif; font-size:13px; font-weight:800; cursor:pointer; }
-    .map-btn.active-pick { background:var(--navy); color:var(--gold-bright); border-color:var(--navy); }
-    .map-btn.reset-btn { background:#fef2f2; color:var(--danger); border-color:#fecaca; flex:0.7; }
-    #map { width:100%; height:310px; border-radius:12px; border:2px solid var(--border); margin-bottom:10px; z-index:1; }
-    .coords-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:16px; font-size:13px; font-weight:700; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
-    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:14px; }
-    label { display:block; font-size:13px; font-weight:800; color:var(--navy); margin-bottom:5px; }
-    input[type="text"], input[type="tel"], input[type="number"], input[type="date"], select, textarea { width:100%; padding:11px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'Cairo',sans-serif; font-size:14px; background:#f8fafc; }
-    input[readonly] { background:#e2e8f0; font-weight:900; color:var(--navy); }
-    .phone-status { margin-top:5px; font-size:12px; font-weight:800; min-height:18px; }
-    .phone-status.valid { color:var(--ok); }
-    .phone-status.invalid { color:var(--danger); }
-    .counter-box { display:flex; align-items:center; border:1.5px solid var(--border); border-radius:8px; overflow:hidden; background:#f8fafc; height:46px; }
-    .counter-btn { width:46px; height:100%; border:none; background:var(--navy); color:var(--gold-bright); font-size:20px; font-weight:900; cursor:pointer; }
-    .counter-val { flex:1; text-align:center; font-size:16px; font-weight:900; color:var(--navy); }
-    .addons-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-bottom:16px; }
-    .addon-item { display:flex; align-items:center; gap:10px; background:#f8fafc; border:1.5px solid #e2e8f0; padding:11px 12px; border-radius:10px; cursor:pointer; }
-    .addon-item input { width:18px; height:18px; accent-color:var(--navy); }
-    .addon-item span { font-size:13px; font-weight:800; color:var(--navy); }
-    .addon-price { margin-inline-start:auto; color:#b48224; font-weight:900; font-size:13px; }
-    .dyna-extras-box { display:none; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:16px; }
-    .dyna-note { display:none; background:#f0fdf4; border:1.5px solid #86efac; color:#166534; padding:12px 14px; border-radius:10px; font-size:14px; font-weight:800; margin-bottom:14px; }
-    .total-box { background:var(--navy); color:#fff; border-radius:12px; padding:18px 20px; margin-bottom:16px; border-inline-start:5px solid var(--gold); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-    .total-number { font-size:32px; font-weight:900; color:var(--gold-bright); }
-    .btn-submit { width:100%; background:var(--navy); color:var(--gold-bright); border:2px solid var(--gold); border-radius:10px; padding:15px; font-family:'Cairo',sans-serif; font-size:17px; font-weight:900; cursor:pointer; }
-    .btn-submit:disabled { opacity:0.7; cursor:not-allowed; }
-    .status-msg { display:none; margin-top:14px; padding:14px; border-radius:10px; font-weight:800; text-align:center; }
-    .status-msg.ok { display:block; background:#dcfce7; color:#166534; }
-    .status-msg.err { display:block; background:#fee2e2; color:#991b1b; }
-    footer { max-width:1120px; margin:24px auto 0; padding:16px; text-align:center; font-size:13px; color:var(--muted); font-weight:700; }
-    footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e293b, #0b1120);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.6rem; color: var(--accent); }
+    .hero p { margin: 0; color: var(--muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-wa { background: var(--success); color: #fff; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: #e2e8f0; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    #map {
+      height: 300px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #0f172a;
+      border-radius: 12px;
+      border: 1px dashed var(--accent);
+      margin: 14px 0;
+    }
+    .status {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      display: none;
+      font-weight: 600;
+    }
+    .status.ok { display: block; background: rgba(22, 163, 74, 0.18); border: 1px solid var(--success); color: #bbf7d0; }
+    .status.err { display: block; background: rgba(220, 38, 38, 0.18); border: 1px solid var(--danger); color: #fecaca; }
+    .float-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      z-index: 999;
+    }
   </style>
 </head>
 <body>
-  <div class="utility-bar">
-    <div class="utility-inner">
-      <button type="button" class="lang-btn" onclick="toggleLang()" id="langToggle">EN</button>
-    </div>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>فدي للنقليات</h1>
+        <p>نقل عفش، ونيت ودينات داخل الرياض وشحن سريع — حجز فوري وتسعير واضح</p>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/966530395663" target="_blank" rel="noopener">واتساب 0530395663</a>
+    </header>
+
+    <form id="orderForm" class="card">
+      <div class="grid">
+        <div>
+          <label for="vehicleSelect">نوع المركبة</label>
+          <select id="vehicleSelect" required>
+            <option value="wanet|ونيت|57|3.2" selected>ونيت (يبدأ من 57 ريال)</option>
+            <option value="open_dyna|دينا مفتوحة (4 متر)|250|6.5">دينا مفتوحة 4م (يبدأ من 250 ريال)</option>
+            <option value="box_dyna|دينا صندوق مغلق (5 متر)|320|8">دينا صندوق 5م (يبدأ من 320 ريال)</option>
+          </select>
+        </div>
+        <div>
+          <label for="clientName">اسم العميل</label>
+          <input id="clientName" name="client_name" type="text" required placeholder="مثال: أبو حمزة" />
+        </div>
+        <div>
+          <label for="clientPhone">رقم الجوال</label>
+          <input id="clientPhone" name="client_phone" type="tel" required placeholder="05xxxxxxxx" />
+        </div>
+        <div>
+          <label for="pickupDate">تاريخ التحميل</label>
+          <input id="pickupDate" name="pickup_date" type="date" required />
+        </div>
+        <div>
+          <label for="arrivalTime">وقت الوصول</label>
+          <input id="arrivalTime" name="arrival_time" type="time" value="10:00" required />
+        </div>
+        <div>
+          <label for="driverHelp">مساعدة التحميل</label>
+          <select id="driverHelp" name="driver_help_loading">
+            <option value="لا" selected>لا</option>
+            <option value="نعم (+80 ريال)">نعم (+80 ريال)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label for="cargoDesc">وصف الحمولة والملاحظات</label>
+        <textarea id="cargoDesc" name="cargo_desc" rows="2" placeholder="غرفة نوم، كراتين، أجهزة..."></textarea>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <label>تحديد نقطة التحميل (أول نقرة) ونقطة التنزيل (ثاني نقرة) على الخريطة</label>
+        <div id="map"></div>
+      </div>
+
+      <div class="summary">
+        <div>المسافة التقديرية: <strong id="distanceText">10 كم</strong></div>
+        <div>الإجمالي التقديري: <strong id="totalText">89 ريال</strong></div>
+      </div>
+
+      <button id="submitBtn" class="btn btn-primary" type="submit" style="width: 100%;">تأكيد وإرسال الطلب</button>
+      <div id="statusBox" class="status"></div>
+    </form>
   </div>
 
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="logo-wrap">
-        <svg width="50" height="36" viewBox="0 0 80 56" fill="none"><path d="M8 34C22 16 44 10 72 12C54 18 42 26 32 38L8 34Z" fill="#d4a84f"/><path d="M18 42C32 28 50 22 74 22C58 29 46 37 38 47L18 42Z" fill="#0e1e36"/></svg>
-        <div class="logo-titles">
-          <strong data-ar="فدي للنقليات" data-en="FADI TRANSPORT">فدي للنقليات</strong>
-          <span>FADI TRANSPORT</span>
-        </div>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-        <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
-        <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
-        <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
-        <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
-      </nav>
-    </div>
-    <div class="gold-ticker">
-      <a href="#pricing-calc">
-        <span data-ar="⚡ احسب بنفسك تكلفة نقل أغراضك" data-en="⚡ Calculate your moving cost">⚡ احسب بنفسك تكلفة نقل أغراضك</span>
-        <span data-ar="🚚 ونيت 2 غمارة يبدأ من 57 ريال" data-en="🚚 Pickup truck from 57 SAR">🚚 ونيت 2 غمارة يبدأ من 57 ريال</span>
-        <span data-ar="🌍 الشحن لمعظم دول العالم" data-en="🌍 Shipping to most countries worldwide">🌍 الشحن لمعظم دول العالم</span>
-      </a>
-    </div>
-  </header>
+  <div class="float-bar">
+    <a class="btn btn-primary" href="tel:0530395663">اتصال مباشر</a>
+    <a class="btn btn-wa" href="https://wa.me/966530395663" target="_blank" rel="noopener">واتساب</a>
+  </div>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <h1 data-ar="اشحن أثاثك بتحديد السعر والخدمات المطلوبة" data-en="Ship Your Furniture with Exact Pricing & Services">اشحن أثاثك بتحديد السعر والخدمات المطلوبة</h1>
-      <p data-ar="شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن في فدي للنقليات." data-en="Shipping goods and items to most countries, plus local and intercity moving with Fadi Transport.">شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن في فدي للنقليات.</p>
-      <a href="#pricing-calc" class="btn-gold" data-ar="اطلب تسعيرة الآن" data-en="Get a Quote">اطلب تسعيرة الآن</a>
-    </div>
-  </section>
-
-  <section class="section-wrap" id="pricing-calc">
-    <div class="card-box">
-      <h2 class="sec-title" data-ar="اشحن أثاثك بتحديد السعر والخدمات المطلوبة" data-en="Ship Your Furniture with Exact Pricing & Services">اشحن أثاثك بتحديد السعر والخدمات المطلوبة</h2>
-      <p class="sec-sub" data-ar="شحن البضائع والأغراض إلى معظم البلدان — وللونيت فقط يتم احتساب الانطلاق من المستودع + مسافة النقل تلقائياً." data-en="Shipping goods and items to most countries — for pickup truck only, warehouse dispatch + trip distance are calculated automatically.">شحن البضائع والأغراض إلى معظم البلدان — وللونيت فقط يتم احتساب الانطلاق من المستودع + مسافة النقل تلقائياً.</p>
-      <div class="notice-box" data-ar="عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت." data-en="Please describe your cargo accurately, especially for the pickup truck.">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
-
-      <div class="vehicle-grid">
-        <button type="button" class="veh-btn active" id="veh-wanet" onclick="selectVehicle('wanet')">🚚 <span data-ar="ونيت (2 غمارة)" data-en="Pickup Truck">ونيت (2 غمارة)</span><small data-ar="يبدأ من 57 ريال" data-en="Starts at 57 SAR">يبدأ من 57 ريال</small></button>
-        <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">🛻 <span data-ar="دينا مكشوفة (4م)" data-en="Open Dyna (4m)">دينا مكشوفة (4م)</span><small data-ar="250 ريال داخل الرياض" data-en="250 SAR in Riyadh">250 ريال داخل الرياض</small></button>
-        <button type="button" class="veh-btn" id="veh-dyna-box" onclick="selectVehicle('dyna_box')">📦 <span data-ar="دينا صندوق (5م)" data-en="Box Dyna (5m)">دينا صندوق (5م)</span><small data-ar="500 ريال داخل الرياض" data-en="500 SAR in Riyadh">500 ريال داخل الرياض</small></button>
-      </div>
-
-      <div id="dynaInfoBox" class="dyna-note"></div>
-
-      <div class="map-search-wrap">
-        <div class="map-search-row">
-          <input type="text" id="mapSearchInput" placeholder="ابحث عن حي أو معلم في السعودية..." oninput="handleLiveMapSearch()" />
-          <button type="button" class="btn-search-map" onclick="searchLocationOnMap()">🔍</button>
-        </div>
-        <div class="search-suggestions" id="searchSuggestions"></div>
-      </div>
-
-      <div class="map-controls">
-        <button type="button" class="map-btn active-pick" id="btnPickStart" onclick="setPickMode('start')" data-ar="📍 تحديد موقع التحميل" data-en="📍 Set Pickup">📍 تحديد موقع التحميل</button>
-        <button type="button" class="map-btn" id="btnPickEnd" onclick="setPickMode('end')" data-ar="🏁 تحديد موقع التنزيل" data-en="🏁 Set Drop-off">🏁 تحديد موقع التنزيل</button>
-        <button type="button" class="map-btn reset-btn" onclick="resetMapPins()" data-ar="🔄 إعادة تعيين" data-en="🔄 Reset">🔄 إعادة تعيين</button>
-      </div>
-
-      <div id="map"></div>
-
-      <div class="coords-summary">
-        <div><span data-ar="التحميل:" data-en="Pickup:">التحميل:</span> <span id="startText">-</span></div>
-        <div><span data-ar="التنزيل:" data-en="Drop-off:">التنزيل:</span> <span id="endText">-</span></div>
-        <div><span data-ar="المسافة:" data-en="Distance:">المسافة:</span> <span id="distText" style="color:#b48224;">0 كم</span></div>
-      </div>
-
-      <form id="orderForm" novalidate onsubmit="submitOrder(event)">
-        <div class="grid-4">
-          <div><label data-ar="مسافة الطرق (كم)" data-en="Road Distance (km)">مسافة الطرق (كم)</label><input type="number" id="distanceKm" value="0" readonly /></div>
-          <div><label data-ar="يوم التحميل" data-en="Pickup Date">يوم التحميل</label><input type="date" id="pickupDate" required /></div>
-          <div><label data-ar="موعد التحميل (5 ص - 10 م)" data-en="Pickup Time (5 AM - 10 PM)">موعد التحميل (5 ص - 10 م)</label><select id="arrivalTime" required></select></div>
-          <div><label data-ar="كراتين (5 ريال للكرتونة)" data-en="Boxes (5 SAR each)">كراتين (5 ريال للكرتونة)</label><div class="counter-box"><button type="button" class="counter-btn" onclick="changeBoxes(-1)">−</button><span class="counter-val" id="boxesCountDisplay">0</span><button type="button" class="counter-btn" onclick="changeBoxes(1)">+</button></div></div>
-        </div>
-
-        <div class="grid-2">
-          <div><label data-ar="اسم العميل" data-en="Customer Name">اسم العميل</label><input type="text" id="clientName" required /></div>
-          <div><label data-ar="رقم الجوال (سعودي)" data-en="Saudi Mobile">رقم الجوال (سعودي)</label><input type="tel" id="clientPhone" placeholder="05XXXXXXXX" oninput="validateSaudiPhone()" required /><div class="phone-status" id="phoneStatus"></div></div>
-        </div>
-
-        <div style="margin-bottom:14px;"><label data-ar="توضيح الحمولة" data-en="Cargo Description">توضيح الحمولة</label><textarea id="cargoDesc" required></textarea></div>
-
-        <div class="dyna-extras-box" id="dynaExtrasBox">
-          <div class="grid-2">
-            <label class="addon-item" for="kitchenInstall" style="margin:0;"><input type="checkbox" id="kitchenInstall" onchange="calculateTotal()" /><span data-ar="تركيب مطبخ جاهز" data-en="Kitchen Installation">تركيب مطبخ جاهز</span><span class="addon-price">+100</span></label>
-            <div><label data-ar="تركيب مكيف اسبليت (150 ريال)" data-en="AC Installation (150 SAR)">تركيب مكيف اسبليت (150 ريال)</label><div class="counter-box"><button type="button" class="counter-btn" onclick="changeAc(-1)">−</button><span class="counter-val" id="acCountDisplay">0</span><button type="button" class="counter-btn" onclick="changeAc(1)">+</button></div></div>
-          </div>
-        </div>
-
-        <div class="addons-grid">
-          <label class="addon-item" for="fragileGlass"><input type="checkbox" id="fragileGlass" onchange="calculateTotal()" /><span data-ar="زجاج قابل للكسر" data-en="Fragile Glass">زجاج قابل للكسر</span></label>
-          <label class="addon-item" for="driverHelp" id="wrapDriverHelp"><input type="checkbox" id="driverHelp" onchange="calculateTotal()" /><span data-ar="مساعدة السائق في التحميل" data-en="Driver Help in Loading">مساعدة السائق في التحميل</span><span class="addon-price">+30</span></label>
-          <label class="addon-item" for="extraWorker" id="wrapExtraWorker"><input type="checkbox" id="extraWorker" onchange="calculateTotal()" /><span data-ar="عامل إضافي" data-en="Extra Worker">عامل إضافي</span><span class="addon-price">+30</span></label>
-          <label class="addon-item" for="normalWrap"><input type="checkbox" id="normalWrap" onchange="calculateTotal()" /><span data-ar="تغليف عادي" data-en="Normal Wrapping">تغليف عادي</span><span class="addon-price" id="normalWrapPrice">+20</span></label>
-          <label class="addon-item" for="bubbleWrap"><input type="checkbox" id="bubbleWrap" onchange="calculateTotal()" /><span data-ar="تغليف فقاعات" data-en="Bubble Wrap">تغليف فقاعات</span><span class="addon-price" id="bubbleWrapPrice">+50</span></label>
-        </div>
-
-        <div class="total-box">
-          <div><strong data-ar="السعر النهائي" data-en="Total Price">السعر النهائي</strong><div id="priceBreakdownHint" style="font-size:12px;color:#cbd5e1;"></div></div>
-          <span class="total-number" id="grandTotal">57 ريال</span>
-        </div>
-
-        <button type="submit" class="btn-submit" data-ar="إرسال الطلب وتأكيد السعر" data-en="Submit Order & Confirm Price">إرسال الطلب وتأكيد السعر</button>
-        <div id="statusMsg" class="status-msg"></div>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
-    <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
-    <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
-    <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
-  </footer>
-
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_GZ1mgzvxyw9AgpDYRlhTrQ_ahe-OtxS';
-    const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
-    const FLEET_ORIGIN = { label: 'المستودع', lat: 24.592528, lng: 46.615583 };
-    const fleetLatLng = L.latLng(FLEET_ORIGIN.lat, FLEET_ORIGIN.lng);
-    const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
-    const SEND_TIMEOUT_MS = 2000;
+    const SUPABASE_ANON_KEY = 'PUT_YOUR_SUPABASE_ANON_KEY_HERE';
+    const ORDERS_ENDPOINT = `${SUPABASE_URL}/rest/v1/fadi_orders`;
+    const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
 
-    let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null;
+    const riyadhOrigin = [24.7136, 46.6753];
+    const map = L.map('map').setView(riyadhOrigin, 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
 
-    (function initPickupDate() {
-      const dateEl = document.getElementById('pickupDate');
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const today = `${yyyy}-${mm}-${dd}`;
-      dateEl.min = today;
-      dateEl.value = today;
-    })();
+    let pickupMarker = L.marker(riyadhOrigin).addTo(map).bindPopup('نقطة التحميل');
+    let dropoffMarker = null;
+    let routeLine = null;
+    let distanceKm = 10;
 
-    function getNextOrderNumber() {
-      const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '99', 10);
-      const next = Number.isFinite(saved) && saved >= 99 ? saved + 1 : 100;
-      localStorage.setItem(ORDER_SEQ_KEY, String(next));
-      return next;
+    function haversineKm(a, b) {
+      const toRad = (v) => (v * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(b[0] - a[0]);
+      const dLon = toRad(b[1] - a[1]);
+      const x = Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+      return Math.max(5, Math.round(R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)) * 1.25));
     }
 
-    function buildMapsLinks() {
-      const pickupUrl = startLatLng
-        ? `https://www.google.com/maps/search/?api=1&query=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}`
-        : '';
-      const dropoffUrl = endLatLng
-        ? `https://www.google.com/maps/search/?api=1&query=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}`
-        : '';
-      const routeUrl = (startLatLng && endLatLng)
-        ? `https://www.google.com/maps/dir/?api=1&origin=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}&destination=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}&travelmode=driving`
-        : '';
-      return { pickupUrl, dropoffUrl, routeUrl };
-    }
-
-    function fetchWithTimeout(url, options, timeoutMs = SEND_TIMEOUT_MS) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      return fetch(url, { ...options, signal: controller.signal, keepalive: true })
-        .finally(() => clearTimeout(timer));
-    }
-
-    function toggleLang() {
-      lang = lang === 'ar' ? 'en' : 'ar';
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'AR';
-      document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
-      calculateTotal();
-    }
-
-    (function populateArrivalTimes() {
-      const sel = document.getElementById('arrivalTime');
-      sel.innerHTML = '<option value="">--</option>';
-      for (let h = 5; h <= 22; h++) {
-        for (let m = 0; m < 60; m += 30) {
-          if (h === 22 && m > 0) break;
-          const hh = String(h).padStart(2, '0'), mm = String(m).padStart(2, '0');
-          const opt = document.createElement('option');
-          opt.value = `${hh}:${mm}`; opt.textContent = `${hh}:${mm}`;
-          sel.appendChild(opt);
-        }
-      }
-    })();
-
-    function normalizeSaudiPhone(raw) {
-      const d = (raw || '').replace(/\D/g, '');
-      if (/^05\d{8}$/.test(d)) return d;
-      if (/^5\d{8}$/.test(d)) return '0' + d;
-      if (/^9665\d{8}$/.test(d)) return '0' + d.slice(3);
-      return null;
-    }
-    function validateSaudiPhone() {
-      const v = document.getElementById('clientPhone').value.trim();
-      const s = document.getElementById('phoneStatus');
-      if (!v) { s.textContent = ''; return false; }
-      const n = normalizeSaudiPhone(v);
-      s.className = 'phone-status ' + (n ? 'valid' : 'invalid');
-      s.textContent = n ? ('✓ ' + n) : (lang === 'ar' ? '✗ رقم غير صحيح' : '✗ Invalid number');
-      return !!n;
-    }
-
-    const map = L.map('map').setView([24.7136, 46.6753], 10);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
-    function setPickMode(m) { pickMode = m; document.getElementById('btnPickStart').classList.toggle('active-pick', m === 'start'); document.getElementById('btnPickEnd').classList.toggle('active-pick', m === 'end'); }
-
-    async function fetchOsrmKm(a, b) {
+    async function updateRoute() {
+      const p = pickupMarker.getLatLng();
+      if (!dropoffMarker) return;
+      const d = dropoffMarker.getLatLng();
       try {
-        const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`);
+        const res = await fetch(
+          `https://router.project-osrm.org/route/v1/driving/${p.lng},${p.lat};${d.lng},${d.lat}?overview=full&geometries=geojson`
+        );
         const data = await res.json();
-        if (data?.routes?.length) return { km: Math.max(0.5, Math.round((data.routes[0].distance / 1000) * 10) / 10), geometry: data.routes[0].geometry };
-      } catch (e) {}
-      return { km: Math.max(0.5, Math.round((a.distanceTo(b) / 1000) * 1.25 * 10) / 10), geometry: null };
-    }
-
-    async function updateRouteAndDistance() {
-      if (deadheadLayer) { map.removeLayer(deadheadLayer); deadheadLayer = null; }
-      if (!startLatLng || !endLatLng) { deadheadKm = 0; tripKm = 0; if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; } document.getElementById('distanceKm').value = 0; document.getElementById('distText').textContent = '0 كم'; calculateTotal(); return; }
-      const toDrop = await fetchOsrmKm(startLatLng, endLatLng);
-      tripKm = toDrop.km;
-      if (routeLayer) map.removeLayer(routeLayer);
-      routeLayer = toDrop.geometry ? L.geoJSON(toDrop.geometry, { style: { color: '#0e1e36', weight: 5 } }).addTo(map) : L.polyline([startLatLng, endLatLng], { color: '#0e1e36', weight: 4 }).addTo(map);
-      if (currentVehicle === 'wanet') {
-        const toPickup = await fetchOsrmKm(fleetLatLng, startLatLng);
-        deadheadKm = toPickup.km;
-        if (toPickup.geometry) deadheadLayer = L.geoJSON(toPickup.geometry, { style: { color: '#d4a84f', weight: 3, dashArray: '6,6' } }).addTo(map);
-        const totalW = Math.round((deadheadKm + tripKm) * 10) / 10;
-        document.getElementById('distanceKm').value = totalW;
-        document.getElementById('distText').textContent = lang === 'ar' ? `${totalW} كم (المستودع: ${deadheadKm} + النقل: ${tripKm})` : `${totalW} km (Dispatch: ${deadheadKm} + Trip: ${tripKm})`;
-        map.fitBounds(L.latLngBounds([fleetLatLng, startLatLng, endLatLng]), { padding: [30, 30] });
-      } else {
-        deadheadKm = 0;
-        document.getElementById('distanceKm').value = tripKm;
-        document.getElementById('distText').textContent = tripKm + (lang === 'ar' ? ' كم' : ' km');
-        map.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
+        if (data.routes && data.routes[0]) {
+          distanceKm = Math.max(1, Math.round(data.routes[0].distance / 1000));
+          const coords = data.routes[0].geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+          if (routeLine) map.removeLayer(routeLine);
+          routeLine = L.polyline(coords, { color: '#f59e0b', weight: 4 }).addTo(map);
+        } else {
+          distanceKm = haversineKm([p.lat, p.lng], [d.lat, d.lng]);
+        }
+      } catch {
+        distanceKm = haversineKm([p.lat, p.lng], [d.lat, d.lng]);
       }
-      calculateTotal();
+      calculatePrice();
     }
 
-    function placeMarker(type, ll, label) {
-      const text = label || (ll.lat.toFixed(4) + ', ' + ll.lng.toFixed(4));
-      if (type === 'start') { startLatLng = ll; startLabel = text; if (startMarker) map.removeLayer(startMarker); startMarker = L.marker(ll, { draggable: true }).addTo(map); document.getElementById('startText').textContent = text; startMarker.on('dragend', e => { startLatLng = e.target.getLatLng(); updateRouteAndDistance(); }); }
-      else { endLatLng = ll; endLabel = text; if (endMarker) map.removeLayer(endMarker); endMarker = L.marker(ll, { draggable: true }).addTo(map); document.getElementById('endText').textContent = text; endMarker.on('dragend', e => { endLatLng = e.target.getLatLng(); updateRouteAndDistance(); }); }
-      updateRouteAndDistance();
-    }
-    map.on('click', e => { if (pickMode === 'start') { placeMarker('start', e.latlng); setPickMode('end'); } else { placeMarker('end', e.latlng); } });
-    function resetMapPins() { [startMarker, endMarker, deadheadLayer, routeLayer].forEach(l => l && map.removeLayer(l)); startMarker = endMarker = deadheadLayer = routeLayer = startLatLng = endLatLng = null; document.getElementById('startText').textContent = '-'; document.getElementById('endText').textContent = '-'; setPickMode('start'); updateRouteAndDistance(); }
-    function autoDetectClientLocation() { if (!navigator.geolocation || autoLocatedDone) return; autoLocatedDone = true; navigator.geolocation.getCurrentPosition(p => { const ll = L.latLng(p.coords.latitude, p.coords.longitude); if (!startLatLng) { placeMarker('start', ll, lang === 'ar' ? 'موقعي الحالي' : 'My Location'); map.setView(ll, 13); setPickMode('end'); } }, () => {}, { enableHighAccuracy: true, timeout: 6000 }); }
+    let clickToggle = false;
+    map.on('click', (e) => {
+      if (!clickToggle) {
+        pickupMarker.setLatLng(e.latlng).bindPopup('نقطة التحميل').openPopup();
+      } else {
+        if (!dropoffMarker) {
+          dropoffMarker = L.marker(e.latlng).addTo(map).bindPopup('نقطة التنزيل');
+        } else {
+          dropoffMarker.setLatLng(e.latlng);
+        }
+        dropoffMarker.openPopup();
+        updateRoute();
+      }
+      clickToggle = !clickToggle;
+    });
 
-    function handleLiveMapSearch() {
-      const q = document.getElementById('mapSearchInput').value.trim(), box = document.getElementById('searchSuggestions');
-      clearTimeout(searchDebounceTimer);
-      if (q.length < 2) { box.classList.remove('open'); return; }
-      searchDebounceTimer = setTimeout(async () => {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=sa&accept-language=ar&limit=6&q=${encodeURIComponent(q)}`).then(r => r.json()).catch(() => []);
-        if (!res.length) { box.classList.remove('open'); return; }
-        box.innerHTML = res.map(i => `<div class="suggestion-item" onclick="selectSearchResult(${i.lat},${i.lon},'${i.display_name.split(',')[0].replace(/'/g,"")}')">📍 ${i.display_name.split(',').slice(0,2).join(' - ')}</div>`).join('');
-        box.classList.add('open');
-      }, 250);
-    }
-    function selectSearchResult(lat, lon, label) { const ll = L.latLng(lat, lon); map.setView(ll, 14); placeMarker(pickMode, ll, label); document.getElementById('searchSuggestions').classList.remove('open'); if (pickMode === 'start') setPickMode('end'); }
-    function searchLocationOnMap() { handleLiveMapSearch(); }
+    function calculatePrice() {
+      const [, , baseStr, perKmStr] = document.getElementById('vehicleSelect').value.split('|');
+      const base = Number(baseStr);
+      const perKm = Number(perKmStr);
+      const helpExtra = document.getElementById('driverHelp').value.includes('نعم') ? 80 : 0;
+      const extraKm = Math.max(0, distanceKm - 5);
+      const total = Math.round(base + extraKm * perKm + helpExtra);
 
-    function changeBoxes(d) { boxesCount = Math.max(0, boxesCount + d); document.getElementById('boxesCountDisplay').textContent = boxesCount; calculateTotal(); }
-    function changeAc(d) { acCount = Math.max(0, acCount + d); document.getElementById('acCountDisplay').textContent = acCount; calculateTotal(); }
-
-    function selectVehicle(v) {
-      currentVehicle = v;
-      document.getElementById('veh-wanet').classList.toggle('active', v === 'wanet');
-      document.getElementById('veh-dyna-open').classList.toggle('active', v === 'dyna_open');
-      document.getElementById('veh-dyna-box').classList.toggle('active', v === 'dyna_box');
-      const isW = v === 'wanet';
-      document.getElementById('dynaExtrasBox').style.display = isW ? 'none' : 'block';
-      document.getElementById('dynaInfoBox').style.display = isW ? 'none' : 'block';
-      document.getElementById('wrapDriverHelp').style.display = isW ? 'flex' : 'none';
-      document.getElementById('wrapExtraWorker').style.display = isW ? 'flex' : 'none';
-      document.getElementById('normalWrapPrice').textContent = v === 'wanet' ? '+20' : (v === 'dyna_open' ? '+50' : '+200');
-      document.getElementById('bubbleWrapPrice').textContent = v === 'wanet' ? '+50' : (v === 'dyna_open' ? '+150' : '+300');
-      if (!isW) document.getElementById('dynaInfoBox').textContent = v === 'dyna_open' ? (lang === 'ar' ? 'دينا مكشوفة: 250 ريال داخل الرياض (رد واحد).' : 'Open Dyna: 250 SAR in Riyadh.') : (lang === 'ar' ? 'دينا صندوق: 500 ريال داخل الرياض (رد واحد).' : 'Box Dyna: 500 SAR in Riyadh.');
-      updateRouteAndDistance();
-    }
-
-    function calculateTotal() {
-      const km = parseFloat(document.getElementById('distanceKm').value) || 0;
-      const inRiyadh = km <= 50;
-      let base = currentVehicle === 'wanet' ? (inRiyadh ? (km <= 5 ? 57 : Math.round(57 + (km - 5) * ((180 - 57) / 45))) : Math.max(100, Math.round(km * 1.2))) : (currentVehicle === 'dyna_open' ? (inRiyadh ? 250 : Math.round(km * 1.5)) : (inRiyadh ? 500 : Math.round(km * 2.0)));
-      const nW = currentVehicle === 'wanet' ? 20 : (currentVehicle === 'dyna_open' ? 50 : 200);
-      const bW = currentVehicle === 'wanet' ? 50 : (currentVehicle === 'dyna_open' ? 150 : 300);
-      const extras = (boxesCount * 5) + (currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 30 : 0) + (currentVehicle === 'wanet' && document.getElementById('extraWorker').checked ? 30 : 0) + (currentVehicle !== 'wanet' && document.getElementById('kitchenInstall').checked ? 100 : 0) + (currentVehicle !== 'wanet' ? acCount * 150 : 0) + (document.getElementById('normalWrap').checked ? nW : 0) + (document.getElementById('bubbleWrap').checked ? bW : 0);
-      const total = base + extras;
-      document.getElementById('grandTotal').textContent = total + (lang === 'ar' ? ' ريال' : ' SAR');
-      document.getElementById('priceBreakdownHint').textContent = `${lang === 'ar' ? 'النقل' : 'Transport'}: ${base} | ${lang === 'ar' ? 'الإضافات' : 'Add-ons'}: ${extras}`;
+      document.getElementById('distanceText').textContent = `${distanceKm} كم`;
+      document.getElementById('totalText').textContent = `${total} ريال`;
       return total;
     }
 
-    async function submitOrder(e) {
-      e.preventDefault();
-      const btn = document.querySelector('#orderForm .btn-submit');
-      const st = document.getElementById('statusMsg');
+    document.getElementById('vehicleSelect').addEventListener('change', calculatePrice);
+    document.getElementById('driverHelp').addEventListener('change', calculatePrice);
+    document.getElementById('pickupDate').valueAsDate = new Date();
+    calculatePrice();
 
-      const dateEl = document.getElementById('pickupDate');
-      const nameEl = document.getElementById('clientName');
-      const phoneEl = document.getElementById('clientPhone');
-      const timeEl = document.getElementById('arrivalTime');
-      const descEl = document.getElementById('cargoDesc');
-
-      const pickupDate = (dateEl.value || '').trim();
-      const name = (nameEl.value || '').trim();
-      const phone = normalizeSaudiPhone((phoneEl.value || '').trim());
-      const time = (timeEl.value || '').trim();
-      const desc = (descEl.value || '').trim();
-
-      const showErr = (msg, targetEl) => {
-        st.className = 'status-msg err';
-        st.textContent = msg;
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetEl.focus({ preventScroll: true });
-        }
-      };
-
-      if (!pickupDate) return showErr(lang === 'ar' ? 'اختر يوم التحميل أولاً.' : 'Please select a pickup date.', dateEl);
-      if (!time) return showErr(lang === 'ar' ? 'اختر موعد التحميل أولاً.' : 'Please select a pickup time.', timeEl);
-      if (!name) return showErr(lang === 'ar' ? 'اكتب اسم العميل.' : 'Please enter customer name.', nameEl);
-      if (!phone) {
-        validateSaudiPhone();
-        return showErr(lang === 'ar' ? 'أدخل رقم جوال سعودي صحيح (05XXXXXXXX).' : 'Enter a valid Saudi mobile (05XXXXXXXX).', phoneEl);
+    async function fetchSafe(url, options) {
+      const res = await fetch(url, options);
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || `HTTP ${res.status}`);
       }
-      if (!desc) return showErr(lang === 'ar' ? 'اكتب توضيح الحمولة.' : 'Please describe the cargo.', descEl);
-
-      const orderNo = getNextOrderNumber();
-      const total = calculateTotal();
-      const km = document.getElementById('distanceKm').value;
-      const helpLoading = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 'نعم' : 'لا';
-      const { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
-      const msg = currentVehicle === 'wanet'
-        ? `المستودع: ${deadheadKm} كم | النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
-        : `من: ${startLabel} | إلى: ${endLabel}`;
-
-      const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' },
-        body: JSON.stringify({
-          kind: 'order',
-          vehicle_name: currentVehicle,
-          client_name: name,
-          client_phone: phone,
-          distance_text: km + ' كم',
-          cargo_desc: desc,
-          grand_total: total + ' ريال',
-          chat_message: `#${orderNo} | اليوم: ${pickupDate} ${time} | ${msg} | تحميل: ${pickupUrl || '-'} | تنزيل: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
-        })
-      });
-
-      const emailReq = fetchWithTimeout(EMAIL_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: `طلب #${orderNo} - ${name} - ${total} ريال`,
-          _template: 'table',
-          _captcha: 'false',
-          'رقم الطلب': orderNo,
-          'السيارة': currentVehicle,
-          'الاسم': name,
-          'الجوال': phone,
-          'يوم التحميل': pickupDate,
-          'موعد التحميل': time,
-          'المسافة': km + ' كم',
-          'السعر': total + ' ريال',
-          'مساعدة السائق في التحميل': helpLoading,
-          'التفاصيل': desc,
-          'رابط التحميل': pickupUrl || 'لم يتم التحديد',
-          'رابط التنزيل': dropoffUrl || 'لم يتم التحديد',
-          'مسار التحميل': routeUrl || 'لم يتم التحديد',
-          'المسار': msg
-        })
-      });
-
-      const origBtnText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
-
-      const hardCap = new Promise(resolve => setTimeout(() => resolve('timeout'), SEND_TIMEOUT_MS));
-      const sendRace = Promise.allSettled([supaReq, emailReq]);
-
-      try {
-        await Promise.race([sendRace, hardCap]);
-        sendRace.catch(() => {});
-        st.className = 'status-msg ok';
-        st.textContent = lang === 'ar' ? `تم تسجيل الطلب #${orderNo}` : `Order #${orderNo} recorded`;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = origBtnText;
-      }
+      return res.json().catch(() => ({}));
     }
 
-    calculateTotal();
-    autoDetectClientLocation();
+    function mapUrl(latlng) {
+      return `https://maps.google.com/?q=${latlng.lat.toFixed(6)},${latlng.lng.toFixed(6)}`;
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const statusBox = document.getElementById('statusBox');
+      statusBox.className = 'status';
+      statusBox.style.display = 'none';
+
+      if (SUPABASE_ANON_KEY === 'PUT_YOUR_SUPABASE_ANON_KEY_HERE') {
+        statusBox.className = 'status err';
+        statusBox.textContent = 'يرجى وضع مفتاح SUPABASE_ANON_KEY داخل الملف قبل النشر.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'جاري تسجيل الطلب...';
+
+      const [, vehicleName] = document.getElementById('vehicleSelect').value.split('|');
+      const total = calculatePrice();
+      const pLatLng = pickupMarker.getLatLng();
+      const dLatLng = dropoffMarker ? dropoffMarker.getLatLng() : pLatLng;
+
+      const orderRecord = {
+        vehicle_name: vehicleName,
+        client_name: document.getElementById('clientName').value.trim(),
+        client_phone: document.getElementById('clientPhone').value.trim(),
+        pickup_date: document.getElementById('pickupDate').value,
+        arrival_time: document.getElementById('arrivalTime').value,
+        distance_text: `${distanceKm} كم`,
+        grand_total: `${total} ريال`,
+        driver_help_loading: document.getElementById('driverHelp').value,
+        cargo_desc: document.getElementById('cargoDesc').value.trim() || '-',
+        route_summary: 'الرياض',
+        pickup_map_url: mapUrl(pLatLng),
+        dropoff_map_url: mapUrl(dLatLng),
+        route_map_url: `https://www.google.com/maps/dir/${pLatLng.lat},${pLatLng.lng}/${dLatLng.lat},${dLatLng.lng}`
+      };
+
+      try {
+        const inserted = await fetchSafe(ORDERS_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Prefer': 'return=representation'
+          },
+          body: JSON.stringify(orderRecord)
+        });
+
+        const savedRow = Array.isArray(inserted) ? inserted[0] : inserted;
+        const orderNumber = savedRow?.order_number ?? savedRow?.id ?? 'جديد';
+
+        const tgPayload = { ...orderRecord, order_number: orderNumber };
+        await fetchSafe(TG_FUNC_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify(tgPayload)
+        }).catch(() => null);
+
+        statusBox.className = 'status ok';
+        statusBox.textContent = `تم تسجيل الطلب #${orderNumber} بنجاح، وسنتواصل معك قريباً.`;
+        e.target.reset();
+        document.getElementById('pickupDate').valueAsDate = new Date();
+        calculatePrice();
+      } catch (err) {
+        statusBox.className = 'status err';
+        statusBox.textContent = `تعذر إرسال الطلب: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'تأكيد وإرسال الطلب';
+      }
+    });
   </script>
 </body>
 </html>
