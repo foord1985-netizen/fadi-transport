@@ -120,7 +120,7 @@
     <div class="gold-ticker">
       <a href="#pricing-calc">
         <span data-ar="⚡ احسب بنفسك تكلفة نقل أغراضك" data-en="⚡ Calculate your moving cost">⚡ احسب بنفسك تكلفة نقل أغراضك</span>
-        <span data-ar="🚚 ونيت 2 غمارة تبدأ من 40 ريال" data-en="🚚 Pickup truck starts from 40 SAR">🚚 ونيت 2 غمارة تبدأ من 40 ريال</span>
+        <span data-ar="🚚 ونيت 2 غمارة تبدأ من 57 ريال" data-en="🚚 Pickup truck starts from 57 SAR">🚚 ونيت 2 غمارة تبدأ من 57 ريال</span>
         <span data-ar="🌍 الشحن لمعظم دول العالم" data-en="🌍 Shipping to most countries worldwide">🌍 الشحن لمعظم دول العالم</span>
       </a>
     </div>
@@ -141,7 +141,7 @@
       <div class="notice-box" data-ar="عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت." data-en="Please describe your cargo accurately, especially for the pickup truck.">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
 
       <div class="vehicle-grid">
-        <button type="button" class="veh-btn active" id="veh-wanet" onclick="selectVehicle('wanet')">🚚 <span data-ar="ونيت (2 غمارة)" data-en="Pickup Truck">ونيت (2 غمارة)</span><small data-ar="تبدأ من 40 ريال" data-en="Starts from 40 SAR">تبدأ من 40 ريال</small></button>
+        <button type="button" class="veh-btn active" id="veh-wanet" onclick="selectVehicle('wanet')">🚚 <span data-ar="ونيت (2 غمارة)" data-en="Pickup Truck">ونيت (2 غمارة)</span><small data-ar="تبدأ من 57 ريال" data-en="Starts from 57 SAR">تبدأ من 57 ريال</small></button>
         <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">🛻 <span data-ar="دينا شبك (4م)" data-en="Mesh Dyna (4m)">دينا شبك (4م)</span><small data-ar="250 ريال داخل الرياض" data-en="250 SAR in Riyadh">250 ريال داخل الرياض</small></button>
         <button type="button" class="veh-btn" id="veh-dyna-box" onclick="selectVehicle('dyna_box')">📦 <span data-ar="دينا مغلقة (5م)" data-en="Enclosed Dyna (5m)">دينا مغلقة (5م)</span><small data-ar="500 ريال داخل الرياض" data-en="500 SAR in Riyadh">500 ريال داخل الرياض</small></button>
       </div>
@@ -203,7 +203,7 @@
 
         <div class="total-box">
           <div><strong data-ar="السعر النهائي" data-en="Total Price">السعر النهائي</strong></div>
-          <span class="total-number" id="grandTotal">40 ريال</span>
+          <span class="total-number" id="grandTotal">57 ريال</span>
         </div>
 
         <button type="submit" class="btn-submit" data-ar="إرسال الطلب وتأكيد السعر" data-en="Submit Order & Confirm Price">إرسال الطلب وتأكيد السعر</button>
@@ -461,8 +461,8 @@
       document.getElementById('bubbleWrapPrice').textContent = v === 'wanet' ? '+50' : (v === 'dyna_open' ? '+150' : '+300');
       if (!isW) {
         document.getElementById('dynaInfoBox').textContent = v === 'dyna_open'
-          ? (lang === 'ar' ? 'دينا شبك: 250 ريال داخل الرياض (أول 50 كم).' : 'Mesh Dyna: 250 SAR (first 50 km).')
-          : (lang === 'ar' ? 'دينا مغلقة: 500 ريال داخل الرياض (أول 50 كم).' : 'Enclosed Dyna: 500 SAR (first 50 km).');
+          ? (lang === 'ar' ? 'دينا شبك: 250 ريال داخل الرياض.' : 'Mesh Dyna: 250 SAR in Riyadh.')
+          : (lang === 'ar' ? 'دينا مغلقة: 500 ريال داخل الرياض.' : 'Enclosed Dyna: 500 SAR in Riyadh.');
       }
       updateRouteAndDistance();
     }
@@ -471,12 +471,12 @@
       const km = parseFloat(document.getElementById('distanceKm').value) || 0;
       let base = 0;
       if (currentVehicle === 'wanet') {
-        const dispatchFee = deadheadKm * 2;
+        const dispatchFee = deadheadKm * 3;
         const tripFee = km <= 4
-          ? 40
-          : (km <= 50
-            ? (40 + (km - 4) * ((150 - 40) / 46))
-            : (150 + (km - 50) * 1));
+          ? 57
+          : (km <= 40
+            ? (57 + (km - 4) * ((150 - 57) / 36))
+            : (150 + (km - 40) * 1));
         base = Math.round(dispatchFee + tripFee);
       } else if (currentVehicle === 'dyna_open') {
         base = km <= 50
