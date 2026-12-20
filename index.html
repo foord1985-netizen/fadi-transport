@@ -62,7 +62,10 @@
     .map-btn.active-pick { background:var(--navy); color:var(--gold-bright); border-color:var(--navy); }
     .map-btn.reset-btn { background:#fef2f2; color:var(--danger); border-color:#fecaca; flex:0.7; }
     #map { width:100%; height:310px; border-radius:12px; border:2px solid var(--border); margin-bottom:10px; z-index:1; }
-    .coords-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:16px; font-size:13px; font-weight:700; }
+    .coords-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:12px; font-size:13px; font-weight:700; }
+    .nav-links-box { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+    .nav-pill { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:800; text-decoration:none; background:#eef2ff; color:var(--navy); border:1px solid #cbd5e1; }
+    .nav-pill.disabled { opacity:0.5; pointer-events:none; }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
     .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:14px; }
     label { display:block; font-size:13px; font-weight:800; color:var(--navy); margin-bottom:5px; }
@@ -84,7 +87,7 @@
     .total-box { background:var(--navy); color:#fff; border-radius:12px; padding:18px 20px; margin-bottom:16px; border-inline-start:5px solid var(--gold); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .total-number { font-size:32px; font-weight:900; color:var(--gold-bright); }
     .btn-submit { width:100%; background:var(--navy); color:var(--gold-bright); border:2px solid var(--gold); border-radius:10px; padding:15px; font-family:'Cairo',sans-serif; font-size:17px; font-weight:900; cursor:pointer; }
-    .status-msg { display:none; margin-top:14px; padding:12px; border-radius:10px; font-weight:800; text-align:center; }
+    .status-msg { display:none; margin-top:14px; padding:14px; border-radius:10px; font-weight:800; text-align:center; }
     .status-msg.ok { display:block; background:#dcfce7; color:#166534; }
     footer { max-width:1120px; margin:24px auto 0; padding:16px; text-align:center; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
@@ -168,6 +171,12 @@
         <div><span data-ar="المسافة:" data-en="Distance:">المسافة:</span> <span id="distText" style="color:#b48224;">0 كم</span></div>
       </div>
 
+      <div class="nav-links-box">
+        <a id="pickupNavLink" class="nav-pill disabled" target="_blank" rel="noopener noreferrer">📍 رابط التحميل (خرائط جوجل)</a>
+        <a id="dropoffNavLink" class="nav-pill disabled" target="_blank" rel="noopener noreferrer">🏁 رابط التنزيل (خرائط جوجل)</a>
+        <a id="routeNavLink" class="nav-pill disabled" target="_blank" rel="noopener noreferrer">🧭 مسار التحميل ← التنزيل</a>
+      </div>
+
       <form id="orderForm" onsubmit="submitOrder(event)">
         <div class="grid-3">
           <div><label data-ar="مسافة الطرق (كم)" data-en="Road Distance (km)">مسافة الطرق (كم)</label><input type="number" id="distanceKm" value="0" readonly /></div>
@@ -175,8 +184,9 @@
           <div><label data-ar="كراتين (5 ريال للكرتونة)" data-en="Boxes (5 SAR each)">كراتين (5 ريال للكرتونة)</label><div class="counter-box"><button type="button" class="counter-btn" onclick="changeBoxes(-1)">−</button><span class="counter-val" id="boxesCountDisplay">0</span><button type="button" class="counter-btn" onclick="changeBoxes(1)">+</button></div></div>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <div><label data-ar="اسم العميل" data-en="Customer Name">اسم العميل</label><input type="text" id="clientName" required /></div>
+          <div><label data-ar="العمل / النشاط" data-en="Job / Business">العمل / النشاط</label><input type="text" id="clientJob" placeholder="مثال: فرد / شركة / متجر" /></div>
           <div><label data-ar="رقم الجوال (سعودي)" data-en="Saudi Mobile">رقم الجوال (سعودي)</label><input type="tel" id="clientPhone" placeholder="05XXXXXXXX" oninput="validateSaudiPhone()" required /><div class="phone-status" id="phoneStatus"></div></div>
         </div>
 
@@ -222,8 +232,42 @@
     const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
     const FLEET_ORIGIN = { label: 'المستودع', lat: 24.592528, lng: 46.615583 };
     const fleetLatLng = L.latLng(FLEET_ORIGIN.lat, FLEET_ORIGIN.lng);
+    const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
 
     let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null;
+
+    function getNextOrderNumber() {
+      const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '99', 10);
+      const next = Number.isFinite(saved) && saved >= 99 ? saved + 1 : 100;
+      localStorage.setItem(ORDER_SEQ_KEY, String(next));
+      return next;
+    }
+
+    function buildMapsLinks() {
+      const pLink = document.getElementById('pickupNavLink');
+      const dLink = document.getElementById('dropoffNavLink');
+      const rLink = document.getElementById('routeNavLink');
+
+      const pickupUrl = startLatLng
+        ? `https://www.google.com/maps/search/?api=1&query=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}`
+        : '';
+      const dropoffUrl = endLatLng
+        ? `https://www.google.com/maps/search/?api=1&query=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}`
+        : '';
+      const routeUrl = (startLatLng && endLatLng)
+        ? `https://www.google.com/maps/dir/?api=1&origin=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}&destination=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}&travelmode=driving`
+        : '';
+
+      pLink.href = pickupUrl || '#';
+      dLink.href = dropoffUrl || '#';
+      rLink.href = routeUrl || '#';
+
+      pLink.classList.toggle('disabled', !pickupUrl);
+      dLink.classList.toggle('disabled', !dropoffUrl);
+      rLink.classList.toggle('disabled', !routeUrl);
+
+      return { pickupUrl, dropoffUrl, routeUrl };
+    }
 
     function toggleLang() {
       lang = lang === 'ar' ? 'en' : 'ar';
@@ -279,6 +323,7 @@
     }
 
     async function updateRouteAndDistance() {
+      buildMapsLinks();
       if (deadheadLayer) { map.removeLayer(deadheadLayer); deadheadLayer = null; }
       if (!startLatLng || !endLatLng) { deadheadKm = 0; tripKm = 0; if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; } document.getElementById('distanceKm').value = 0; document.getElementById('distText').textContent = '0 كم'; calculateTotal(); return; }
       const toDrop = await fetchOsrmKm(startLatLng, endLatLng);
@@ -361,17 +406,52 @@
     function submitOrder(e) {
       e.preventDefault();
       if (!validateSaudiPhone()) return;
+      const orderNo = getNextOrderNumber();
       const total = calculateTotal();
       const name = document.getElementById('clientName').value.trim();
+      const job = (document.getElementById('clientJob').value || '').trim() || 'غير محدد';
       const phone = normalizeSaudiPhone(document.getElementById('clientPhone').value.trim());
       const desc = document.getElementById('cargoDesc').value.trim();
       const km = document.getElementById('distanceKm').value;
-      const msg = currentVehicle === 'wanet' ? `المستودع: ${deadheadKm} كم | النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}` : `من: ${startLabel} | إلى: ${endLabel}`;
-      fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, { method:'POST', headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'}, body:JSON.stringify({ kind:'order', vehicle_name:currentVehicle, client_name:name, client_phone:phone, distance_text:km+' كم', cargo_desc:desc, grand_total:total+' ريال', chat_message:msg }), keepalive:true }).catch(()=>{});
-      fetch(EMAIL_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify({ _subject:`طلب جديد - ${name} - ${total} ريال`, _template:'table', _captcha:'false', 'السيارة':currentVehicle, 'الاسم':name, 'الجوال':phone, 'المسافة':km+' كم', 'السعر':total+' ريال', 'التفاصيل':desc, 'المسار':msg }), keepalive:true }).catch(()=>{});
+      const { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
+      const msg = (currentVehicle === 'wanet' ? `المستودع: ${deadheadKm} كم | النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}` : `من: ${startLabel} | إلى: ${endLabel}`)
+        + (pickupUrl ? ` | تحميل: ${pickupUrl}` : '')
+        + (dropoffUrl ? ` | تنزيل: ${dropoffUrl}` : '');
+
+      fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'},
+        body:JSON.stringify({ kind:'order', order_number:orderNo, vehicle_name:currentVehicle, client_name:name, client_job:job, client_phone:phone, distance_text:km+' كم', cargo_desc:desc, grand_total:total+' ريال', pickup_map_url:pickupUrl, dropoff_map_url:dropoffUrl, route_map_url:routeUrl, chat_message:msg }),
+        keepalive:true
+      }).catch(()=>{});
+
+      fetch(EMAIL_ENDPOINT, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          _subject:`طلب #${orderNo} - ${name} (${job}) - ${total} ريال`,
+          _template:'table',
+          _captcha:'false',
+          'رقم الطلب':orderNo,
+          'السيارة':currentVehicle,
+          'الاسم والعمل':`${name} — ${job}`,
+          'الجوال':phone,
+          'المسافة':km+' كم',
+          'السعر':total+' ريال',
+          'التفاصيل':desc,
+          'رابط التحميل':pickupUrl || '-',
+          'رابط التنزيل':dropoffUrl || '-',
+          'رابط المسار':routeUrl || '-',
+          'المسار':msg
+        }),
+        keepalive:true
+      }).catch(()=>{});
+
       const st = document.getElementById('statusMsg');
       st.className = 'status-msg ok';
-      st.textContent = lang === 'ar' ? `تم إرسال طلبك بنجاح! السعر النهائي: ${total} ريال` : `Order submitted! Total: ${total} SAR`;
+      st.innerHTML = lang === 'ar'
+        ? `تم إرسال الطلب <strong>#${orderNo}</strong> (${name} — ${job})! السعر: <strong>${total} ريال</strong>`
+        : `Order <strong>#${orderNo}</strong> (${name} — ${job}) submitted! Total: <strong>${total} SAR</strong>`;
     }
 
     calculateTotal();
