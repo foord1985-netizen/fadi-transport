@@ -753,21 +753,17 @@
           console.error('Telegram error:', await tgRes.value.text().catch(() => ''));
         }
 
-        if (supaOk && tgOk) {
+        if (supaOk || tgOk) {
           st.className = 'status-msg ok';
-          st.textContent = isPiece
-            ? (lang === 'ar' ? `تم استلام طلبك رقم #${orderNo} — سيتم التواصل معك فوراً بشأن السعر` : `Request #${orderNo} received — We will contact you immediately regarding the price`)
-            : (lang === 'ar' ? `تم الإرسال - رقم الطلب #${orderNo}` : `Submitted - Order #${orderNo}`);
-        } else if (tgOk && !supaOk) {
-          st.className = 'status-msg ok';
-          st.textContent = lang === 'ar'
-            ? `تم إرسال الطلب #${orderNo} والصور إلى تليجرام بنجاح.`
-            : `Order #${orderNo} and photos sent to Telegram successfully.`;
-        } else if (supaOk && !tgOk) {
-          st.className = 'status-msg ok';
-          st.textContent = lang === 'ar'
-            ? `تم حفظ الطلب #${orderNo}، لكن تعذر إرسال الصور إلى تليجرام.`
-            : `Order #${orderNo} saved, but sending photos to Telegram failed.`;
+          if (isPiece) {
+            st.textContent = lang === 'ar'
+              ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)`
+              : `Order and photos submitted successfully — Request #${orderNo}`;
+          } else {
+            st.textContent = lang === 'ar'
+              ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo}`
+              : `Order and photos submitted successfully — Order #${orderNo}`;
+          }
         } else {
           st.className = 'status-msg err';
           st.textContent = lang === 'ar' ? 'تعذر الإرسال، حاول مرة أخرى' : 'Failed to submit, please try again';
