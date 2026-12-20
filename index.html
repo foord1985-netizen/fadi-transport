@@ -44,6 +44,7 @@
     .sec-title { font-size:22px; font-weight:900; color:var(--navy); margin-bottom:4px; }
     .sec-sub { color:var(--muted); font-size:14px; margin-bottom:14px; }
     .notice-box { background:#fffbeb; border:1.5px solid #fcd34d; color:#92400e; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:800; margin-bottom:18px; }
+    .driver-dist-banner { background:#eff6ff; border:1.5px solid #93c5fd; color:#1e3a8a; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:900; margin-bottom:14px; text-align:center; }
     .vehicle-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:18px; }
     .veh-btn { border:2px solid var(--border); background:#f8fafc; color:var(--navy); border-radius:12px; padding:14px 12px; font-family:'Cairo',sans-serif; font-size:15px; font-weight:900; cursor:pointer; text-align:center; }
     .veh-btn small { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-top:3px; }
@@ -119,7 +120,7 @@
     <div class="gold-ticker">
       <a href="#pricing-calc">
         <span data-ar="⚡ احسب بنفسك تكلفة نقل أغراضك" data-en="⚡ Calculate your moving cost">⚡ احسب بنفسك تكلفة نقل أغراضك</span>
-        <span data-ar="🚚 ونيت 2 غمارة يبدأ من 57 ريال" data-en="🚚 Pickup truck from 57 SAR">🚚 ونيت 2 غمارة يبدأ من 57 ريال</span>
+        <span data-ar="🚚 ونيت 2 غمارة تبدأ من 40 ريال" data-en="🚚 Pickup truck starts from 40 SAR">🚚 ونيت 2 غمارة تبدأ من 40 ريال</span>
         <span data-ar="🌍 الشحن لمعظم دول العالم" data-en="🌍 Shipping to most countries worldwide">🌍 الشحن لمعظم دول العالم</span>
       </a>
     </div>
@@ -140,11 +141,12 @@
       <div class="notice-box" data-ar="عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت." data-en="Please describe your cargo accurately, especially for the pickup truck.">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
 
       <div class="vehicle-grid">
-        <button type="button" class="veh-btn active" id="veh-wanet" onclick="selectVehicle('wanet')">🚚 <span data-ar="ونيت (2 غمارة)" data-en="Pickup Truck">ونيت (2 غمارة)</span><small data-ar="يبدأ من 57 ريال" data-en="Starts at 57 SAR">يبدأ من 57 ريال</small></button>
+        <button type="button" class="veh-btn active" id="veh-wanet" onclick="selectVehicle('wanet')">🚚 <span data-ar="ونيت (2 غمارة)" data-en="Pickup Truck">ونيت (2 غمارة)</span><small data-ar="تبدأ من 40 ريال" data-en="Starts from 40 SAR">تبدأ من 40 ريال</small></button>
         <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">🛻 <span data-ar="دينا شبك (4م)" data-en="Mesh Dyna (4m)">دينا شبك (4م)</span><small data-ar="250 ريال داخل الرياض" data-en="250 SAR in Riyadh">250 ريال داخل الرياض</small></button>
         <button type="button" class="veh-btn" id="veh-dyna-box" onclick="selectVehicle('dyna_box')">📦 <span data-ar="دينا مغلقة (5م)" data-en="Enclosed Dyna (5m)">دينا مغلقة (5م)</span><small data-ar="500 ريال داخل الرياض" data-en="500 SAR in Riyadh">500 ريال داخل الرياض</small></button>
       </div>
 
+      <div id="driverDistBanner" class="driver-dist-banner">📍 حدد موقع التحميل لمعرفة بُعد السائق عنك بالكيلومتر</div>
       <div id="dynaInfoBox" class="dyna-note"></div>
 
       <div class="map-search-wrap">
@@ -166,7 +168,7 @@
       <div class="coords-summary">
         <div><span data-ar="التحميل:" data-en="Pickup:">التحميل:</span> <span id="startText">-</span></div>
         <div><span data-ar="التنزيل:" data-en="Drop-off:">التنزيل:</span> <span id="endText">-</span></div>
-        <div><span data-ar="المسافة:" data-en="Distance:">المسافة:</span> <span id="distText" style="color:#b48224;">0 كم</span></div>
+        <div><span data-ar="مسافة النقل:" data-en="Trip Distance:">مسافة النقل:</span> <span id="distText" style="color:#b48224;">0 كم</span></div>
       </div>
 
       <form id="orderForm" novalidate onsubmit="submitOrder(event)">
@@ -201,7 +203,7 @@
 
         <div class="total-box">
           <div><strong data-ar="السعر النهائي" data-en="Total Price">السعر النهائي</strong></div>
-          <span class="total-number" id="grandTotal">57 ريال</span>
+          <span class="total-number" id="grandTotal">40 ريال</span>
         </div>
 
         <button type="submit" class="btn-submit" data-ar="إرسال الطلب وتأكيد السعر" data-en="Submit Order & Confirm Price">إرسال الطلب وتأكيد السعر</button>
@@ -289,6 +291,24 @@
       if (prevValue) sel.value = prevValue;
     }
 
+    function updateDriverDistanceBanner() {
+      const banner = document.getElementById('driverDistBanner');
+      if (currentVehicle !== 'wanet') {
+        banner.style.display = 'none';
+        return;
+      }
+      banner.style.display = 'block';
+      if (!startLatLng) {
+        banner.textContent = lang === 'ar'
+          ? '📍 حدد موقع التحميل لمعرفة بُعد السائق عنك بالكيلومتر'
+          : '📍 Set pickup location to see how far the driver is from you';
+      } else {
+        banner.textContent = lang === 'ar'
+          ? `🚚 السائق يبعد عنك ${deadheadKm} كم`
+          : `🚚 Driver is ${deadheadKm} km away from your pickup location`;
+      }
+    }
+
     function toggleLang() {
       lang = lang === 'ar' ? 'en' : 'ar';
       document.documentElement.lang = lang;
@@ -296,6 +316,7 @@
       document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'AR';
       document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
       populateArrivalTimes();
+      updateDriverDistanceBanner();
       calculateTotal();
     }
 
@@ -362,23 +383,38 @@
 
     async function updateRouteAndDistance() {
       if (deadheadLayer) { map.removeLayer(deadheadLayer); deadheadLayer = null; }
-      if (!startLatLng || !endLatLng) { deadheadKm = 0; tripKm = 0; if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; } document.getElementById('distanceKm').value = 0; document.getElementById('distText').textContent = lang === 'ar' ? '0 كم' : '0 km'; calculateTotal(); return; }
+
+      if (startLatLng && currentVehicle === 'wanet') {
+        const toPickup = await fetchOsrmKm(fleetLatLng, startLatLng);
+        deadheadKm = toPickup.km;
+        if (toPickup.geometry) {
+          deadheadLayer = L.geoJSON(toPickup.geometry, { style: { color: '#d4a84f', weight: 3, dashArray: '6,6' } }).addTo(map);
+        }
+      } else {
+        deadheadKm = 0;
+      }
+      updateDriverDistanceBanner();
+
+      if (!startLatLng || !endLatLng) {
+        tripKm = 0;
+        if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
+        document.getElementById('distanceKm').value = 0;
+        document.getElementById('distText').textContent = lang === 'ar' ? '0 كم' : '0 km';
+        calculateTotal();
+        return;
+      }
+
       const toDrop = await fetchOsrmKm(startLatLng, endLatLng);
       tripKm = toDrop.km;
       if (routeLayer) map.removeLayer(routeLayer);
       routeLayer = toDrop.geometry ? L.geoJSON(toDrop.geometry, { style: { color: '#0e1e36', weight: 5 } }).addTo(map) : L.polyline([startLatLng, endLatLng], { color: '#0e1e36', weight: 4 }).addTo(map);
+
+      document.getElementById('distanceKm').value = tripKm;
+      document.getElementById('distText').textContent = tripKm + (lang === 'ar' ? ' كم' : ' km');
+
       if (currentVehicle === 'wanet') {
-        const toPickup = await fetchOsrmKm(fleetLatLng, startLatLng);
-        deadheadKm = toPickup.km;
-        if (toPickup.geometry) deadheadLayer = L.geoJSON(toPickup.geometry, { style: { color: '#d4a84f', weight: 3, dashArray: '6,6' } }).addTo(map);
-        const totalW = Math.round((deadheadKm + tripKm) * 10) / 10;
-        document.getElementById('distanceKm').value = totalW;
-        document.getElementById('distText').textContent = totalW + (lang === 'ar' ? ' كم' : ' km');
         map.fitBounds(L.latLngBounds([fleetLatLng, startLatLng, endLatLng]), { padding: [30, 30] });
       } else {
-        deadheadKm = 0;
-        document.getElementById('distanceKm').value = tripKm;
-        document.getElementById('distText').textContent = tripKm + (lang === 'ar' ? ' كم' : ' km');
         map.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
       }
       calculateTotal();
@@ -435,9 +471,13 @@
       const km = parseFloat(document.getElementById('distanceKm').value) || 0;
       let base = 0;
       if (currentVehicle === 'wanet') {
-        base = km <= 50
-          ? (km <= 5 ? 57 : Math.round(57 + (km - 5) * ((180 - 57) / 45)))
-          : Math.round(180 + (km - 50) * 1);
+        const dispatchFee = deadheadKm * 2;
+        const tripFee = km <= 4
+          ? 40
+          : (km <= 50
+            ? (40 + (km - 4) * ((150 - 40) / 46))
+            : (150 + (km - 50) * 1));
+        base = Math.round(dispatchFee + tripFee);
       } else if (currentVehicle === 'dyna_open') {
         base = km <= 50
           ? 250
@@ -503,7 +543,7 @@
       const { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
       const vehicleLabel = currentVehicle === 'wanet' ? 'ونيت' : (currentVehicle === 'dyna_open' ? 'دينا شبك' : 'دينا مغلقة');
       const msg = currentVehicle === 'wanet'
-        ? `المستودع: ${deadheadKm} كم | النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
+        ? `بُعد السائق: ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
         : `من: ${startLabel} | إلى: ${endLabel}`;
 
       const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
