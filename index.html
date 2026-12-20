@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فدي للنقليات | حجز نقل العفش والونيت في الرياض</title>
+  <title>فدي للنقليات | نقل عفش، ونيت ودينات في الرياض</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
       --bg: #0f172a;
       --card: #1e293b;
+      --card-2: #0b1120;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f59e0b;
@@ -23,33 +24,33 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .container {
-      max-width: 920px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 24px 16px 64px;
+      padding: 20px 16px 84px;
     }
     .hero {
-      background: linear-gradient(135deg, #1e293b, #0b1120);
+      background: linear-gradient(135deg, var(--card), var(--card-2));
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 24px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 1.6rem; color: var(--accent); }
+    .hero h1 { margin: 0 0 6px; font-size: 1.65rem; color: var(--accent); }
     .hero p { margin: 0; color: var(--muted); }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 10px;
       border: 0;
       font-weight: 700;
@@ -60,16 +61,39 @@
     .btn-primary { background: var(--accent); color: #0f172a; }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-wa { background: var(--success); color: #fff; }
+    .btn-ghost { background: #0f172a; color: var(--text); border: 1px solid var(--border); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .section { display: none; }
+    .section.active { display: block; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 14px;
     }
     label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: #e2e8f0; }
@@ -83,10 +107,10 @@
       font-size: 0.95rem;
     }
     #map {
-      height: 300px;
+      height: 310px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      margin-top: 10px;
+      margin-top: 8px;
     }
     .summary {
       display: flex;
@@ -99,6 +123,18 @@
       border: 1px dashed var(--accent);
       margin: 14px 0;
     }
+    .pack-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .pack-row input { width: 88px; text-align: center; }
     .status {
       margin-top: 14px;
       padding: 14px;
@@ -127,64 +163,119 @@
     <header class="hero">
       <div>
         <h1>فدي للنقليات</h1>
-        <p>نقل عفش، ونيت ودينات داخل الرياض وشحن سريع — حجز فوري وتسعير واضح</p>
+        <p>حجز ونيت ودينات داخل الرياض، شحن سريع، أثاث مستعمل، ومستلزمات تغليف</p>
       </div>
-      <a class="btn btn-wa" href="https://wa.me/966530395663" target="_blank" rel="noopener">واتساب 0530395663</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-wa" href="https://wa.me/966530395663" target="_blank" rel="noopener">واتساب 0530395663</a>
+        <a class="btn btn-ghost" href="tel:0530395663">اتصال</a>
+      </div>
     </header>
 
-    <form id="orderForm" class="card">
-      <div class="grid">
-        <div>
-          <label for="vehicleSelect">نوع المركبة</label>
-          <select id="vehicleSelect" required>
-            <option value="wanet|ونيت|57|3.2" selected>ونيت (يبدأ من 57 ريال)</option>
-            <option value="open_dyna|دينا مفتوحة (4 متر)|250|6.5">دينا مفتوحة 4م (يبدأ من 250 ريال)</option>
-            <option value="box_dyna|دينا صندوق مغلق (5 متر)|320|8">دينا صندوق 5م (يبدأ من 320 ريال)</option>
-          </select>
-        </div>
-        <div>
-          <label for="clientName">اسم العميل</label>
-          <input id="clientName" name="client_name" type="text" required placeholder="مثال: أبو حمزة" />
-        </div>
-        <div>
-          <label for="clientPhone">رقم الجوال</label>
-          <input id="clientPhone" name="client_phone" type="tel" required placeholder="05xxxxxxxx" />
-        </div>
-        <div>
-          <label for="pickupDate">تاريخ التحميل</label>
-          <input id="pickupDate" name="pickup_date" type="date" required />
-        </div>
-        <div>
-          <label for="arrivalTime">وقت الوصول</label>
-          <input id="arrivalTime" name="arrival_time" type="time" value="10:00" required />
-        </div>
-        <div>
-          <label for="driverHelp">مساعدة التحميل</label>
-          <select id="driverHelp" name="driver_help_loading">
-            <option value="لا" selected>لا</option>
-            <option value="نعم (+80 ريال)">نعم (+80 ريال)</option>
-          </select>
-        </div>
-      </div>
+    <nav class="tabs" aria-label="أقسام الموقع">
+      <button class="tab-btn active" type="button" data-tab="booking">حجز نقل وحاسبة</button>
+      <button class="tab-btn" type="button" data-tab="store">متجر التغليف</button>
+      <button class="tab-btn" type="button" data-tab="shipping">الشحن</button>
+      <button class="tab-btn" type="button" data-tab="used">الأثاث المستعمل</button>
+    </nav>
 
-      <div style="margin-top: 14px;">
-        <label for="cargoDesc">وصف الحمولة والملاحظات</label>
-        <textarea id="cargoDesc" name="cargo_desc" rows="2" placeholder="غرفة نوم، كراتين، أجهزة..."></textarea>
-      </div>
+    <section id="tab-booking" class="section active">
+      <form id="orderForm" class="card">
+        <div class="grid">
+          <div>
+            <label for="vehicleSelect">نوع المركبة</label>
+            <select id="vehicleSelect" required>
+              <option value="wanet|ونيت|57|180" selected>ونيت (57 ريال من 1–5 كم / 180 ريال عند 50 كم)</option>
+              <option value="open_dyna|دينا مفتوحة (4 متر)|250|250">دينا مفتوحة 4م (250 ريال داخل الرياض)</option>
+              <option value="box_dyna|دينا صندوق مغلق (5 متر)|320|320">دينا صندوق مغلق 5م (يبدأ من 320 ريال)</option>
+            </select>
+          </div>
+          <div>
+            <label for="clientName">اسم العميل</label>
+            <input id="clientName" name="client_name" type="text" required placeholder="مثال: أبو حمزة" />
+          </div>
+          <div>
+            <label for="clientPhone">رقم الجوال</label>
+            <input id="clientPhone" name="client_phone" type="tel" required placeholder="05xxxxxxxx" />
+          </div>
+          <div>
+            <label for="pickupDate">تاريخ التحميل</label>
+            <input id="pickupDate" name="pickup_date" type="date" required />
+          </div>
+          <div>
+            <label for="arrivalTime">وقت الوصول</label>
+            <input id="arrivalTime" name="arrival_time" type="time" value="10:00" required />
+          </div>
+          <div>
+            <label for="workersCount">عدد العمال</label>
+            <input id="workersCount" type="number" min="0" max="10" value="0" />
+          </div>
+          <div>
+            <label for="driverHelp">مساعدة التحميل</label>
+            <select id="driverHelp" name="driver_help_loading">
+              <option value="لا" selected>لا</option>
+              <option value="نعم (+80 ريال)">نعم (+80 ريال)</option>
+            </select>
+          </div>
+        </div>
 
-      <div style="margin-top: 16px;">
-        <label>تحديد نقطة التحميل (أول نقرة) ونقطة التنزيل (ثاني نقرة) على الخريطة</label>
-        <div id="map"></div>
-      </div>
+        <div style="margin-top: 14px;">
+          <label for="cargoDesc">وصف الحمولة والملاحظات</label>
+          <textarea id="cargoDesc" name="cargo_desc" rows="2" placeholder="غرفة نوم، كراتين، أجهزة..."></textarea>
+        </div>
 
-      <div class="summary">
-        <div>المسافة التقديرية: <strong id="distanceText">10 كم</strong></div>
-        <div>الإجمالي التقديري: <strong id="totalText">89 ريال</strong></div>
-      </div>
+        <div style="margin-top: 16px;">
+          <label>تحديد نقطة التحميل (النقرة الأولى) ونقطة التنزيل (النقرة الثانية)</label>
+          <div id="map"></div>
+        </div>
 
-      <button id="submitBtn" class="btn btn-primary" type="submit" style="width: 100%;">تأكيد وإرسال الطلب</button>
-      <div id="statusBox" class="status"></div>
-    </form>
+        <div class="summary">
+          <div>المسافة: <strong id="distanceText">5 كم</strong></div>
+          <div>أجرة المركبة والعمال: <strong id="moveTotalText">57 ريال</strong></div>
+          <div>مستلزمات التغليف والتوصيل: <strong id="packTotalText">0 ريال</strong></div>
+          <div>الإجمالي الكلي: <strong id="grandTotalText">57 ريال</strong></div>
+        </div>
+
+        <button id="submitBtn" class="btn btn-primary" type="submit" style="width:100%;">تأكيد وإرسال الطلب</button>
+        <div id="statusBox" class="status"></div>
+      </form>
+    </section>
+
+    <section id="tab-store" class="section">
+      <div class="card">
+        <h2 style="margin-top:0;color:var(--accent);">مستلزمات التغليف (توصيل نفس اليوم في الرياض 30 ريال)</h2>
+        <div class="pack-row">
+          <div><strong>كراتين نقل</strong><div style="color:var(--muted);font-size:0.9rem;">110 ريال</div></div>
+          <input id="qtyBoxes" type="number" min="0" max="50" value="0" />
+        </div>
+        <div class="pack-row">
+          <div><strong>رول استرتش تغليف</strong><div style="color:var(--muted);font-size:0.9rem;">55 ريال</div></div>
+          <input id="qtyStretch" type="number" min="0" max="50" value="0" />
+        </div>
+        <div class="pack-row">
+          <div><strong>لاصق تغليف</strong><div style="color:var(--muted);font-size:0.9rem;">15 ريال</div></div>
+          <input id="qtyTape" type="number" min="0" max="50" value="0" />
+        </div>
+        <div class="pack-row">
+          <div><strong>رول فقاعات (Bubble Wrap)</strong><div style="color:var(--muted);font-size:0.9rem;">35 ريال</div></div>
+          <input id="qtyBubble" type="number" min="0" max="50" value="0" />
+        </div>
+        <button class="btn btn-primary" type="button" onclick="switchTab('booking')">اعتماد الكميات والعودة للحجز</button>
+      </div>
+    </section>
+
+    <section id="tab-shipping" class="section">
+      <div class="card">
+        <h2 style="margin-top:0;color:var(--accent);">خدمات الشحن</h2>
+        <p>ننسق الشحن الداخلي وبين المدن والطرود التجارية عبر شبكة شركائنا، مع إمكانية إرسال طلب الشحن مباشرة من تبويب الحجز وتوضيح نوع الشحنة في وصف الحمولة.</p>
+      </div>
+    </section>
+
+    <section id="tab-used" class="section">
+      <div class="card">
+        <h2 style="margin-top:0;color:var(--accent);">الأثاث المستعمل</h2>
+        <p>نقل وشراء وبيع الأثاث المستعمل بحالة جيدة في الرياض باستخدام الونيت والدينات بدون تعقيد. اذكر تفاصيل القطع في وصف الحمولة لترتيب المعاينة والنقل.</p>
+      </div>
+    </section>
   </div>
 
   <div class="float-bar">
@@ -195,39 +286,43 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
-    const SUPABASE_ANON_KEY = 'PUT_YOUR_SUPABASE_ANON_KEY_HERE';
+    const SUPABASE_KEY = 'PUT_YOUR_SUPABASE_ANON_KEY_HERE';
     const ORDERS_ENDPOINT = `${SUPABASE_URL}/rest/v1/fadi_orders`;
     const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
 
-    const riyadhOrigin = [24.7136, 46.6753];
-    const map = L.map('map').setView(riyadhOrigin, 11);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(map);
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.section').forEach((s) => s.classList.toggle('active', s.id === `tab-${tabName}`));
+    }
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
 
-    let pickupMarker = L.marker(riyadhOrigin).addTo(map).bindPopup('نقطة التحميل');
+    const warehouseOrigin = [24.7136, 46.6753];
+    const map = L.map('map').setView(warehouseOrigin, 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
+
+    let pickupMarker = L.marker(warehouseOrigin).addTo(map).bindPopup('نقطة التحميل (المستودع)');
     let dropoffMarker = null;
     let routeLine = null;
-    let distanceKm = 10;
+    let distanceKm = 5;
+    let clickToggle = false;
 
     function haversineKm(a, b) {
       const toRad = (v) => (v * Math.PI) / 180;
       const R = 6371;
       const dLat = toRad(b[0] - a[0]);
       const dLon = toRad(b[1] - a[1]);
-      const x = Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
-      return Math.max(5, Math.round(R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)) * 1.25));
+      const x = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+      return Math.max(1, Math.round(R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)) * 1.25));
     }
 
     async function updateRoute() {
-      const p = pickupMarker.getLatLng();
       if (!dropoffMarker) return;
+      const p = pickupMarker.getLatLng();
       const d = dropoffMarker.getLatLng();
       try {
-        const res = await fetch(
-          `https://router.project-osrm.org/route/v1/driving/${p.lng},${p.lat};${d.lng},${d.lat}?overview=full&geometries=geojson`
-        );
+        const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${p.lng},${p.lat};${d.lng},${d.lat}?overview=full&geometries=geojson`);
         const data = await res.json();
         if (data.routes && data.routes[0]) {
           distanceKm = Math.max(1, Math.round(data.routes[0].distance / 1000));
@@ -240,10 +335,9 @@
       } catch {
         distanceKm = haversineKm([p.lat, p.lng], [d.lat, d.lng]);
       }
-      calculatePrice();
+      calculateTotals();
     }
 
-    let clickToggle = false;
     map.on('click', (e) => {
       if (!clickToggle) {
         pickupMarker.setLatLng(e.latlng).bindPopup('نقطة التحميل').openPopup();
@@ -259,23 +353,49 @@
       clickToggle = !clickToggle;
     });
 
-    function calculatePrice() {
-      const [, , baseStr, perKmStr] = document.getElementById('vehicleSelect').value.split('|');
-      const base = Number(baseStr);
-      const perKm = Number(perKmStr);
-      const helpExtra = document.getElementById('driverHelp').value.includes('نعم') ? 80 : 0;
-      const extraKm = Math.max(0, distanceKm - 5);
-      const total = Math.round(base + extraKm * perKm + helpExtra);
-
-      document.getElementById('distanceText').textContent = `${distanceKm} كم`;
-      document.getElementById('totalText').textContent = `${total} ريال`;
-      return total;
+    function calcWanetFare(km) {
+      if (km <= 5) return 57;
+      if (km >= 50) return 180;
+      const ratio = (km - 5) / (50 - 5);
+      return Math.round(57 + ratio * (180 - 57));
     }
 
-    document.getElementById('vehicleSelect').addEventListener('change', calculatePrice);
-    document.getElementById('driverHelp').addEventListener('change', calculatePrice);
+    function calculateTotals() {
+      const [vehicleCode] = document.getElementById('vehicleSelect').value.split('|');
+      let vehicleFare = 57;
+      if (vehicleCode === 'wanet') vehicleFare = calcWanetFare(distanceKm);
+      if (vehicleCode === 'open_dyna') vehicleFare = 250 + Math.max(0, distanceKm - 25) * 4;
+      if (vehicleCode === 'box_dyna') vehicleFare = 320 + Math.max(0, distanceKm - 25) * 5;
+
+      const workers = Number(document.getElementById('workersCount').value || 0) * 90;
+      const helpExtra = document.getElementById('driverHelp').value.includes('نعم') ? 80 : 0;
+      const moveTotal = vehicleFare + workers + helpExtra;
+
+      const qBoxes = Number(document.getElementById('qtyBoxes').value || 0);
+      const qStretch = Number(document.getElementById('qtyStretch').value || 0);
+      const qTape = Number(document.getElementById('qtyTape').value || 0);
+      const qBubble = Number(document.getElementById('qtyBubble').value || 0);
+      const itemsSum = qBoxes * 110 + qStretch * 55 + qTape * 15 + qBubble * 35;
+      const packTotal = itemsSum > 0 ? itemsSum + 30 : 0;
+
+      const grandTotal = moveTotal + packTotal;
+      document.getElementById('distanceText').textContent = `${distanceKm} كم`;
+      document.getElementById('moveTotalText').textContent = `${moveTotal} ريال`;
+      document.getElementById('packTotalText').textContent = `${packTotal} ريال`;
+      document.getElementById('grandTotalText').textContent = `${grandTotal} ريال`;
+      return { moveTotal, packTotal, grandTotal, qBoxes, qStretch, qTape, qBubble };
+    }
+
+    ['vehicleSelect', 'driverHelp', 'workersCount', 'qtyBoxes', 'qtyStretch', 'qtyTape', 'qtyBubble'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', calculateTotals);
+      document.getElementById(id).addEventListener('input', calculateTotals);
+    });
     document.getElementById('pickupDate').valueAsDate = new Date();
-    calculatePrice();
+    calculateTotals();
+
+    function mapUrl(latlng) {
+      return `https://maps.google.com/?q=${latlng.lat.toFixed(6)},${latlng.lng.toFixed(6)}`;
+    }
 
     async function fetchSafe(url, options) {
       const res = await fetch(url, options);
@@ -286,10 +406,6 @@
       return res.json().catch(() => ({}));
     }
 
-    function mapUrl(latlng) {
-      return `https://maps.google.com/?q=${latlng.lat.toFixed(6)},${latlng.lng.toFixed(6)}`;
-    }
-
     document.getElementById('orderForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
@@ -297,9 +413,9 @@
       statusBox.className = 'status';
       statusBox.style.display = 'none';
 
-      if (SUPABASE_ANON_KEY === 'PUT_YOUR_SUPABASE_ANON_KEY_HERE') {
+      if (SUPABASE_KEY === 'PUT_YOUR_SUPABASE_ANON_KEY_HERE') {
         statusBox.className = 'status err';
-        statusBox.textContent = 'يرجى وضع مفتاح SUPABASE_ANON_KEY داخل الملف قبل النشر.';
+        statusBox.textContent = 'يرجى وضع مفتاح SUPABASE_KEY داخل الملف قبل النشر.';
         return;
       }
 
@@ -307,9 +423,19 @@
       btn.textContent = 'جاري تسجيل الطلب...';
 
       const [, vehicleName] = document.getElementById('vehicleSelect').value.split('|');
-      const total = calculatePrice();
+      const totals = calculateTotals();
       const pLatLng = pickupMarker.getLatLng();
       const dLatLng = dropoffMarker ? dropoffMarker.getLatLng() : pLatLng;
+
+      const packParts = [];
+      if (totals.qBoxes) packParts.push(`كراتين×${totals.qBoxes}`);
+      if (totals.qStretch) packParts.push(`استرتش×${totals.qStretch}`);
+      if (totals.qTape) packParts.push(`لاصق×${totals.qTape}`);
+      if (totals.qBubble) packParts.push(`فقاعات×${totals.qBubble}`);
+      const packSummary = packParts.length ? `${packParts.join('، ')} (+30 توصيل)` : 'لا يوجد';
+
+      const baseCargo = document.getElementById('cargoDesc').value.trim() || '-';
+      const cargoDesc = `${baseCargo} | تغليف: ${packSummary}`;
 
       const orderRecord = {
         vehicle_name: vehicleName,
@@ -318,10 +444,10 @@
         pickup_date: document.getElementById('pickupDate').value,
         arrival_time: document.getElementById('arrivalTime').value,
         distance_text: `${distanceKm} كم`,
-        grand_total: `${total} ريال`,
+        grand_total: `${totals.grandTotal} ريال`,
         driver_help_loading: document.getElementById('driverHelp').value,
-        cargo_desc: document.getElementById('cargoDesc').value.trim() || '-',
-        route_summary: 'الرياض',
+        cargo_desc: cargoDesc,
+        route_summary: `الرياض (عمال: ${document.getElementById('workersCount').value || 0})`,
         pickup_map_url: mapUrl(pLatLng),
         dropoff_map_url: mapUrl(dLatLng),
         route_map_url: `https://www.google.com/maps/dir/${pLatLng.lat},${pLatLng.lng}/${dLatLng.lat},${dLatLng.lng}`
@@ -332,8 +458,8 @@
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
             'Prefer': 'return=representation'
           },
           body: JSON.stringify(orderRecord)
@@ -342,22 +468,21 @@
         const savedRow = Array.isArray(inserted) ? inserted[0] : inserted;
         const orderNumber = savedRow?.order_number ?? savedRow?.id ?? 'جديد';
 
-        const tgPayload = { ...orderRecord, order_number: orderNumber };
         await fetchSafe(TG_FUNC_ENDPOINT, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
           },
-          body: JSON.stringify(tgPayload)
+          body: JSON.stringify({ ...orderRecord, order_number: orderNumber })
         }).catch(() => null);
 
         statusBox.className = 'status ok';
-        statusBox.textContent = `تم تسجيل الطلب #${orderNumber} بنجاح، وسنتواصل معك قريباً.`;
+        statusBox.textContent = `تم تسجيل الطلب #${orderNumber} بنجاح، وسنتواصل معك على ${orderRecord.client_phone}.`;
         e.target.reset();
         document.getElementById('pickupDate').valueAsDate = new Date();
-        calculatePrice();
+        calculateTotals();
       } catch (err) {
         statusBox.className = 'status err';
         statusBox.textContent = `تعذر إرسال الطلب: ${err.message}`;
