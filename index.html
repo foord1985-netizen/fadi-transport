@@ -61,7 +61,7 @@
     .map-btn { flex:1; min-width:140px; padding:10px 12px; border-radius:8px; border:1.5px solid var(--border); background:#f8fafc; color:var(--navy); font-family:'Cairo',sans-serif; font-size:13px; font-weight:800; cursor:pointer; }
     .map-btn.active-pick { background:var(--navy); color:var(--gold-bright); border-color:var(--navy); }
     .map-btn.reset-btn { background:#fef2f2; color:var(--danger); border-color:#fecaca; flex:0.7; }
-    #map { width:100%; height:310px; border-radius:12px; border:2px solid var(--border); margin-bottom:10px; z-index:1; }
+    #map { width:100%; height:310px; border-radius:12px; border:2px solid var(--border); margin-bottom:10px; z-index:1; background:#e2e8f0; }
     .coords-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:16px; font-size:13px; font-weight:700; }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
     .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:14px; }
@@ -136,13 +136,13 @@
   <section class="section-wrap" id="pricing-calc">
     <div class="card-box">
       <h2 class="sec-title" data-ar="اشحن أثاثك بتحديد السعر والخدمات المطلوبة" data-en="Ship Your Furniture with Exact Pricing & Services">اشحن أثاثك بتحديد السعر والخدمات المطلوبة</h2>
-      <p class="sec-sub" data-ar="شحن البضائع والأغراض إلى معظم البلدان — وللونيت فقط يتم احتساب الانطلاق من المستودع + مسافة النقل تلقائياً." data-en="Shipping goods and items to most countries — for pickup truck only, warehouse dispatch + trip distance are calculated automatically.">شحن البضائع والأغراض إلى معظم البلدان — وللونيت فقط يتم احتساب الانطلاق من المستودع + مسافة النقل تلقائياً.</p>
+      <p class="sec-sub" data-ar="شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن." data-en="Shipping goods and items to most countries, with local and intercity moving.">شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن.</p>
       <div class="notice-box" data-ar="عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت." data-en="Please describe your cargo accurately, especially for the pickup truck.">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
 
       <div class="vehicle-grid">
         <button type="button" class="veh-btn active" id="veh-wanet" onclick="selectVehicle('wanet')">🚚 <span data-ar="ونيت (2 غمارة)" data-en="Pickup Truck">ونيت (2 غمارة)</span><small data-ar="يبدأ من 57 ريال" data-en="Starts at 57 SAR">يبدأ من 57 ريال</small></button>
-        <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">🛻 <span data-ar="دينا مكشوفة (4م)" data-en="Open Dyna (4m)">دينا مكشوفة (4م)</span><small data-ar="250 ريال داخل الرياض" data-en="250 SAR in Riyadh">250 ريال داخل الرياض</small></button>
-        <button type="button" class="veh-btn" id="veh-dyna-box" onclick="selectVehicle('dyna_box')">📦 <span data-ar="دينا صندوق (5م)" data-en="Box Dyna (5m)">دينا صندوق (5م)</span><small data-ar="500 ريال داخل الرياض" data-en="500 SAR in Riyadh">500 ريال داخل الرياض</small></button>
+        <button type="button" class="veh-btn" id="veh-dyna-open" onclick="selectVehicle('dyna_open')">🛻 <span data-ar="دينا شبك (4م)" data-en="Mesh Dyna (4m)">دينا شبك (4م)</span><small data-ar="250 ريال داخل الرياض" data-en="250 SAR in Riyadh">250 ريال داخل الرياض</small></button>
+        <button type="button" class="veh-btn" id="veh-dyna-box" onclick="selectVehicle('dyna_box')">📦 <span data-ar="دينا مغلقة (5م)" data-en="Enclosed Dyna (5m)">دينا مغلقة (5م)</span><small data-ar="500 ريال داخل الرياض" data-en="500 SAR in Riyadh">500 ريال داخل الرياض</small></button>
       </div>
 
       <div id="dynaInfoBox" class="dyna-note"></div>
@@ -200,7 +200,7 @@
         </div>
 
         <div class="total-box">
-          <div><strong data-ar="السعر النهائي" data-en="Total Price">السعر النهائي</strong><div id="priceBreakdownHint" style="font-size:12px;color:#cbd5e1;"></div></div>
+          <div><strong data-ar="السعر النهائي" data-en="Total Price">السعر النهائي</strong></div>
           <span class="total-number" id="grandTotal">57 ريال</span>
         </div>
 
@@ -307,7 +307,36 @@
     }
 
     const map = L.map('map').setView([24.7136, 46.6753], 10);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
+    const tileSources = [
+      { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', attr: '&copy; OpenStreetMap' },
+      { url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', attr: '&copy; CARTO' },
+      { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', attr: '&copy; Esri' }
+    ];
+    let tileSourceIdx = 0, activeTileLayer = null, loadedTileCount = 0;
+
+    function attachTileLayer(idx) {
+      if (activeTileLayer) map.removeLayer(activeTileLayer);
+      const src = tileSources[idx] || tileSources[0];
+      let srcLoaded = 0, srcErrors = 0;
+      activeTileLayer = L.tileLayer(src.url, { attribution: src.attr, maxZoom: 19 }).addTo(map);
+      activeTileLayer.on('tileload', () => { srcLoaded++; loadedTileCount++; });
+      activeTileLayer.on('tileerror', () => {
+        srcErrors++;
+        if (srcLoaded === 0 && srcErrors >= 3 && tileSourceIdx < tileSources.length - 1) {
+          tileSourceIdx++;
+          attachTileLayer(tileSourceIdx);
+        }
+      });
+    }
+    attachTileLayer(0);
+    setTimeout(() => {
+      if (loadedTileCount === 0 && tileSourceIdx < tileSources.length - 1) {
+        tileSourceIdx++;
+        attachTileLayer(tileSourceIdx);
+      }
+    }, 3500);
+    setTimeout(() => map.invalidateSize(), 400);
+
     function setPickMode(m) { pickMode = m; document.getElementById('btnPickStart').classList.toggle('active-pick', m === 'start'); document.getElementById('btnPickEnd').classList.toggle('active-pick', m === 'end'); }
 
     async function fetchOsrmKm(a, b) {
@@ -321,7 +350,7 @@
 
     async function updateRouteAndDistance() {
       if (deadheadLayer) { map.removeLayer(deadheadLayer); deadheadLayer = null; }
-      if (!startLatLng || !endLatLng) { deadheadKm = 0; tripKm = 0; if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; } document.getElementById('distanceKm').value = 0; document.getElementById('distText').textContent = '0 كم'; calculateTotal(); return; }
+      if (!startLatLng || !endLatLng) { deadheadKm = 0; tripKm = 0; if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; } document.getElementById('distanceKm').value = 0; document.getElementById('distText').textContent = lang === 'ar' ? '0 كم' : '0 km'; calculateTotal(); return; }
       const toDrop = await fetchOsrmKm(startLatLng, endLatLng);
       tripKm = toDrop.km;
       if (routeLayer) map.removeLayer(routeLayer);
@@ -332,7 +361,7 @@
         if (toPickup.geometry) deadheadLayer = L.geoJSON(toPickup.geometry, { style: { color: '#d4a84f', weight: 3, dashArray: '6,6' } }).addTo(map);
         const totalW = Math.round((deadheadKm + tripKm) * 10) / 10;
         document.getElementById('distanceKm').value = totalW;
-        document.getElementById('distText').textContent = lang === 'ar' ? `${totalW} كم (المستودع: ${deadheadKm} + النقل: ${tripKm})` : `${totalW} km (Dispatch: ${deadheadKm} + Trip: ${tripKm})`;
+        document.getElementById('distText').textContent = totalW + (lang === 'ar' ? ' كم' : ' km');
         map.fitBounds(L.latLngBounds([fleetLatLng, startLatLng, endLatLng]), { padding: [30, 30] });
       } else {
         deadheadKm = 0;
@@ -382,20 +411,41 @@
       document.getElementById('wrapExtraWorker').style.display = isW ? 'flex' : 'none';
       document.getElementById('normalWrapPrice').textContent = v === 'wanet' ? '+20' : (v === 'dyna_open' ? '+50' : '+200');
       document.getElementById('bubbleWrapPrice').textContent = v === 'wanet' ? '+50' : (v === 'dyna_open' ? '+150' : '+300');
-      if (!isW) document.getElementById('dynaInfoBox').textContent = v === 'dyna_open' ? (lang === 'ar' ? 'دينا مكشوفة: 250 ريال داخل الرياض (رد واحد).' : 'Open Dyna: 250 SAR in Riyadh.') : (lang === 'ar' ? 'دينا صندوق: 500 ريال داخل الرياض (رد واحد).' : 'Box Dyna: 500 SAR in Riyadh.');
+      if (!isW) {
+        document.getElementById('dynaInfoBox').textContent = v === 'dyna_open'
+          ? (lang === 'ar' ? 'دينا شبك: 250 ريال داخل الرياض (أول 50 كم).' : 'Mesh Dyna: 250 SAR (first 50 km).')
+          : (lang === 'ar' ? 'دينا مغلقة: 500 ريال داخل الرياض (أول 50 كم).' : 'Enclosed Dyna: 500 SAR (first 50 km).');
+      }
       updateRouteAndDistance();
     }
 
     function calculateTotal() {
       const km = parseFloat(document.getElementById('distanceKm').value) || 0;
-      const inRiyadh = km <= 50;
-      let base = currentVehicle === 'wanet' ? (inRiyadh ? (km <= 5 ? 57 : Math.round(57 + (km - 5) * ((180 - 57) / 45))) : Math.max(100, Math.round(km * 1.2))) : (currentVehicle === 'dyna_open' ? (inRiyadh ? 250 : Math.round(km * 1.5)) : (inRiyadh ? 500 : Math.round(km * 2.0)));
+      let base = 0;
+      if (currentVehicle === 'wanet') {
+        base = km <= 50
+          ? (km <= 5 ? 57 : Math.round(57 + (km - 5) * ((180 - 57) / 45)))
+          : Math.round(180 + (km - 50) * 1);
+      } else if (currentVehicle === 'dyna_open') {
+        base = km <= 50
+          ? 250
+          : Math.round(250 + (km - 50) * 1.5);
+      } else {
+        base = km <= 50
+          ? 500
+          : Math.round(500 + (km - 50) * 1.5);
+      }
       const nW = currentVehicle === 'wanet' ? 20 : (currentVehicle === 'dyna_open' ? 50 : 200);
       const bW = currentVehicle === 'wanet' ? 50 : (currentVehicle === 'dyna_open' ? 150 : 300);
-      const extras = (boxesCount * 5) + (currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 30 : 0) + (currentVehicle === 'wanet' && document.getElementById('extraWorker').checked ? 30 : 0) + (currentVehicle !== 'wanet' && document.getElementById('kitchenInstall').checked ? 100 : 0) + (currentVehicle !== 'wanet' ? acCount * 150 : 0) + (document.getElementById('normalWrap').checked ? nW : 0) + (document.getElementById('bubbleWrap').checked ? bW : 0);
+      const extras = (boxesCount * 5)
+        + (currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 30 : 0)
+        + (currentVehicle === 'wanet' && document.getElementById('extraWorker').checked ? 30 : 0)
+        + (currentVehicle !== 'wanet' && document.getElementById('kitchenInstall').checked ? 100 : 0)
+        + (currentVehicle !== 'wanet' ? acCount * 150 : 0)
+        + (document.getElementById('normalWrap').checked ? nW : 0)
+        + (document.getElementById('bubbleWrap').checked ? bW : 0);
       const total = base + extras;
       document.getElementById('grandTotal').textContent = total + (lang === 'ar' ? ' ريال' : ' SAR');
-      document.getElementById('priceBreakdownHint').textContent = `${lang === 'ar' ? 'النقل' : 'Transport'}: ${base} | ${lang === 'ar' ? 'الإضافات' : 'Add-ons'}: ${extras}`;
       return total;
     }
 
@@ -439,6 +489,7 @@
       const km = document.getElementById('distanceKm').value;
       const helpLoading = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 'نعم' : 'لا';
       const { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
+      const vehicleLabel = currentVehicle === 'wanet' ? 'ونيت' : (currentVehicle === 'dyna_open' ? 'دينا شبك' : 'دينا مغلقة');
       const msg = currentVehicle === 'wanet'
         ? `المستودع: ${deadheadKm} كم | النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
         : `من: ${startLabel} | إلى: ${endLabel}`;
@@ -448,7 +499,7 @@
         headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' },
         body: JSON.stringify({
           kind: 'order',
-          vehicle_name: currentVehicle,
+          vehicle_name: vehicleLabel,
           client_name: name,
           client_phone: phone,
           distance_text: km + ' كم',
@@ -458,7 +509,7 @@
         })
       });
 
-      const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
+      fetchWithTimeout(TG_FUNC_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -467,7 +518,7 @@
         },
         body: JSON.stringify({
           order_number: orderNo,
-          vehicle_name: currentVehicle,
+          vehicle_name: vehicleLabel,
           client_name: name,
           client_phone: phone,
           pickup_date: pickupDate,
@@ -481,35 +532,20 @@
           dropoff_map_url: dropoffUrl,
           route_map_url: routeUrl
         })
-      });
+      }).catch(err => console.error('Telegram error:', err));
 
       const origBtnText = btn.textContent;
       btn.disabled = true;
       btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
 
-      let tgNote = '';
-      try {
-        const tgRes = await tgReq;
-        const tgBody = await tgRes.text().catch(() => '');
-        if (tgRes.ok) {
-          tgNote = ' | تليجرام: تم';
-        } else {
-          console.error('Telegram function error:', tgRes.status, tgBody);
-          tgNote = ` | تليجرام خطأ: ${tgRes.status} (${tgBody.slice(0, 80)})`;
-        }
-      } catch (err) {
-        console.error('Telegram fetch error:', err);
-        tgNote = ` | تليجرام: ${err?.name === 'AbortError' ? 'انتهت المهلة' : (err?.message || 'تعذر الاتصال')}`;
-      }
-
       try {
         await supaReq;
         st.className = 'status-msg ok';
-        st.textContent = (lang === 'ar' ? `تم تسجيل الطلب #${orderNo}` : `Order #${orderNo} recorded`) + tgNote;
+        st.textContent = lang === 'ar' ? `تم الإرسال - رقم الطلب #${orderNo}` : `Submitted - Order #${orderNo}`;
       } catch (err) {
-        console.error('Supabase insert error:', err);
+        console.error('Supabase error:', err);
         st.className = 'status-msg err';
-        st.textContent = (lang === 'ar' ? `تعذر حفظ الطلب #${orderNo}` : `Failed #${orderNo}`) + tgNote;
+        st.textContent = lang === 'ar' ? `تعذر الإرسال، حاول مرة أخرى` : `Failed to submit, please try again`;
       } finally {
         btn.disabled = false;
         btn.textContent = origBtnText;
@@ -521,6 +557,3 @@
   </script>
 </body>
 </html>
-```[cite: 8, 9, 14]
-
-اضغط **نسخ** على المربع، ثم في GitHub (`fadi-transport/index.html`) اضغط `Ctrl + A` ثم `Ctrl + V` واضغط **Commit changes**.
