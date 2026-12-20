@@ -266,28 +266,40 @@
         .finally(() => clearTimeout(timer));
     }
 
-    function toggleLang() {
-      lang = lang === 'ar' ? 'en' : 'ar';
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'AR';
-      document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
-      calculateTotal();
+    function formatTime12h(hh, mm, currentLang) {
+      const period = hh < 12 ? (currentLang === 'ar' ? 'ص' : 'AM') : (currentLang === 'ar' ? 'م' : 'PM');
+      const h12 = hh % 12 === 0 ? 12 : hh % 12;
+      return `${String(h12).padStart(2, '0')}:${mm} ${period}`;
     }
 
-    (function populateArrivalTimes() {
+    function populateArrivalTimes() {
       const sel = document.getElementById('arrivalTime');
+      const prevValue = sel.value;
       sel.innerHTML = '<option value="">--</option>';
       for (let h = 5; h <= 22; h++) {
         for (let m = 0; m < 60; m += 30) {
           if (h === 22 && m > 0) break;
           const hh = String(h).padStart(2, '0'), mm = String(m).padStart(2, '0');
           const opt = document.createElement('option');
-          opt.value = `${hh}:${mm}`; opt.textContent = `${hh}:${mm}`;
+          opt.value = `${hh}:${mm}`;
+          opt.textContent = formatTime12h(h, mm, lang);
           sel.appendChild(opt);
         }
       }
-    })();
+      if (prevValue) sel.value = prevValue;
+    }
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
+      populateArrivalTimes();
+      calculateTotal();
+    }
+
+    populateArrivalTimes();
 
     function normalizeSaudiPhone(raw) {
       const d = (raw || '').replace(/\D/g, '');
