@@ -84,9 +84,11 @@
     .total-box { background:var(--navy); color:#fff; border-radius:12px; padding:18px 20px; margin-bottom:16px; border-inline-start:5px solid var(--gold); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .total-number { font-size:32px; font-weight:900; color:var(--gold-bright); }
     .btn-submit { width:100%; background:var(--navy); color:var(--gold-bright); border:2px solid var(--gold); border-radius:10px; padding:15px; font-family:'Cairo',sans-serif; font-size:17px; font-weight:900; cursor:pointer; }
+    .btn-submit:disabled { opacity:0.7; cursor:not-allowed; }
     .status-msg { display:none; margin-top:14px; padding:14px; border-radius:10px; font-weight:800; text-align:center; }
     .status-msg.ok { display:block; background:#dcfce7; color:#166534; }
     .status-msg.warn { display:block; background:#fef3c7; color:#92400e; }
+    .status-msg.err { display:block; background:#fee2e2; color:#991b1b; }
     footer { max-width:1120px; margin:24px auto 0; padding:16px; text-align:center; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
   </style>
@@ -169,7 +171,7 @@
         <div><span data-ar="المسافة:" data-en="Distance:">المسافة:</span> <span id="distText" style="color:#b48224;">0 كم</span></div>
       </div>
 
-      <form id="orderForm" onsubmit="submitOrder(event)">
+      <form id="orderForm" novalidate onsubmit="submitOrder(event)">
         <div class="grid-3">
           <div><label data-ar="مسافة الطرق (كم)" data-en="Road Distance (km)">مسافة الطرق (كم)</label><input type="number" id="distanceKm" value="0" readonly /></div>
           <div><label data-ar="وقت التحميل (5 ص - 10 م)" data-en="Pickup Time (5 AM - 10 PM)">وقت التحميل (5 ص - 10 م)</label><select id="arrivalTime" required></select></div>
@@ -382,13 +384,38 @@
 
     async function submitOrder(e) {
       e.preventDefault();
-      if (!validateSaudiPhone()) return;
+      const btn = document.querySelector('#orderForm .btn-submit');
+      const st = document.getElementById('statusMsg');
+
+      const nameEl = document.getElementById('clientName');
+      const phoneEl = document.getElementById('clientPhone');
+      const timeEl = document.getElementById('arrivalTime');
+      const descEl = document.getElementById('cargoDesc');
+
+      const name = (nameEl.value || '').trim();
+      const phone = normalizeSaudiPhone((phoneEl.value || '').trim());
+      const time = (timeEl.value || '').trim();
+      const desc = (descEl.value || '').trim();
+
+      const showErr = (msg, targetEl) => {
+        st.className = 'status-msg err';
+        st.textContent = msg;
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.focus({ preventScroll: true });
+        }
+      };
+
+      if (!time) return showErr(lang === 'ar' ? 'اختر وقت التحميل أولاً.' : 'Please select a pickup time.', timeEl);
+      if (!name) return showErr(lang === 'ar' ? 'اكتب اسم العميل.' : 'Please enter customer name.', nameEl);
+      if (!phone) {
+        validateSaudiPhone();
+        return showErr(lang === 'ar' ? 'أدخل رقم جوال سعودي صحيح (05XXXXXXXX).' : 'Enter a valid Saudi mobile (05XXXXXXXX).', phoneEl);
+      }
+      if (!desc) return showErr(lang === 'ar' ? 'اكتب توضيح الحمولة.' : 'Please describe the cargo.', descEl);
+
       const orderNo = getNextOrderNumber();
       const total = calculateTotal();
-      const name = document.getElementById('clientName').value.trim();
-      const phone = normalizeSaudiPhone(document.getElementById('clientPhone').value.trim());
-      const time = document.getElementById('arrivalTime').value;
-      const desc = document.getElementById('cargoDesc').value.trim();
       const km = document.getElementById('distanceKm').value;
       const helpLoading = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 'نعم' : 'لا';
       const { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
@@ -396,58 +423,66 @@
         ? `المستودع: ${deadheadKm} كم | النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
         : `من: ${startLabel} | إلى: ${endLabel}`;
 
+      const origBtnText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
+
       const supaReq = fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
-        method:'POST',
-        headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'},
-        body:JSON.stringify({
-          kind:'order',
-          vehicle_name:currentVehicle,
-          client_name:name,
-          client_phone:phone,
-          distance_text:km+' كم',
-          cargo_desc:desc,
-          grand_total:total+' ريال',
-          chat_message:`#${orderNo} | ${msg} | تحميل: ${pickupUrl || '-'} | تنزيل: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' },
+        body: JSON.stringify({
+          kind: 'order',
+          vehicle_name: currentVehicle,
+          client_name: name,
+          client_phone: phone,
+          distance_text: km + ' كم',
+          cargo_desc: desc,
+          grand_total: total + ' ريال',
+          chat_message: `#${orderNo} | ${msg} | تحميل: ${pickupUrl || '-'} | تنزيل: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
         }),
-        keepalive:true
+        keepalive: true
       });
 
       const emailReq = fetch(EMAIL_ENDPOINT, {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({
-          _subject:`طلب #${orderNo} - ${name} - ${total} ريال`,
-          _template:'table',
-          _captcha:'false',
-          'رقم الطلب':orderNo,
-          'السيارة':currentVehicle,
-          'الاسم':name,
-          'الجوال':phone,
-          'وقت التحميل':time,
-          'المسافة':km+' كم',
-          'السعر':total+' ريال',
-          'مساعدة السائق في التحميل':helpLoading,
-          'التفاصيل':desc,
-          'رابط التحميل':pickupUrl || 'لم يتم التحديد',
-          'رابط التنزيل':dropoffUrl || 'لم يتم التحديد',
-          'مسار التحميل':routeUrl || 'لم يتم التحديد',
-          'المسار':msg
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `طلب #${orderNo} - ${name} - ${total} ريال`,
+          _template: 'table',
+          _captcha: 'false',
+          'رقم الطلب': orderNo,
+          'السيارة': currentVehicle,
+          'الاسم': name,
+          'الجوال': phone,
+          'وقت التحميل': time,
+          'المسافة': km + ' كم',
+          'السعر': total + ' ريال',
+          'مساعدة السائق في التحميل': helpLoading,
+          'التفاصيل': desc,
+          'رابط التحميل': pickupUrl || 'لم يتم التحديد',
+          'رابط التنزيل': dropoffUrl || 'لم يتم التحديد',
+          'مسار التحميل': routeUrl || 'لم يتم التحديد',
+          'المسار': msg
         }),
-        keepalive:true
+        keepalive: true
       });
 
-      const results = await Promise.allSettled([supaReq, emailReq]);
-      const emailOk = results[1].status === 'fulfilled' && results[1].value.ok;
+      try {
+        const results = await Promise.allSettled([supaReq, emailReq]);
+        const emailOk = results[1].status === 'fulfilled' && results[1].value.ok;
 
-      const st = document.getElementById('statusMsg');
-      st.className = 'status-msg ' + (emailOk ? 'ok' : 'warn');
-      st.innerHTML = emailOk
-        ? (lang === 'ar'
-          ? `تم إرسال الطلب <strong>#${orderNo}</strong> والبريد بنجاح! السعر: <strong>${total} ريال</strong>`
-          : `Order <strong>#${orderNo}</strong> & email sent! Total: <strong>${total} SAR</strong>`)
-        : (lang === 'ar'
-          ? `تم تسجيل الطلب <strong>#${orderNo}</strong>، لكن تأكد من تفعيل بريد FormSubmit (أو مجلد Spam) لـ soord2002@gmail.com.`
-          : `Order <strong>#${orderNo}</strong> recorded; verify FormSubmit activation or Spam for soord2002@gmail.com.`);
+        st.className = 'status-msg ' + (emailOk ? 'ok' : 'warn');
+        st.innerHTML = emailOk
+          ? (lang === 'ar'
+            ? `تم إرسال الطلب <strong>#${orderNo}</strong> والبريد بنجاح! السعر: <strong>${total} ريال</strong>`
+            : `Order <strong>#${orderNo}</strong> & email sent! Total: <strong>${total} SAR</strong>`)
+          : (lang === 'ar'
+            ? `تم تسجيل الطلب <strong>#${orderNo}</strong>، لكن تأكد من تفعيل بريد FormSubmit (أو مجلد Spam) لـ soord2002@gmail.com.`
+            : `Order <strong>#${orderNo}</strong> recorded; verify FormSubmit activation or Spam for soord2002@gmail.com.`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origBtnText;
+      }
     }
 
     calculateTotal();
