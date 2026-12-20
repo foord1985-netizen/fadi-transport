@@ -254,7 +254,7 @@
     const FLEET_ORIGIN = { label: 'المستودع', lat: 24.592528, lng: 46.615583 };
     const fleetLatLng = L.latLng(FLEET_ORIGIN.lat, FLEET_ORIGIN.lng);
     const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
-    const SEND_TIMEOUT_MS = 10000;
+    const SEND_TIMEOUT_MS = 25000;
 
     let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
 
@@ -292,7 +292,7 @@
     function fetchWithTimeout(url, options, timeoutMs = SEND_TIMEOUT_MS) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
-      return fetch(url, { ...options, signal: controller.signal, keepalive: true })
+      return fetch(url, { ...options, signal: controller.signal, keepalive: false })
         .finally(() => clearTimeout(timer));
     }
 
@@ -384,7 +384,7 @@
       return !!n;
     }
 
-    function compressImageToDataUrl(file, maxDim = 900, quality = 0.72) {
+    function compressImageToDataUrl(file, maxDim = 720, quality = 0.58) {
       return new Promise(resolve => {
         const reader = new FileReader();
         reader.onload = ev => {
@@ -660,7 +660,7 @@
       }
       if (!isPiece && !desc) return showErr(lang === 'ar' ? 'اكتب توضيح الحمولة.' : 'Please describe the cargo.', descEl);
 
-      const orderNo = getNextOrderNumber();
+      const orderNo = Number(getNextOrderNumber());
       const total = calculateTotal();
       const km = document.getElementById('distanceKm').value;
       const helpLoading = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 'نعم' : 'لا';
@@ -692,8 +692,14 @@
 
       const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' },
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Prefer': 'return=minimal'
+        },
         body: JSON.stringify({
+          order_number: orderNo,
           kind: isPiece ? 'piece_shipping' : 'order',
           vehicle_name: vehicleLabel,
           client_name: name,
@@ -705,7 +711,7 @@
         })
       });
 
-      fetchWithTimeout(TG_FUNC_ENDPOINT, {
+      const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -729,22 +735,43 @@
           route_map_url: routeUrl,
           piece_photos: isPiece ? piecePhotoDataUrls : []
         })
-      }).catch(err => console.error('Telegram error:', err));
+      });
 
       const origBtnText = btn.textContent;
       btn.disabled = true;
       btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
 
       try {
-        await supaReq;
-        st.className = 'status-msg ok';
-        st.textContent = isPiece
-          ? (lang === 'ar' ? `تم استلام طلبك رقم #${orderNo} — سيتم التواصل معك فوراً بشأن السعر` : `Request #${orderNo} received — We will contact you immediately regarding the price`)
-          : (lang === 'ar' ? `تم الإرسال - رقم الطلب #${orderNo}` : `Submitted - Order #${orderNo}`);
-      } catch (err) {
-        console.error('Supabase error:', err);
-        st.className = 'status-msg err';
-        st.textContent = lang === 'ar' ? `تعذر الإرسال، حاول مرة أخرى` : `Failed to submit, please try again`;
+        const [supaRes, tgRes] = await Promise.allSettled([supaReq, tgReq]);
+        const supaOk = supaRes.status === 'fulfilled' && supaRes.value.ok;
+        const tgOk = tgRes.status === 'fulfilled' && tgRes.value.ok;
+
+        if (!supaOk && supaRes.status === 'fulfilled') {
+          console.error('Supabase error:', await supaRes.value.text().catch(() => ''));
+        }
+        if (!tgOk && tgRes.status === 'fulfilled') {
+          console.error('Telegram error:', await tgRes.value.text().catch(() => ''));
+        }
+
+        if (supaOk && tgOk) {
+          st.className = 'status-msg ok';
+          st.textContent = isPiece
+            ? (lang === 'ar' ? `تم استلام طلبك رقم #${orderNo} — سيتم التواصل معك فوراً بشأن السعر` : `Request #${orderNo} received — We will contact you immediately regarding the price`)
+            : (lang === 'ar' ? `تم الإرسال - رقم الطلب #${orderNo}` : `Submitted - Order #${orderNo}`);
+        } else if (tgOk && !supaOk) {
+          st.className = 'status-msg ok';
+          st.textContent = lang === 'ar'
+            ? `تم إرسال الطلب #${orderNo} والصور إلى تليجرام بنجاح.`
+            : `Order #${orderNo} and photos sent to Telegram successfully.`;
+        } else if (supaOk && !tgOk) {
+          st.className = 'status-msg ok';
+          st.textContent = lang === 'ar'
+            ? `تم حفظ الطلب #${orderNo}، لكن تعذر إرسال الصور إلى تليجرام.`
+            : `Order #${orderNo} saved, but sending photos to Telegram failed.`;
+        } else {
+          st.className = 'status-msg err';
+          st.textContent = lang === 'ar' ? 'تعذر الإرسال، حاول مرة أخرى' : 'Failed to submit, please try again';
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = origBtnText;
