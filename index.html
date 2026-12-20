@@ -494,9 +494,11 @@
         if (tgRes.ok) {
           tgNote = ' | تليجرام: تم';
         } else {
+          console.error('Telegram function error:', tgRes.status, tgBody);
           tgNote = ` | تليجرام خطأ: ${tgRes.status} (${tgBody.slice(0, 80)})`;
         }
       } catch (err) {
+        console.error('Telegram fetch error:', err);
         tgNote = ` | تليجرام: ${err?.name === 'AbortError' ? 'انتهت المهلة' : (err?.message || 'تعذر الاتصال')}`;
       }
 
@@ -504,7 +506,8 @@
         await supaReq;
         st.className = 'status-msg ok';
         st.textContent = (lang === 'ar' ? `تم تسجيل الطلب #${orderNo}` : `Order #${orderNo} recorded`) + tgNote;
-      } catch {
+      } catch (err) {
+        console.error('Supabase insert error:', err);
         st.className = 'status-msg err';
         st.textContent = (lang === 'ar' ? `تعذر حفظ الطلب #${orderNo}` : `Failed #${orderNo}`) + tgNote;
       } finally {
@@ -518,7 +521,3 @@
   </script>
 </body>
 </html>
-```[cite: 8, 9]
-
-### الخطوة التالية
-اضغط **نسخ (Copy)** في أعلى المربع، افتح ملف `index.html` في مستودع **GitHub** (`fadi-transport`)، امسح القديم والصق الجديد ثم اضغط **Commit changes**. وبعد نشر Vercel، أرسل طلباً تجريبياً وأخبرني بالنص الذي يظهر بعد **`تليجرام:`**.
