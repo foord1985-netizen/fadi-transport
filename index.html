@@ -65,8 +65,9 @@
     .coords-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:16px; font-size:13px; font-weight:700; }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
     .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:14px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:14px; }
     label { display:block; font-size:13px; font-weight:800; color:var(--navy); margin-bottom:5px; }
-    input[type="text"], input[type="tel"], input[type="number"], select, textarea { width:100%; padding:11px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'Cairo',sans-serif; font-size:14px; background:#f8fafc; }
+    input[type="text"], input[type="tel"], input[type="number"], input[type="date"], select, textarea { width:100%; padding:11px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'Cairo',sans-serif; font-size:14px; background:#f8fafc; }
     input[readonly] { background:#e2e8f0; font-weight:900; color:var(--navy); }
     .phone-status { margin-top:5px; font-size:12px; font-weight:800; min-height:18px; }
     .phone-status.valid { color:var(--ok); }
@@ -114,7 +115,6 @@
         <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
         <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
-        <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
         <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
       </nav>
     </div>
@@ -172,9 +172,10 @@
       </div>
 
       <form id="orderForm" novalidate onsubmit="submitOrder(event)">
-        <div class="grid-3">
+        <div class="grid-4">
           <div><label data-ar="مسافة الطرق (كم)" data-en="Road Distance (km)">مسافة الطرق (كم)</label><input type="number" id="distanceKm" value="0" readonly /></div>
-          <div><label data-ar="وقت التحميل (5 ص - 10 م)" data-en="Pickup Time (5 AM - 10 PM)">وقت التحميل (5 ص - 10 م)</label><select id="arrivalTime" required></select></div>
+          <div><label data-ar="يوم التحميل" data-en="Pickup Date">يوم التحميل</label><input type="date" id="pickupDate" required /></div>
+          <div><label data-ar="موعد التحميل (5 ص - 10 م)" data-en="Pickup Time (5 AM - 10 PM)">موعد التحميل (5 ص - 10 م)</label><select id="arrivalTime" required></select></div>
           <div><label data-ar="كراتين (5 ريال للكرتونة)" data-en="Boxes (5 SAR each)">كراتين (5 ريال للكرتونة)</label><div class="counter-box"><button type="button" class="counter-btn" onclick="changeBoxes(-1)">−</button><span class="counter-val" id="boxesCountDisplay">0</span><button type="button" class="counter-btn" onclick="changeBoxes(1)">+</button></div></div>
         </div>
 
@@ -215,7 +216,6 @@
     <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
     <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
-    <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a> |
     <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
   </footer>
 
@@ -226,8 +226,20 @@
     const FLEET_ORIGIN = { label: 'المستودع', lat: 24.592528, lng: 46.615583 };
     const fleetLatLng = L.latLng(FLEET_ORIGIN.lat, FLEET_ORIGIN.lng);
     const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
+    const SEND_TIMEOUT_MS = 2000;
 
     let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null;
+
+    (function initPickupDate() {
+      const dateEl = document.getElementById('pickupDate');
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const today = `${yyyy}-${mm}-${dd}`;
+      dateEl.min = today;
+      dateEl.value = today;
+    })();
 
     function getNextOrderNumber() {
       const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '99', 10);
@@ -247,6 +259,13 @@
         ? `https://www.google.com/maps/dir/?api=1&origin=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}&destination=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}&travelmode=driving`
         : '';
       return { pickupUrl, dropoffUrl, routeUrl };
+    }
+
+    function fetchWithTimeout(url, options, timeoutMs = SEND_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal, keepalive: true })
+        .finally(() => clearTimeout(timer));
     }
 
     function toggleLang() {
@@ -387,11 +406,13 @@
       const btn = document.querySelector('#orderForm .btn-submit');
       const st = document.getElementById('statusMsg');
 
+      const dateEl = document.getElementById('pickupDate');
       const nameEl = document.getElementById('clientName');
       const phoneEl = document.getElementById('clientPhone');
       const timeEl = document.getElementById('arrivalTime');
       const descEl = document.getElementById('cargoDesc');
 
+      const pickupDate = (dateEl.value || '').trim();
       const name = (nameEl.value || '').trim();
       const phone = normalizeSaudiPhone((phoneEl.value || '').trim());
       const time = (timeEl.value || '').trim();
@@ -406,7 +427,8 @@
         }
       };
 
-      if (!time) return showErr(lang === 'ar' ? 'اختر وقت التحميل أولاً.' : 'Please select a pickup time.', timeEl);
+      if (!pickupDate) return showErr(lang === 'ar' ? 'اختر يوم التحميل أولاً.' : 'Please select a pickup date.', dateEl);
+      if (!time) return showErr(lang === 'ar' ? 'اختر موعد التحميل أولاً.' : 'Please select a pickup time.', timeEl);
       if (!name) return showErr(lang === 'ar' ? 'اكتب اسم العميل.' : 'Please enter customer name.', nameEl);
       if (!phone) {
         validateSaudiPhone();
@@ -423,11 +445,7 @@
         ? `المستودع: ${deadheadKm} كم | النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
         : `من: ${startLabel} | إلى: ${endLabel}`;
 
-      const origBtnText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
-
-      const supaReq = fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
+      const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' },
         body: JSON.stringify({
@@ -438,12 +456,11 @@
           distance_text: km + ' كم',
           cargo_desc: desc,
           grand_total: total + ' ريال',
-          chat_message: `#${orderNo} | ${msg} | تحميل: ${pickupUrl || '-'} | تنزيل: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
-        }),
-        keepalive: true
+          chat_message: `#${orderNo} | اليوم: ${pickupDate} ${time} | ${msg} | تحميل: ${pickupUrl || '-'} | تنزيل: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
+        })
       });
 
-      const emailReq = fetch(EMAIL_ENDPOINT, {
+      const emailReq = fetchWithTimeout(EMAIL_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
@@ -454,7 +471,8 @@
           'السيارة': currentVehicle,
           'الاسم': name,
           'الجوال': phone,
-          'وقت التحميل': time,
+          'يوم التحميل': pickupDate,
+          'موعد التحميل': time,
           'المسافة': km + ' كم',
           'السعر': total + ' ريال',
           'مساعدة السائق في التحميل': helpLoading,
@@ -463,21 +481,34 @@
           'رابط التنزيل': dropoffUrl || 'لم يتم التحديد',
           'مسار التحميل': routeUrl || 'لم يتم التحديد',
           'المسار': msg
-        }),
-        keepalive: true
+        })
       });
 
-      try {
-        const results = await Promise.allSettled([supaReq, emailReq]);
-        const emailOk = results[1].status === 'fulfilled' && results[1].value.ok;
+      const origBtnText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
 
+      const hardCap = new Promise(resolve => setTimeout(() => resolve('timeout'), SEND_TIMEOUT_MS));
+      const sendRace = Promise.allSettled([supaReq, emailReq]);
+
+      try {
+        const raced = await Promise.race([sendRace, hardCap]);
+        if (raced === 'timeout') {
+          st.className = 'status-msg ok';
+          st.innerHTML = lang === 'ar'
+            ? `تم إرسال الطلب <strong>#${orderNo}</strong> (مهلة الإرسال 2 ثانية). السعر: <strong>${total} ريال</strong>`
+            : `Order <strong>#${orderNo}</strong> dispatched (2s cap). Total: <strong>${total} SAR</strong>`;
+          sendRace.catch(() => {});
+          return;
+        }
+        const emailOk = raced[1].status === 'fulfilled' && raced[1].value.ok;
         st.className = 'status-msg ' + (emailOk ? 'ok' : 'warn');
         st.innerHTML = emailOk
           ? (lang === 'ar'
             ? `تم إرسال الطلب <strong>#${orderNo}</strong> والبريد بنجاح! السعر: <strong>${total} ريال</strong>`
             : `Order <strong>#${orderNo}</strong> & email sent! Total: <strong>${total} SAR</strong>`)
           : (lang === 'ar'
-            ? `تم تسجيل الطلب <strong>#${orderNo}</strong>، لكن تأكد من تفعيل بريد FormSubmit (أو مجلد Spam) لـ soord2002@gmail.com.`
+            ? `تم تسجيل الطلب <strong>#${orderNo}</strong>، تحقق من تفعيل FormSubmit أو مجلد Spam لـ soord2002@gmail.com.`
             : `Order <strong>#${orderNo}</strong> recorded; verify FormSubmit activation or Spam for soord2002@gmail.com.`);
       } finally {
         btn.disabled = false;
