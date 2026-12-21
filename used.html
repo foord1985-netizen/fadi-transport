@@ -257,6 +257,7 @@
     .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
     .status-msg { display: none; margin-top: 14px; padding: 13px; border-radius: 10px; font-weight: 800; text-align: center; white-space: pre-line; }
     .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
     .status-msg.sending { display: block; background: #fef9c3; color: #854d0e; }
 
     footer { max-width: 1040px; margin: 24px auto 0; padding: 16px; text-align: center; font-size: 13px; color: var(--muted); font-weight: 700; }
@@ -284,7 +285,6 @@
         <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
         <a href="used.html" class="active" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
-        <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
         <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
       </nav>
     </div>
@@ -351,7 +351,7 @@
           <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFiles(this.files)" />
           <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" onchange="handleFiles(this.files)" />
 
-          <div class="photo-hint" data-ar="الحد الأقصى 10 صور. يتم إرسال الطلب وروابط الصور في البريد." data-en="Maximum 10 photos. Request and photo links are sent via email.">الحد الأقصى 10 صور. يتم إرسال الطلب وروابط الصور في البريد.</div>
+          <div class="photo-hint" data-ar="الحد الأقصى 10 صور. يتم إرسال الطلب والصور مباشرة." data-en="Maximum 10 photos. Request and photos are submitted directly.">الحد الأقصى 10 صور. يتم إرسال الطلب والصور مباشرة.</div>
           <div class="preview-grid" id="previewGrid"></div>
         </div>
 
@@ -365,18 +365,28 @@
     <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a> |
     <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
-    <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a> |
     <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
   </footer>
 
   <script>
+    const SUPABASE_URL = 'https://bfokawjbcitqurhidqyb.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
+    const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
     const CLOUDINARY_CLOUD_NAME = 'aqkgre7r';
     const CLOUDINARY_UPLOAD_PRESET = 'fadi_used_furniture';
     const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
+    const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
     const MAX_PHOTOS = 10;
 
     let lang = 'ar';
     let selectedPhotos = [];
+
+    function getNextOrderNumber() {
+      const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '99', 10);
+      const next = Number.isFinite(saved) && saved >= 99 ? saved + 1 : 100;
+      localStorage.setItem(ORDER_SEQ_KEY, String(next));
+      return next;
+    }
 
     function toggleLang() {
       lang = lang === 'ar' ? 'en' : 'ar';
@@ -414,6 +424,31 @@
       status.className = 'phone-status ' + (norm ? 'valid' : 'invalid');
       status.textContent = norm ? ('✓ ' + norm) : (lang === 'ar' ? '✗ رقم غير صحيح — يجب أن يبدأ بـ 05' : '✗ Invalid number — must start with 05');
       return !!norm;
+    }
+
+    function compressPhotoToDataUrl(file, maxDim = 720, quality = 0.58) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(null);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
     }
 
     function handleFiles(fileList) {
@@ -462,6 +497,13 @@
       `).join('');
     }
 
+    function fetchWithTimeout(url, options, timeoutMs = 25000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal, keepalive: false })
+        .finally(() => clearTimeout(timer));
+    }
+
     async function uploadPhotoToCloudinary(file) {
       if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
         return { url: null, err: 'missing_preset' };
@@ -495,7 +537,7 @@
       }).catch(() => {});
     }
 
-    async function runBackgroundPipeline(photos, basePayload) {
+    async function runBackgroundExtras(photos, basePayload) {
       const urls = [];
       const errs = [];
       for (let i = 0; i < photos.length; i++) {
@@ -513,7 +555,7 @@
       });
     }
 
-    function submitUsedFurniture(e) {
+    async function submitUsedFurniture(e) {
       e.preventDefault();
       if (!validateSaudiPhone()) {
         document.getElementById('clientPhone').focus();
@@ -529,11 +571,71 @@
       const notes = document.getElementById('furnitureNotes').value.trim();
       const photosSnapshot = selectedPhotos.slice(0, MAX_PHOTOS);
       const photoNames = photosSnapshot.map((p, i) => `${i + 1}:${p.name}`).join(' | ');
+      const orderNo = Number(getNextOrderNumber());
+
+      submitBtn.disabled = true;
+      status.className = 'status-msg sending';
+      status.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Sending...';
+
+      const compressedPhotos = [];
+      for (const item of photosSnapshot.slice(0, 5)) {
+        if (!item.file) continue;
+        const dataUrl = await compressPhotoToDataUrl(item.file);
+        if (dataUrl) compressedPhotos.push(dataUrl);
+      }
+
+      const cargoDesc = `${usedType}${notes ? ' | ' + notes : ''} (صور: ${photosSnapshot.length})`;
+      const routeSummary = `أثاث مستعمل | عدد الصور: ${photosSnapshot.length}`;
+
+      const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          order_number: orderNo,
+          kind: 'used_furniture',
+          vehicle_name: usedType,
+          client_name: clientName,
+          client_phone: phoneOrDefault(clientPhone),
+          distance_text: `${photosSnapshot.length} صور`,
+          cargo_desc: cargoDesc,
+          grand_total: 'تقييم / معاينة',
+          chat_message: `#${orderNo} | ${routeSummary}`
+        })
+      });
+
+      const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          order_number: orderNo,
+          vehicle_name: `أثاث مستعمل - ${usedType}`,
+          client_name: clientName,
+          client_phone: clientPhone,
+          pickup_date: new Date().toISOString().slice(0, 10),
+          arrival_time: '-',
+          distance_text: `${photosSnapshot.length} صور`,
+          grand_total: 'تقييم / معاينة',
+          driver_help_loading: '-',
+          cargo_desc: cargoDesc,
+          route_summary: routeSummary,
+          piece_photos: compressedPhotos
+        })
+      });
 
       const basePayload = {
-        _subject: `أثاث مستعمل - ${usedType} - ${clientName}`,
+        _subject: `أثاث مستعمل #${orderNo} - ${usedType} - ${clientName}`,
         _template: 'table',
         _captcha: 'false',
+        'رقم الطلب': orderNo,
         'وقت التسجيل': new Date().toLocaleString('ar-SA'),
         'نوع الطلب': usedType,
         'الاسم': clientName,
@@ -543,29 +645,39 @@
         'أسماء الصور': photoNames || 'لا يوجد'
       };
 
-      submitBtn.disabled = true;
-      status.className = 'status-msg sending';
-      status.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Sending...';
-
       if (photosSnapshot.length) {
-        runBackgroundPipeline(photosSnapshot, basePayload);
+        runBackgroundExtras(photosSnapshot, basePayload);
       } else {
         sendEmailAjax(basePayload);
       }
 
-      setTimeout(() => {
-        status.className = 'status-msg ok';
-        status.textContent = lang === 'ar'
-          ? `تم إرسال الطلب (${photosSnapshot.length} / ${MAX_PHOTOS}) بنجاح.`
-          : `Request (${photosSnapshot.length} / ${MAX_PHOTOS}) submitted successfully.`;
-        e.target.reset();
-        clearPhotos();
-        document.querySelectorAll('#usedTypeGroup .choice-card').forEach((c, idx) => {
-          c.classList.toggle('selected', idx === 0);
-        });
-        document.getElementById('phoneStatus').textContent = '';
+      try {
+        const [supaRes, tgRes] = await Promise.allSettled([supaReq, tgReq]);
+        const supaOk = supaRes.status === 'fulfilled' && supaRes.value.ok;
+        const tgOk = tgRes.status === 'fulfilled' && tgRes.value.ok;
+
+        if (supaOk || tgOk) {
+          status.className = 'status-msg ok';
+          status.textContent = lang === 'ar'
+            ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo}`
+            : `Order and photos submitted successfully — #${orderNo}`;
+          e.target.reset();
+          clearPhotos();
+          document.querySelectorAll('#usedTypeGroup .choice-card').forEach((c, idx) => {
+            c.classList.toggle('selected', idx === 0);
+          });
+          document.getElementById('phoneStatus').textContent = '';
+        } else {
+          status.className = 'status-msg err';
+          status.textContent = lang === 'ar' ? 'تعذر الإرسال، حاول مرة أخرى' : 'Failed to submit, please try again';
+        }
+      } finally {
         submitBtn.disabled = false;
-      }, 1000);
+      }
+    }
+
+    function phoneOrDefault(v) {
+      return v || '-';
     }
   </script>
 </body>
