@@ -14,6 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --navy: #0e1e36;
@@ -233,6 +235,52 @@
     .phone-status.valid { color: var(--ok); }
     .phone-status.invalid { color: var(--danger); }
 
+    .map-wrapper {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .btn-gps {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    #addressMap {
+      width: 100%;
+      height: 290px;
+      border-radius: 10px;
+      border: 1.5px solid var(--navy);
+      z-index: 1;
+    }
+    .map-hint {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .map-coords {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
     .btn-submit {
       width: 100%;
       background: var(--navy);
@@ -350,8 +398,19 @@
           </div>
           <div>
             <label class="field-label" for="clientAddress" data-ar="الحي / العنوان في الرياض" data-en="District / Address in Riyadh">الحي / العنوان في الرياض</label>
-            <input type="text" id="clientAddress" placeholder="مثال: حي العريجاء، الرياض" required />
+            <input type="text" id="clientAddress" placeholder="مثال: حي العريجاء، الرياض أو اختر من الخريطة" required />
           </div>
+        </div>
+
+        <!-- خريطة اختيار العنوان -->
+        <div class="map-wrapper">
+          <div class="map-header">
+            <label class="field-label" style="margin:0;" data-ar="📍 حدد موقعك على الخريطة" data-en="📍 Pick Your Location on Map">📍 حدد موقعك على الخريطة</label>
+            <button type="button" class="btn-gps" onclick="locateUser()" data-ar="تحديد موقعي الحالي" data-en="Use My Location">تحديد موقعي الحالي</button>
+          </div>
+          <div id="addressMap"></div>
+          <div class="map-hint" data-ar="اضغط على الخريطة أو اسحب الدبوس لتحديد عنوان التوصيل والتركيب بدقة." data-en="Click on the map or drag the pin to set your exact delivery location.">اضغط على الخريطة أو اسحب الدبوس لتحديد عنوان التوصيل والتركيب بدقة.</div>
+          <div class="map-coords" id="mapCoordsStatus"></div>
         </div>
 
         <div style="margin-bottom:16px;">
@@ -380,6 +439,10 @@
     const DELIVERY_FEE = 50;
 
     let lang = 'ar';
+    let selectedLat = null;
+    let selectedLng = null;
+    let map = null;
+    let marker = null;
 
     const STORE_ITEMS = [
       // الخدمة الأولى: التغليف
@@ -406,8 +469,8 @@
         group: 'packing',
         nameAr: 'كرتون',
         nameEn: 'Cardboard Box',
-        descAr: 'كرتون متين مناسب لتعبئة أغراض المنزل والمطبخ والأغراض الشخصية.',
-        descEn: 'Strong cardboard box suitable for household and kitchen items.',
+        descAr: 'كرتون مقاس 50 × 40 سم متين مناسب لتعبئة أغراض المنزل والمطبخ والأغراض الشخصية.',
+        descEn: 'Durable 50 × 40 cm cardboard box suitable for household and kitchen items.',
         price: 10
       },
       {
@@ -478,6 +541,69 @@
       dateEl.min = today;
       dateEl.value = today;
     })();
+
+    function initMap() {
+      const riyadhCenter = [24.6333, 46.7167];
+      map = L.map('addressMap').setView(riyadhCenter, 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+
+      marker = L.marker(riyadhCenter, { draggable: true }).addTo(map);
+
+      marker.on('dragend', () => {
+        const pos = marker.getLatLng();
+        updateSelectedLocation(pos.lat, pos.lng);
+      });
+
+      map.on('click', (e) => {
+        marker.setLatLng(e.latlng);
+        updateSelectedLocation(e.latlng.lat, e.latlng.lng);
+      });
+
+      setTimeout(() => map.invalidateSize(), 300);
+    }
+
+    async function updateSelectedLocation(lat, lng) {
+      selectedLat = Number(lat.toFixed(6));
+      selectedLng = Number(lng.toFixed(6));
+      const coordsEl = document.getElementById('mapCoordsStatus');
+      coordsEl.textContent = lang === 'ar'
+        ? `✓ تم تحديد الموقع: ${selectedLat}, ${selectedLng}`
+        : `✓ Location selected: ${selectedLat}, ${selectedLng}`;
+
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${selectedLat}&lon=${selectedLng}&accept-language=${lang}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.display_name) {
+            document.getElementById('clientAddress').value = data.display_name;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function locateUser() {
+      const coordsEl = document.getElementById('mapCoordsStatus');
+      if (!navigator.geolocation) {
+        coordsEl.textContent = lang === 'ar' ? 'المتصفح لا يدعم تحديد الموقع.' : 'Geolocation is not supported.';
+        return;
+      }
+      coordsEl.textContent = lang === 'ar' ? 'جاري تحديد موقعك...' : 'Locating...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          map.setView([lat, lng], 15);
+          marker.setLatLng([lat, lng]);
+          updateSelectedLocation(lat, lng);
+        },
+        () => {
+          coordsEl.textContent = lang === 'ar' ? 'تعذر تحديد الموقع تلقائياً، اختره بالضغط على الخريطة.' : 'Unable to locate automatically, click on the map instead.';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
 
     function getNextOrderNumber() {
       const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '99', 10);
@@ -551,6 +677,11 @@
       renderItems();
       calculateTotals();
       validateSaudiPhone();
+      if (selectedLat !== null && selectedLng !== null) {
+        document.getElementById('mapCoordsStatus').textContent = lang === 'ar'
+          ? `✓ تم تحديد الموقع: ${selectedLat}, ${selectedLng}`
+          : `✓ Location selected: ${selectedLat}, ${selectedLng}`;
+      }
     }
 
     function normalizeSaudiPhone(raw) {
@@ -601,12 +732,16 @@
       const notes = document.getElementById('orderNotes').value.trim();
       const orderNo = Number(getNextOrderNumber());
 
+      const mapsLink = (selectedLat !== null && selectedLng !== null)
+        ? `https://maps.google.com/?q=${selectedLat},${selectedLng}`
+        : '';
+
       const selectedLines = STORE_ITEMS
         .filter(item => counts[item.id] > 0)
         .map(item => `${item.nameAr} × ${counts[item.id]} (${counts[item.id] * item.price} ريال)`);
 
       const cargoDesc = selectedLines.join(' | ') + (notes ? ` | ملاحظات: ${notes}` : '');
-      const routeSummary = `العنوان: ${address} | التوصيل: ${delivery} ريال`;
+      const routeSummary = `العنوان: ${address}${mapsLink ? ' | الخريطة: ' + mapsLink : ''} | التوصيل: ${delivery} ريال`;
 
       const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
         method: 'POST',
@@ -643,7 +778,7 @@
           client_phone: phone,
           pickup_date: pickupDate,
           arrival_time: '-',
-          distance_text: address,
+          distance_text: mapsLink ? `${address}\n${mapsLink}` : address,
           grand_total: `${grandTotal} ريال (يشمل 50 ريال توصيل)`,
           driver_help_loading: '-',
           cargo_desc: cargoDesc,
@@ -671,6 +806,9 @@
           renderItems();
           calculateTotals();
           document.getElementById('phoneStatus').textContent = '';
+          document.getElementById('mapCoordsStatus').textContent = '';
+          selectedLat = null;
+          selectedLng = null;
         } else {
           st.className = 'status-msg err';
           st.textContent = lang === 'ar' ? 'تعذر الإرسال، حاول مرة أخرى' : 'Failed to submit, please try again';
@@ -683,6 +821,7 @@
 
     renderItems();
     calculateTotals();
+    window.addEventListener('load', initMap);
   </script>
 </body>
 </html>
