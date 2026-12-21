@@ -25,14 +25,13 @@
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
-      --ok: #15803d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.8;
       padding-bottom: 70px;
     }
     .utility-bar { background: var(--navy-dark); color: #e2e8f0; font-size: 13px; padding: 6px 16px; }
@@ -74,54 +73,49 @@
     .nav-links a:hover, .nav-links a.active { color: #b48224; }
 
     .hero {
-      background: linear-gradient(90deg, rgba(10,22,42,0.95) 0%, rgba(14,30,54,0.88) 100%);
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
       color: var(--white);
       padding: 40px 16px;
+      border-bottom: 4px solid var(--gold);
     }
     .hero-inner { max-width: 1040px; margin: 0 auto; }
-    .hero h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 900; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(26px, 4.2vw, 38px); font-weight: 900; margin-bottom: 6px; }
     .hero p { color: #cbd5e1; font-size: 14px; font-weight: 700; }
 
-    .section-wrap { max-width: 1040px; margin: 28px auto; padding: 0 16px; display: grid; gap: 20px; }
+    .section-wrap { max-width: 1040px; margin: 28px auto; padding: 0 16px; }
     .card-box {
       background: var(--white);
       border-radius: 16px;
-      padding: 26px;
+      padding: 30px 26px;
       box-shadow: 0 12px 30px rgba(14,30,54,0.08);
       border-top: 4px solid var(--navy);
     }
-    h2 { color: var(--navy); font-size: 20px; font-weight: 900; margin: 18px 0 8px; }
-    h2:first-child { margin-top: 0; }
-    p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-    ul { padding-inline-start: 22px; margin-bottom: 12px; color: var(--muted); font-size: 14px; }
-    li { margin-bottom: 6px; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 14px; }
-    label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
-    input, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      background: #f8fafc;
-    }
-    textarea { min-height: 85px; resize: vertical; }
-    .btn-submit {
-      width: 100%;
-      background: var(--navy);
-      color: var(--gold-bright);
-      border: 2px solid var(--gold);
-      border-radius: 10px;
-      padding: 14px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 16px;
+    .policy-block { margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+    .policy-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .policy-block h2 {
+      font-size: 19px;
       font-weight: 900;
-      cursor: pointer;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .status-msg { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; font-weight: 800; text-align: center; }
-    .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .policy-block p { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+    .policy-block ul { padding-inline-start: 22px; color: var(--muted); font-size: 15px; font-weight: 600; }
+    .policy-block li { margin-bottom: 6px; }
+
+    .contact-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .contact-box a { color: #b48224; text-decoration: none; }
 
     footer { max-width: 1040px; margin: 24px auto 0; padding: 16px; text-align: center; font-size: 13px; color: var(--muted); font-weight: 700; }
     footer a { color: var(--navy); text-decoration: none; margin: 0 8px; }
@@ -148,7 +142,6 @@
         <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
         <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
-        <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
         <a href="privacy.html" class="active" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
       </nav>
     </div>
@@ -157,70 +150,81 @@
   <section class="hero">
     <div class="hero-inner">
       <h1 data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</h1>
-      <p data-ar="آخر تحديث: ديسمبر 2026 — تحترم فدي للنقليات خصوصية بياناتك وتستخدمها لتنفيذ طلبات النقل والشحن فقط." data-en="Last updated: December 2026 — Fadi Transport respects your privacy and uses your data solely to fulfill shipping and moving requests.">آخر تحديث: ديسمبر 2026 — تحترم فدي للنقليات خصوصية بياناتك وتستخدمها لتنفيذ طلبات النقل والشحن فقط.</p>
+      <p data-ar="آخر تحديث: ديسمبر 2026 | فدي للنقليات (FADI TRANSPORT)" data-en="Last Updated: December 2026 | FADI TRANSPORT">آخر تحديث: ديسمبر 2026 | فدي للنقليات (FADI TRANSPORT)</p>
     </div>
   </section>
 
-  <main class="section-wrap">
-    <section class="card-box">
-      <h2 data-ar="1. البيانات التي نجمعها" data-en="1. Data We Collect">1. البيانات التي نجمعها</h2>
-      <ul>
-        <li data-ar="بيانات التواصل الأساسية: الاسم ورقم الجوال السعودي المدخل في نماذج الطلبات." data-en="Basic contact data: name and Saudi mobile number entered in request forms.">بيانات التواصل الأساسية: الاسم ورقم الجوال السعودي المدخل في نماذج الطلبات.</li>
-        <li data-ar="بيانات الرحلة والشحن: مواقع التحميل والتنزيل، المدن والدول، نوع الشحن، ووصف الحمولة." data-en="Trip and shipment data: pickup/drop-off locations, cities and countries, shipping mode, and cargo description.">بيانات الرحلة والشحن: مواقع التحميل والتنزيل، المدن والدول، نوع الشحن، ووصف الحمولة.</li>
-        <li data-ar="بيانات الأثاث المستعمل: نوع الطلب (بيع أو تخلص) وملخص الصور المرفوعة (حتى 24 صورة)." data-en="Used furniture data: request type (sale or disposal) and summary of uploaded photos (up to 24).">بيانات الأثاث المستعمل: نوع الطلب (بيع أو تخلص) وملخص الصور المرفوعة (حتى 24 صورة).</li>
-      </ul>
+  <section class="section-wrap">
+    <div class="card-box">
 
-      <h2 data-ar="2. كيف نستخدم البيانات" data-en="2. How We Use Your Data">2. كيف نستخدم البيانات</h2>
-      <ul>
-        <li data-ar="حساب المسافات والتسعير (بما في ذلك حساب الانطلاق من المستودع للونيت فقط عند تفعيله)." data-en="Calculating distances and pricing (including warehouse dispatch for pickup trucks only when enabled).">حساب المسافات والتسعير (بما في ذلك حساب الانطلاق من المستودع للونيت فقط عند تفعيله).</li>
-        <li data-ar="تنسيق المواعيد والتواصل لتأكيد الحجوزات أو عروض أسعار الشحن الدولي." data-en="Coordinating schedules and confirming bookings or international shipping quotes.">تنسيق المواعيد والتواصل لتأكيد الحجوزات أو عروض أسعار الشحن الدولي.</li>
-        <li data-ar="تحسين جودة الموقع وقياس التحويلات الإعلانية عبر Google Tag Manager." data-en="Improving site quality and measuring ad conversions via Google Tag Manager.">تحسين جودة الموقع وقياس التحويلات الإعلانية عبر Google Tag Manager.</li>
-      </ul>
+      <div class="policy-block">
+        <h2 data-ar="1. مقدمة" data-en="1. Introduction">1. مقدمة</h2>
+        <p data-ar="نلتزم في فدي للنقليات بحماية خصوصية بياناتك الشخصية واستخدامها فقط لتنفيذ خدمات النقل، الشحن بالقطعة، الشحن الدولي، عرض الأثاث المستعمل، وطلبات المتجر والتغليف والتركيب داخل المملكة العربية السعودية." data-en="At Fadi Transport, we are committed to protecting your personal data and using it strictly to fulfill moving, piece shipping, international shipping, used furniture listings, and store/packing/installation orders in Saudi Arabia.">
+          نلتزم في فدي للنقليات بحماية خصوصية بياناتك الشخصية واستخدامها فقط لتنفيذ خدمات النقل، الشحن بالقطعة، الشحن الدولي، عرض الأثاث المستعمل، وطلبات المتجر والتغليف والتركيب داخل المملكة العربية السعودية.
+        </p>
+      </div>
 
-      <h2 data-ar="3. التخزين والمشاركة" data-en="3. Storage & Sharing">3. التخزين والمشاركة</h2>
-      <p data-ar="يتم حفظ سجلات الطلبات في قاعدة بيانات Supabase وإرسال إشعارات الطلبات إلى البريد الإداري المعتمد لدى فدي للنقليات، ولا يتم بيع بياناتك لأطراف ثالثة لأغراض دعائية خارج نطاق الخدمة." data-en="Order records are stored in Supabase and notifications are sent to Fadi Transport's designated inbox; your data is never sold to third parties for unrelated advertising.">يتم حفظ سجلات الطلبات في قاعدة بيانات Supabase وإرسال إشعارات الطلبات إلى البريد الإداري المعتمد لدى فدي للنقليات، ولا يتم بيع بياناتك لأطراف ثالثة لأغراض دعائية خارج نطاق الخدمة.</p>
+      <div class="policy-block">
+        <h2 data-ar="2. البيانات التي نجمعها" data-en="2. Information We Collect">2. البيانات التي نجمعها</h2>
+        <p data-ar="عند تقديم طلب عبر موقعنا، قد نجمع المعلومات التالية:" data-en="When you submit a request through our website, we may collect:">عند تقديم طلب عبر موقعنا، قد نجمع المعلومات التالية:</p>
+        <ul>
+          <li data-ar="الاسم الكامل ورقم الجوال السعودي للتواصل وتأكيد الموعد." data-en="Full name and Saudi mobile number to contact you and confirm scheduling.">الاسم الكامل ورقم الجوال السعودي للتواصل وتأكيد الموعد.</li>
+          <li data-ar="تفاصيل الموقع أو الإحداثيات الجغرافية التي تحددها على الخريطة لغرض الاستلام أو التوصيل والتركيب." data-en="Address details or geographic coordinates you select on the map for pickup, delivery, or installation.">تفاصيل الموقع أو الإحداثيات الجغرافية التي تحددها على الخريطة لغرض الاستلام أو التوصيل والتركيب.</li>
+          <li data-ar="وصف الشحنة أو الأثاث أو الخدمات والمنتجات المطلوبة من المتجر." data-en="Descriptions of cargo, furniture, or services and items ordered from the store.">وصف الشحنة أو الأثاث أو الخدمات والمنتجات المطلوبة من المتجر.</li>
+          <li data-ar="الصور التي ترفعها طوعياً لخدمة الشحن بالقطعة أو الأثاث المستعمل بغرض التسعير والمعاينة." data-en="Photos you voluntarily upload for piece shipping or used furniture for quoting and evaluation.">الصور التي ترفعها طوعياً لخدمة الشحن بالقطعة أو الأثاث المستعمل بغرض التسعير والمعاينة.</li>
+        </ul>
+      </div>
 
-      <h2 data-ar="4. حقوقك وطلبات الحذف" data-en="4. Your Rights & Deletion Requests">4. حقوقك وطلبات الحذف</h2>
-      <p data-ar="يمكنك طلب مراجعة أو تعديل أو حذف بيانات طلبك في أي وقت عبر النموذج أدناه." data-en="You may request to review, update, or delete your request data at any time using the form below.">يمكنك طلب مراجعة أو تعديل أو حذف بيانات طلبك في أي وقت عبر النموذج أدناه.</p>
-    </section>
+      <div class="policy-block">
+        <h2 data-ar="3. كيف نستخدم بياناتك" data-en="3. How We Use Your Data">3. كيف نستخدم بياناتك</h2>
+        <ul>
+          <li data-ar="تنفيذ طلبات النقل والتوصيل والتغليف والتركيب والتواصل معك حول حالة الطلب." data-en="Fulfilling transport, delivery, packing, and installation orders and updating you on status.">تنفيذ طلبات النقل والتوصيل والتغليف والتركيب والتواصل معك حول حالة الطلب.</li>
+          <li data-ar="إعداد عروض الأسعار لخدمات الشحن الدولي أو الشحن بالقطعة." data-en="Preparing quotes for international shipping and door-to-door piece shipping.">إعداد عروض الأسعار لخدمات الشحن الدولي أو الشحن بالقطعة.</li>
+          <li data-ar="تحسين تجربة الموقع وقياس أداء الحملات الإعلانية عبر أدوات التحليل المعتمدة." data-en="Improving website experience and measuring ad campaign performance using analytics tools.">تحسين تجربة الموقع وقياس أداء الحملات الإعلانية عبر أدوات التحليل المعتمدة.</li>
+        </ul>
+      </div>
 
-    <section class="card-box">
-      <h2 data-ar="طلب استفسار أو حذف بيانات" data-en="Privacy Inquiry or Data Deletion Request">طلب استفسار أو حذف بيانات</h2>
-      <form id="privacyForm" onsubmit="submitPrivacyRequest(event)">
-        <div class="grid-2">
-          <div>
-            <label for="pName" data-ar="الاسم" data-en="Name">الاسم</label>
-            <input type="text" id="pName" required />
-          </div>
-          <div>
-            <label for="pPhone" data-ar="الجوال" data-en="Mobile">الجوال</label>
-            <input type="tel" id="pPhone" placeholder="05XXXXXXXX" required />
-          </div>
+      <div class="policy-block">
+        <h2 data-ar="4. مشاركة البيانات وحمايتها" data-en="4. Data Sharing & Security">4. مشاركة البيانات وحمايتها</h2>
+        <p data-ar="نحن لا نبيع بياناتك الشخصية أو نؤجرها لأي طرف ثالث. قد نشارك الحد الأدنى اللازم من البيانات فقط لتنفيذ خدمتك (مثل مشاركة العنوان ورقم التواصل مع السائق أو الفني المختص، أو مشاركة صور الأثاث المستعمل مع معارض وتجار الأثاث المستعمل عند طلبك ذلك)." data-en="We do not sell or rent your personal data to third parties. We only share the minimum necessary details to execute your service (such as sharing your address and phone with the assigned driver or technician, or sharing used furniture photos with dealers upon your request).">
+          نحن لا نبيع بياناتك الشخصية أو نؤجرها لأي طرف ثالث. قد نشارك الحد الأدنى اللازم من البيانات فقط لتنفيذ خدمتك (مثل مشاركة العنوان ورقم التواصل مع السائق أو الفني المختص، أو مشاركة صور الأثاث المستعمل مع معارض وتجار الأثاث المستعمل عند طلبك ذلك).
+        </p>
+        <p data-ar="يتم حفظ بيانات الطلبات عبر مزودي استضافة وقواعد بيانات آمنة، وتُستخدم فقط لأغراض إدارة الطلبات وخدمة العملاء." data-en="Order data is stored using secure hosting and database providers strictly for order management and customer service.">
+          يتم حفظ بيانات الطلبات عبر مزودي استضافة وقواعد بيانات آمنة، وتُستخدم فقط لأغراض إدارة الطلبات وخدمة العملاء.
+        </p>
+      </div>
+
+      <div class="policy-block">
+        <h2 data-ar="5. ملفات تعريف الارتباط والإعلانات (Cookies)" data-en="5. Cookies & Advertising">5. ملفات تعريف الارتباط والإعلانات (Cookies)</h2>
+        <p data-ar="قد يستخدم الموقع ملفات تعريف الارتباط وتقنيات التتبع الخاصة بـ Google Tag Manager / Google Ads لقياس التحويلات وتحسين جودة الإعلانات. يمكنك تعطيل ملفات تعريف الارتباط من إعدادات متصفحك في أي وقت." data-en="This site may use cookies and tracking technologies via Google Tag Manager / Google Ads to measure conversions and improve ad relevance. You can disable cookies in your browser settings at any time.">
+          قد يستخدم الموقع ملفات تعريف الارتباط وتقنيات التتبع الخاصة بـ Google Tag Manager / Google Ads لقياس التحويلات وتحسين جودة الإعلانات. يمكنك تعطيل ملفات تعريف الارتباط من إعدادات متصفحك في أي وقت.
+        </p>
+      </div>
+
+      <div class="policy-block">
+        <h2 data-ar="6. حقوقك والتواصل معنا" data-en="6. Your Rights & Contact Us">6. حقوقك والتواصل معنا</h2>
+        <p data-ar="يحق لك طلب الاطلاع على بياناتك المسجلة أو تعديلها أو حذفها في أي وقت عبر التواصل معنا مباشرة:" data-en="You have the right to request access to, correction of, or deletion of your stored data at any time by contacting us directly:">
+          يحق لك طلب الاطلاع على بياناتك المسجلة أو تعديلها أو حذفها في أي وقت عبر التواصل معنا مباشرة:
+        </p>
+        <div class="contact-box">
+          <div data-ar="فدي للنقليات — الرياض، المملكة العربية السعودية" data-en="Fadi Transport — Riyadh, Saudi Arabia">فدي للنقليات — الرياض، المملكة العربية السعودية</div>
+          <div>📞 <a href="tel:0530395663">0530395663</a></div>
         </div>
-        <div style="margin-bottom:14px;">
-          <label for="pMsg" data-ar="التفاصيل" data-en="Details">التفاصيل</label>
-          <textarea id="pMsg" required></textarea>
-        </div>
-        <button type="submit" class="btn-submit" data-ar="إرسال طلب الخصوصية" data-en="Submit Privacy Request">إرسال طلب الخصوصية</button>
-        <div id="pStatus" class="status-msg"></div>
-      </form>
-    </section>
-  </main>
+      </div>
+
+    </div>
+  </section>
 
   <footer>
     <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a> |
     <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
     <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
-    <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
+    <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
   </footer>
 
   <script>
-    const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_GZ1mgzvxyw9AgpDYRlhTrQ_ahe-OtxS';
-    const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
     let lang = 'ar';
-
     function toggleLang() {
       lang = lang === 'ar' ? 'en' : 'ar';
       document.documentElement.lang = lang;
@@ -229,51 +233,6 @@
       document.querySelectorAll('[data-ar]').forEach(el => {
         el.textContent = el.getAttribute('data-' + lang);
       });
-    }
-
-    function submitPrivacyRequest(e) {
-      e.preventDefault();
-      const name = document.getElementById('pName').value.trim();
-      const phone = document.getElementById('pPhone').value.trim();
-      const msg = document.getElementById('pMsg').value.trim();
-
-      fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify({
-          kind: 'privacy_request',
-          vehicle_name: 'سياسة الخصوصية',
-          client_name: name,
-          client_phone: phone,
-          cargo_desc: msg,
-          grand_total: 'طلب خصوصية'
-        }),
-        keepalive: true
-      }).catch(() => {});
-
-      fetch(EMAIL_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: `طلب خصوصية - ${name}`,
-          _template: 'table',
-          _captcha: 'false',
-          'الاسم': name,
-          'الجوال': phone,
-          'التفاصيل': msg
-        }),
-        keepalive: true
-      }).catch(() => {});
-
-      const st = document.getElementById('pStatus');
-      st.className = 'status-msg ok';
-      st.textContent = lang === 'ar' ? 'تم استلام طلبك بنجاح.' : 'Your request has been received.';
-      e.target.reset();
     }
   </script>
 </body>
