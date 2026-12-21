@@ -98,7 +98,7 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; }
     label.field-label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
-    input[type="text"], input[type="tel"], textarea {
+    input[type="text"], input[type="tel"], select, textarea {
       width: 100%;
       padding: 11px 13px;
       border: 1.5px solid var(--border);
@@ -106,44 +106,9 @@
       font-family: 'Cairo', sans-serif;
       font-size: 14px;
       background: #f8fafc;
+      color: var(--navy);
     }
     textarea { min-height: 95px; resize: vertical; }
-
-    .group-box {
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .group-title { font-size: 14px; font-weight: 900; color: var(--navy); margin-bottom: 10px; }
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-    }
-    .choice-card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 10px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: var(--white);
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .choice-card input { position: absolute; opacity: 0; pointer-events: none; }
-    .choice-card.selected {
-      background: var(--navy);
-      color: var(--gold-bright);
-      border-color: var(--gold);
-    }
 
     .phone-status { margin-top: 5px; font-size: 12px; font-weight: 800; min-height: 18px; }
     .phone-status.valid { color: var(--ok); }
@@ -191,7 +156,6 @@
         <a href="international.html" class="active" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
         <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
-        <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
         <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
       </nav>
     </div>
@@ -232,24 +196,25 @@
           </div>
         </div>
 
-        <div class="group-box">
-          <div class="group-title" data-ar="نوع الشحن" data-en="Shipping Mode">نوع الشحن</div>
-          <div class="choice-grid" id="shippingModeGroup">
-            <label class="choice-card selected"><input type="radio" name="shippingMode" value="بحري" checked /><span>⚓ <span data-ar="بحري" data-en="Sea">بحري</span></span></label>
-            <label class="choice-card"><input type="radio" name="shippingMode" value="بري" /><span>🚛 <span data-ar="بري" data-en="Land">بري</span></span></label>
-            <label class="choice-card"><input type="radio" name="shippingMode" value="جوي" /><span>✈️ <span data-ar="جوي" data-en="Air">جوي</span></span></label>
-            <label class="choice-card"><input type="radio" name="shippingMode" value="رورو" /><span>🛳️ <span data-ar="رورو" data-en="RoRo">رورو</span></span></label>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="shippingMode" data-ar="نوع الشحن" data-en="Shipping Mode">نوع الشحن</label>
+            <select id="shippingMode" required>
+              <option value="بحري" data-ar="⚓ بحري" data-en="⚓ Sea">⚓ بحري</option>
+              <option value="بري" data-ar="🚛 بري" data-en="🚛 Land">🚛 بري</option>
+              <option value="جوي" data-ar="✈️ جوي" data-en="✈️ Air">✈️ جوي</option>
+              <option value="رورو" data-ar="🛳️ رورو" data-en="🛳️ RoRo">🛳️ رورو</option>
+            </select>
           </div>
-        </div>
-
-        <div class="group-box">
-          <div class="group-title" data-ar="نوع الشحنة" data-en="Cargo Type">نوع الشحنة</div>
-          <div class="choice-grid" id="cargoTypeGroup">
-            <label class="choice-card selected"><input type="radio" name="cargoType" value="يخت" checked /><span>🛥️ <span data-ar="يخت" data-en="Yacht">يخت</span></span></label>
-            <label class="choice-card"><input type="radio" name="cargoType" value="سيارة" /><span>🚗 <span data-ar="سيارة" data-en="Car">سيارة</span></span></label>
-            <label class="choice-card"><input type="radio" name="cargoType" value="أثاث بيت" /><span>🛋️ <span data-ar="أثاث بيت" data-en="Home Furniture">أثاث بيت</span></span></label>
-            <label class="choice-card"><input type="radio" name="cargoType" value="بضاعة" /><span>📦 <span data-ar="بضاعة" data-en="Cargo">بضاعة</span></span></label>
-            <label class="choice-card"><input type="radio" name="cargoType" value="طرود" /><span>✉️ <span data-ar="طرود" data-en="Parcels">طرود</span></span></label>
+          <div>
+            <label class="field-label" for="cargoType" data-ar="نوع الشحنة" data-en="Cargo Type">نوع الشحنة</label>
+            <select id="cargoType" required>
+              <option value="يخت" data-ar="🛥️ يخت" data-en="🛥️ Yacht">🛥️ يخت</option>
+              <option value="سيارة" data-ar="🚗 سيارة" data-en="🚗 Car">🚗 سيارة</option>
+              <option value="أثاث بيت" data-ar="🛋️ أثاث بيت" data-en="🛋️ Home Furniture">🛋️ أثاث بيت</option>
+              <option value="بضاعة" data-ar="📦 بضاعة" data-en="📦 Cargo">📦 بضاعة</option>
+              <option value="طرود" data-ar="✉️ طرود" data-en="✉️ Parcels">✉️ طرود</option>
+            </select>
           </div>
         </div>
 
@@ -280,16 +245,24 @@
     <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a> |
     <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
-    <a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a> |
     <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
   </footer>
 
   <script>
-    const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_GZ1mgzvxyw9AgpDYRlhTrQ_ahe-OtxS';
+    const SUPABASE_URL = 'https://bfokawjbcitqurhidqyb.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
+    const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
     const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/soord2002@gmail.com';
+    const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
 
     let lang = 'ar';
+
+    function getNextOrderNumber() {
+      const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '99', 10);
+      const next = Number.isFinite(saved) && saved >= 99 ? saved + 1 : 100;
+      localStorage.setItem(ORDER_SEQ_KEY, String(next));
+      return next;
+    }
 
     function toggleLang() {
       lang = lang === 'ar' ? 'en' : 'ar';
@@ -301,20 +274,6 @@
       });
       validateSaudiPhone();
     }
-
-    function bindChoiceCards(groupId) {
-      const group = document.getElementById(groupId);
-      group.querySelectorAll('.choice-card').forEach(card => {
-        card.addEventListener('click', () => {
-          group.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
-          card.classList.add('selected');
-          const radio = card.querySelector('input[type="radio"]');
-          if (radio) radio.checked = true;
-        });
-      });
-    }
-    bindChoiceCards('shippingModeGroup');
-    bindChoiceCards('cargoTypeGroup');
 
     function normalizeSaudiPhone(raw) {
       const digits = (raw || '').replace(/\D/g, '');
@@ -334,40 +293,18 @@
       return !!norm;
     }
 
-    function saveToSupabaseFast(row) {
-      try {
-        fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': SUPABASE_KEY,
-            'Authorization': 'Bearer ' + SUPABASE_KEY,
-            'Prefer': 'return=minimal'
-          },
-          body: JSON.stringify(row),
-          keepalive: true
-        }).catch(() => {});
-      } catch (e) {}
+    function fetchWithTimeout(url, options, timeoutMs = 20000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal, keepalive: false })
+        .finally(() => clearTimeout(timer));
     }
 
-    function fireEmailFast(payload) {
-      const bodyStr = JSON.stringify(payload);
-      try {
-        fetch(EMAIL_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: bodyStr,
-          keepalive: true
-        }).catch(() => {});
-      } catch (e) {
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(EMAIL_ENDPOINT, new Blob([bodyStr], { type: 'application/json' }));
-        }
-      }
-    }
-
-    function submitIntlQuote(e) {
+    async function submitIntlQuote(e) {
       e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('statusMsg');
+
       if (!validateSaudiPhone()) {
         document.getElementById('clientPhone').focus();
         return;
@@ -377,51 +314,105 @@
       const pickupCity = document.getElementById('pickupCity').value.trim();
       const arrivalCountry = document.getElementById('arrivalCountry').value.trim();
       const arrivalCity = document.getElementById('arrivalCity').value.trim();
-      const shippingMode = document.querySelector('input[name="shippingMode"]:checked')?.value || 'بحري';
-      const cargoType = document.querySelector('input[name="cargoType"]:checked')?.value || 'بضاعة';
+      const shippingMode = document.getElementById('shippingMode').value;
+      const cargoType = document.getElementById('cargoType').value;
       const extraDetails = document.getElementById('extraDetails').value.trim();
       const clientName = document.getElementById('clientName').value.trim();
       const clientPhone = normalizeSaudiPhone(document.getElementById('clientPhone').value.trim());
+      const orderNo = Number(getNextOrderNumber());
 
       const routeSummary = `الاستلام: ${pickupCountry} - ${pickupCity} | الوصول: ${arrivalCountry} - ${arrivalCity}`;
+      const cargoDesc = `نوع الشحنة: ${cargoType} | ${extraDetails || 'بدون تفاصيل إضافية'}`;
 
-      saveToSupabaseFast({
-        kind: 'international_quote',
-        vehicle_name: `شحن دولي (${shippingMode})`,
-        client_name: clientName,
-        client_phone: clientPhone,
-        distance_text: `${pickupCity} → ${arrivalCity}`,
-        cargo_desc: `نوع الشحنة: ${cargoType} | ${extraDetails || 'بدون تفاصيل إضافية'}`,
-        grand_total: 'عرض سعر',
-        chat_message: routeSummary
+      const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          order_number: orderNo,
+          kind: 'international_quote',
+          vehicle_name: `شحن دولي (${shippingMode})`,
+          client_name: clientName,
+          client_phone: clientPhone,
+          distance_text: `${pickupCity} → ${arrivalCity}`,
+          cargo_desc: cargoDesc,
+          grand_total: 'عرض سعر',
+          chat_message: `#${orderNo} | ${routeSummary}`
+        })
       });
 
-      fireEmailFast({
-        _subject: `طلب عرض سعر شحن دولي - ${clientName} (${shippingMode} / ${cargoType})`,
-        _template: 'table',
-        _captcha: 'false',
-        'وقت التسجيل': new Date().toLocaleString('ar-SA'),
-        'دولة الاستلام': pickupCountry,
-        'مدينة الاستلام': pickupCity,
-        'دولة الوصول': arrivalCountry,
-        'مدينة الوصول': arrivalCity,
-        'نوع الشحن': shippingMode,
-        'نوع الشحنة': cargoType,
-        'تفاصيل إضافية': extraDetails || 'لا يوجد',
-        'الاسم': clientName,
-        'الجوال': clientPhone
+      const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          order_number: orderNo,
+          vehicle_name: `شحن دولي (${shippingMode})`,
+          client_name: clientName,
+          client_phone: clientPhone,
+          pickup_date: new Date().toISOString().slice(0, 10),
+          arrival_time: '-',
+          distance_text: `${pickupCity} → ${arrivalCity}`,
+          grand_total: 'عرض سعر',
+          driver_help_loading: '-',
+          cargo_desc: cargoDesc,
+          route_summary: routeSummary,
+          piece_photos: []
+        })
       });
 
-      const status = document.getElementById('statusMsg');
-      status.className = 'status-msg ok';
-      status.textContent = lang === 'ar'
-        ? 'تم إرسال طلب عرض السعر بنجاح، وسيتم التواصل معك قريباً.'
-        : 'Your shipping quote request has been sent successfully.';
-      e.target.reset();
-      document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
-      document.querySelector('#shippingModeGroup .choice-card').classList.add('selected');
-      document.querySelector('#cargoTypeGroup .choice-card').classList.add('selected');
-      document.getElementById('phoneStatus').textContent = '';
+      fetchWithTimeout(EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `طلب عرض سعر شحن دولي #${orderNo} - ${clientName} (${shippingMode} / ${cargoType})`,
+          _template: 'table',
+          _captcha: 'false',
+          'رقم الطلب': orderNo,
+          'وقت التسجيل': new Date().toLocaleString('ar-SA'),
+          'دولة الاستلام': pickupCountry,
+          'مدينة الاستلام': pickupCity,
+          'دولة الوصول': arrivalCountry,
+          'مدينة الوصول': arrivalCity,
+          'نوع الشحن': shippingMode,
+          'نوع الشحنة': cargoType,
+          'تفاصيل إضافية': extraDetails || 'لا يوجد',
+          'الاسم': clientName,
+          'الجوال': clientPhone
+        })
+      }, 10000).catch(() => {});
+
+      const origBtnText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
+
+      try {
+        const [supaRes, tgRes] = await Promise.allSettled([supaReq, tgReq]);
+        const supaOk = supaRes.status === 'fulfilled' && supaRes.value.ok;
+        const tgOk = tgRes.status === 'fulfilled' && tgRes.value.ok;
+
+        if (supaOk || tgOk) {
+          status.className = 'status-msg ok';
+          status.textContent = lang === 'ar'
+            ? `تم إرسال طلب عرض السعر بنجاح — رقم الطلب #${orderNo}`
+            : `Your shipping quote request has been sent successfully — #${orderNo}`;
+          e.target.reset();
+          document.getElementById('phoneStatus').textContent = '';
+        } else {
+          status.className = 'status-msg err';
+          status.textContent = lang === 'ar' ? 'تعذر الإرسال، حاول مرة أخرى' : 'Failed to submit, please try again';
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origBtnText;
+      }
     }
   </script>
 </body>
