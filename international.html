@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=AW-17608324927"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17608324927"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -156,6 +156,8 @@
         <a href="international.html" class="active" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
         <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
+        <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a>
+        <a href="manchar.html" data-ar="حلول المنزل" data-en="Home Solutions">حلول المنزل</a>
         <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
       </nav>
     </div>
@@ -245,6 +247,8 @@
     <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a> |
     <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
+    <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a> |
+    <a href="manchar.html" data-ar="حلول المنزل" data-en="Home Solutions">حلول المنزل</a> |
     <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
   </footer>
 
@@ -398,6 +402,13 @@
         const supaOk = supaRes.status === 'fulfilled' && supaRes.value.ok;
         const tgOk = tgRes.status === 'fulfilled' && tgRes.value.ok;
 
+        const supaErr = (!supaOk && supaRes.status === 'fulfilled')
+          ? `DB ${supaRes.value.status}`
+          : (!supaOk ? 'DB Network' : '');
+        const tgErr = (!tgOk && tgRes.status === 'fulfilled')
+          ? `TG ${tgRes.value.status}`
+          : (!tgOk ? 'TG Network' : '');
+
         if (supaOk || tgOk) {
           status.className = 'status-msg ok';
           status.textContent = lang === 'ar'
@@ -407,7 +418,9 @@
           document.getElementById('phoneStatus').textContent = '';
         } else {
           status.className = 'status-msg err';
-          status.textContent = lang === 'ar' ? 'تعذر الإرسال، حاول مرة أخرى' : 'Failed to submit, please try again';
+          status.textContent = lang === 'ar'
+            ? `تعذر الإرسال (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
+            : `Failed to submit (${[supaErr, tgErr].filter(Boolean).join(' | ')})`;
         }
       } finally {
         btn.disabled = false;
