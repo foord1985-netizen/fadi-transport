@@ -44,7 +44,7 @@
     .sec-title { font-size:22px; font-weight:900; color:var(--navy); margin-bottom:4px; }
     .sec-sub { color:var(--muted); font-size:14px; margin-bottom:14px; }
     .notice-box { background:#fffbeb; border:1.5px solid #fcd34d; color:#92400e; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:800; margin-bottom:18px; }
-    .driver-dist-banner { background:#eff6ff; border:1.5px solid #93c5fd; color:#1e3a8a; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:900; margin-bottom:14px; text-align:center; }
+    .driver-dist-banner { background:#eff6ff; border:1.5px solid #93c5fd; color:#1e3a8a; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:900; margin-top:10px; margin-bottom:14px; text-align:center; }
     .vehicle-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:18px; }
     .veh-btn { border:2px solid var(--border); background:#f8fafc; color:var(--navy); border-radius:12px; padding:14px 12px; font-family:'Cairo',sans-serif; font-size:15px; font-weight:900; cursor:pointer; text-align:center; }
     .veh-btn small { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-top:3px; }
@@ -63,7 +63,7 @@
     .map-btn.active-pick { background:var(--navy); color:var(--gold-bright); border-color:var(--navy); }
     .map-btn.reset-btn { background:#fef2f2; color:var(--danger); border-color:#fecaca; flex:0.7; }
     #map { width:100%; height:310px; border-radius:12px; border:2px solid var(--border); margin-bottom:10px; z-index:1; background:#e2e8f0; }
-    .coords-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:16px; font-size:13px; font-weight:700; }
+    .coords-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:8px; font-size:13px; font-weight:700; }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
     .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:12px; }
     .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:14px; }
@@ -120,6 +120,8 @@
         <a href="index.html" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
         <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
         <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
+        <a href="waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a>
+        <a href="manchar.html" data-ar="منشر غسيل" data-en="Laundry Rack">منشر غسيل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
         <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
       </nav>
@@ -154,7 +156,6 @@
         <button type="button" class="veh-btn" id="veh-piece" onclick="selectVehicle('piece_shipping')">🚪 <span data-ar="الشحن بالقطعة" data-en="Piece Shipping">الشحن بالقطعة</span><small data-ar="من الباب للباب" data-en="Door to Door">من الباب للباب</small></button>
       </div>
 
-      <div id="driverDistBanner" class="driver-dist-banner">📍 حدد موقع التحميل لمعرفة بُعد السائق عنك بالكيلومتر</div>
       <div id="dynaInfoBox" class="dyna-note"></div>
 
       <div class="map-search-wrap">
@@ -177,19 +178,27 @@
         <div><span data-ar="الاستلام:" data-en="Pickup:">الاستلام:</span> <span id="startText">-</span></div>
         <div><span data-ar="التسليم:" data-en="Drop-off:">التسليم:</span> <span id="endText">-</span></div>
         <div id="distSummaryItem"><span data-ar="مسافة النقل:" data-en="Trip Distance:">مسافة النقل:</span> <span id="distText" style="color:#b48224;">0 كم</span></div>
+        <div id="warehouseDistSummaryItem"><span data-ar="المسافة من المستودع:" data-en="From Warehouse:">المسافة من المستودع:</span> <span id="warehouseDistText" style="color:#1e3a8a;">0 كم</span></div>
       </div>
+
+      <div id="driverDistBanner" class="driver-dist-banner">📍 حدد موقع التحميل لمعرفة بُعد السائق عنك بالكيلومتر</div>
 
       <form id="orderForm" novalidate onsubmit="submitOrder(event)">
         <div class="grid-4" id="topFieldsGrid">
-          <div id="roadDistField"><label data-ar="مسافة الطرق (كم)" data-en="Road Distance (km)">مسافة الطرق (كم)</label><input type="number" id="distanceKm" value="0" readonly /></div>
+          <div id="roadDistField"><label data-ar="مسافة النقل (كم)" data-en="Trip Distance (km)">مسافة النقل (كم)</label><input type="number" id="distanceKm" value="0" readonly /></div>
+          <div id="warehouseDistField"><label data-ar="المسافة من المستودع (كم)" data-en="From Warehouse (km)">المسافة من المستودع (كم)</label><input type="number" id="warehouseKm" value="0" readonly /></div>
           <div><label id="pickupDateLabel" data-ar="يوم التحميل" data-en="Pickup Date">يوم التحميل</label><input type="date" id="pickupDate" required /></div>
           <div><label id="arrivalTimeLabel" data-ar="موعد التحميل (5 ص - 10 م)" data-en="Pickup Time (5 AM - 10 PM)">موعد التحميل (5 ص - 10 م)</label><select id="arrivalTime" required></select></div>
-          <div id="boxesField"><label data-ar="كراتين (5 ريال للكرتونة)" data-en="Boxes (5 SAR each)">كراتين (5 ريال للكرتونة)</label><div class="counter-box"><button type="button" class="counter-btn" onclick="changeBoxes(-1)">−</button><span class="counter-val" id="boxesCountDisplay">0</span><button type="button" class="counter-btn" onclick="changeBoxes(1)">+</button></div></div>
         </div>
 
         <div class="grid-2">
+          <div id="boxesField"><label data-ar="كراتين (5 ريال للكرتونة)" data-en="Boxes (5 SAR each)">كراتين (5 ريال للكرتونة)</label><div class="counter-box"><button type="button" class="counter-btn" onclick="changeBoxes(-1)">−</button><span class="counter-val" id="boxesCountDisplay">0</span><button type="button" class="counter-btn" onclick="changeBoxes(1)">+</button></div></div>
           <div><label data-ar="الاسم" data-en="Name">الاسم</label><input type="text" id="clientName" required /></div>
+        </div>
+
+        <div class="grid-2">
           <div><label data-ar="رقم التليفون (سعودي)" data-en="Phone Number (Saudi)">رقم التليفون (سعودي)</label><input type="tel" id="clientPhone" placeholder="05XXXXXXXX" oninput="validateSaudiPhone()" required /><div class="phone-status" id="phoneStatus"></div></div>
+          <div style="display:none;"></div>
         </div>
 
         <div class="piece-photos-box" id="piecePhotosBox">
@@ -241,14 +250,17 @@
   </section>
 
   <footer>
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a> |
     <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
     <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
+    <a href="waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a> |
+    <a href="manchar.html" data-ar="منشر غسيل" data-en="Laundry Rack">منشر غسيل</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
     <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
   </footer>
 
   <script>
-    const SUPABASE_URL = 'https://bfokawjbcitqurhidqyb.supabase.co';
+    const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
     const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
     const FLEET_ORIGIN = { label: 'المستودع', lat: 24.592528, lng: 46.615583 };
@@ -480,6 +492,8 @@
       } else {
         deadheadKm = 0;
       }
+      document.getElementById('warehouseKm').value = deadheadKm;
+      document.getElementById('warehouseDistText').textContent = deadheadKm + (lang === 'ar' ? ' كم' : ' km');
       updateDriverDistanceBanner();
 
       if (!startLatLng || !endLatLng) {
@@ -556,7 +570,9 @@
       document.getElementById('generalAddonsGrid').style.display = isPiece ? 'none' : 'grid';
       document.getElementById('boxesField').style.display = isPiece ? 'none' : 'block';
       document.getElementById('roadDistField').style.display = isPiece ? 'none' : 'block';
+      document.getElementById('warehouseDistField').style.display = (isW && !isPiece) ? 'block' : 'none';
       document.getElementById('distSummaryItem').style.display = isPiece ? 'none' : 'block';
+      document.getElementById('warehouseDistSummaryItem').style.display = (isW && !isPiece) ? 'block' : 'none';
       document.getElementById('totalPriceBox').style.display = isPiece ? 'none' : 'flex';
       document.getElementById('quoteContactBanner').style.display = isPiece ? 'block' : 'none';
 
@@ -580,7 +596,7 @@
       const km = parseFloat(document.getElementById('distanceKm').value) || 0;
       let base = 0;
       if (currentVehicle === 'wanet') {
-        const dispatchFee = deadheadKm * 2;
+        const dispatchFee = deadheadKm * 1;
         const tripFee = km <= 4
           ? 45
           : (km <= 40
@@ -684,7 +700,7 @@
       const photoSuffix = isPiece ? ` | عدد صور القطع: ${piecePhotoDataUrls.length}` : '';
 
       const msg = (currentVehicle === 'wanet'
-        ? `بُعد السائق: ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
+        ? `المسافة من المستودع: ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
         : `من: ${startLabel} | إلى: ${endLabel}`) + closedSuffix + photoSuffix;
 
       const grandTotalText = isPiece ? 'سيتم التواصل للتسعير' : (total + ' ريال');
@@ -726,6 +742,7 @@
           pickup_date: pickupDate,
           arrival_time: time,
           distance_text: km + ' كم',
+          warehouse_distance_text: deadheadKm + ' كم',
           grand_total: grandTotalText,
           driver_help_loading: helpLoading,
           cargo_desc: cargoText,
@@ -755,15 +772,9 @@
 
         if (supaOk || tgOk) {
           st.className = 'status-msg ok';
-          if (isPiece) {
-            st.textContent = lang === 'ar'
-              ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)`
-              : `Order and photos submitted successfully — Request #${orderNo}`;
-          } else {
-            st.textContent = lang === 'ar'
-              ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo}`
-              : `Order and photos submitted successfully — Order #${orderNo}`;
-          }
+          st.textContent = lang === 'ar'
+            ? `تم الإرسال — رقم الطلب #${orderNo}`
+            : `Submitted — Order #${orderNo}`;
         } else {
           st.className = 'status-msg err';
           st.textContent = lang === 'ar' ? 'تعذر الإرسال، حاول مرة أخرى' : 'Failed to submit, please try again';
