@@ -97,6 +97,7 @@
     .status-msg { display:none; margin-top:14px; padding:14px; border-radius:10px; font-weight:800; text-align:center; }
     .status-msg.ok { display:block; background:#dcfce7; color:#166534; }
     .status-msg.err { display:block; background:#fee2e2; color:#991b1b; }
+    .retry-btn { margin-top:10px; background:#991b1b; color:#fff; border:none; border-radius:8px; padding:8px 16px; font-family:'Cairo',sans-serif; font-weight:900; cursor:pointer; }
     footer { max-width:1120px; margin:24px auto 0; padding:16px; text-align:center; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
   </style>
@@ -262,10 +263,11 @@
     const FLEET_ORIGIN = { label: 'المستودع', lat: 24.592528, lng: 46.615583 };
     const fleetLatLng = L.latLng(FLEET_ORIGIN.lat, FLEET_ORIGIN.lng);
     const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
-    const NORMAL_TIMEOUT_MS = 8000;
-    const PIECE_TIMEOUT_MS = 25000;
+    const NORMAL_TIMEOUT_MS = 22000;
+    const PIECE_TIMEOUT_MS = 35000;
 
     let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
+    let lastPayload = null;
 
     (function initPickupDate() {
       const dateEl = document.getElementById('pickupDate');
@@ -299,10 +301,31 @@
     }
 
     function fetchWithTimeout(url, options, timeoutMs = NORMAL_TIMEOUT_MS) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      return fetch(url, { ...options, signal: controller.signal, keepalive: false })
-        .finally(() => clearTimeout(timer));
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            reject(new Error('TIMEOUT'));
+          }
+        }, timeoutMs);
+
+        fetch(url, { ...options, keepalive: false })
+          .then(res => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              resolve(res);
+            }
+          })
+          .catch(err => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              reject(err);
+            }
+          });
+      });
     }
 
     function formatTime12h(hh, mm, currentLang) {
@@ -650,9 +673,112 @@
       return total;
     }
 
+    function showErrorWithRetry(msg) {
+      const st = document.getElementById('statusMsg');
+      st.className = 'status-msg err';
+      st.innerHTML = `<div>${msg}</div><button type="button" class="retry-btn" onclick="retryLastOrder()">إعادة المحاولة</button>`;
+    }
+
+    async function sendOrderPayload(payload) {
+      const { supaBody, tgBody, timeoutMs, isPiece, orderNo, total } = payload;
+      const btn = document.querySelector('#orderForm .btn-submit');
+      const st = document.getElementById('statusMsg');
+      const origBtnText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
+
+      const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(supaBody)
+      }, timeoutMs);
+
+      const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        },
+        body: JSON.stringify(tgBody)
+      }, timeoutMs);
+
+      const markSuccess = () => {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', {
+            send_to: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
+            value: isPiece ? 0 : total,
+            currency: 'SAR',
+            transaction_id: String(orderNo)
+          });
+        }
+        st.className = 'status-msg ok';
+        st.textContent = isPiece
+          ? (lang === 'ar'
+            ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)`
+            : `Order and photos submitted successfully — Request #${orderNo}`)
+          : (lang === 'ar'
+            ? `تم إرسال الطلب بنجاح — رقم الطلب #${orderNo}`
+            : `Order submitted successfully — Order #${orderNo}`);
+      };
+
+      try {
+        const supaDone = supaReq.then(r => (r.ok ? r : Promise.reject(new Error(`DB ${r.status}`))));
+        const tgDone = tgReq.then(r => (r.ok ? r : Promise.reject(new Error(`TG ${r.status}`))));
+
+        if (!isPiece) {
+          let confirmed = false;
+          const onFastOk = () => {
+            if (confirmed) return;
+            confirmed = true;
+            markSuccess();
+            btn.disabled = false;
+            btn.textContent = origBtnText;
+          };
+
+          supaDone.then(onFastOk).catch(() => {});
+          tgDone.then(onFastOk).catch(() => {});
+
+          const [supaRes, tgRes] = await Promise.allSettled([supaDone, tgDone]);
+          if (!confirmed) {
+            const supaErr = supaRes.status === 'fulfilled' ? '' : (supaRes.reason?.message || 'DB');
+            const tgErr = tgRes.status === 'fulfilled' ? '' : (tgRes.reason?.message || 'TG');
+            showErrorWithRetry(
+              lang === 'ar'
+                ? `تعذر الإرسال (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
+                : `Failed to submit (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
+            );
+          }
+        } else {
+          const [supaRes, tgRes] = await Promise.allSettled([supaDone, tgDone]);
+          if (supaRes.status === 'fulfilled' || tgRes.status === 'fulfilled') {
+            markSuccess();
+          } else {
+            showErrorWithRetry(
+              lang === 'ar'
+                ? 'تعذر إرسال الطلب والصور، تحقق من الاتصال وأعد المحاولة.'
+                : 'Failed to submit order and photos, please retry.'
+            );
+          }
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origBtnText;
+      }
+    }
+
+    async function retryLastOrder() {
+      if (!lastPayload) return;
+      await sendOrderPayload(lastPayload);
+    }
+
     async function submitOrder(e) {
       e.preventDefault();
-      const btn = document.querySelector('#orderForm .btn-submit');
       const st = document.getElementById('statusMsg');
 
       const dateEl = document.getElementById('pickupDate');
@@ -724,122 +850,38 @@
       const grandTotalText = isPiece ? 'سيتم التواصل للتسعير' : (total + ' ريال');
       const cargoText = isPiece ? (desc || `شحن بالقطعة (${photosToSend.length} صور)`) : desc;
 
-      const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify({
-          order_number: orderNo,
-          kind: isPiece ? 'piece_shipping' : 'order',
-          vehicle_name: vehicleLabel,
-          client_name: name,
-          client_phone: phone,
-          distance_text: km + ' كم',
-          cargo_desc: cargoText,
-          grand_total: grandTotalText,
-          chat_message: `#${orderNo} | اليوم: ${pickupDate} ${time} | ${msg} | استلام: ${pickupUrl || '-'} | تسليم: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
-        })
-      }, timeoutMs);
-
-      const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY
-        },
-        body: JSON.stringify({
-          order_number: orderNo,
-          vehicle_name: vehicleLabel,
-          client_name: name,
-          client_phone: phone,
-          pickup_date: pickupDate,
-          arrival_time: time,
-          distance_text: km + ' كم',
-          grand_total: grandTotalText,
-          driver_help_loading: helpLoading,
-          cargo_desc: cargoText,
-          route_summary: msg,
-          pickup_map_url: pickupUrl,
-          dropoff_map_url: dropoffUrl,
-          route_map_url: routeUrl,
-          piece_photos: photosToSend
-        })
-      }, timeoutMs);
-
-      const origBtnText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
-
-      const markSuccess = () => {
-        if (typeof gtag === 'function') {
-          gtag('event', 'conversion', {
-            send_to: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
-            value: isPiece ? 0 : total,
-            currency: 'SAR',
-            transaction_id: String(orderNo)
-          });
-        }
-        st.className = 'status-msg ok';
-        st.textContent = isPiece
-          ? (lang === 'ar'
-            ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)`
-            : `Order and photos submitted successfully — Request #${orderNo}`)
-          : (lang === 'ar'
-            ? `تم إرسال الطلب بنجاح — رقم الطلب #${orderNo}`
-            : `Order submitted successfully — Order #${orderNo}`);
+      const supaBody = {
+        order_number: orderNo,
+        kind: isPiece ? 'piece_shipping' : 'order',
+        vehicle_name: vehicleLabel,
+        client_name: name,
+        client_phone: phone,
+        distance_text: km + ' كم',
+        cargo_desc: cargoText,
+        grand_total: grandTotalText,
+        chat_message: `#${orderNo} | اليوم: ${pickupDate} ${time} | ${msg} | استلام: ${pickupUrl || '-'} | تسليم: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
       };
 
-      try {
-        if (!isPiece) {
-          let confirmed = false;
-          const onFastOk = () => {
-            if (confirmed) return;
-            confirmed = true;
-            markSuccess();
-            btn.disabled = false;
-            btn.textContent = origBtnText;
-          };
+      const tgBody = {
+        order_number: orderNo,
+        vehicle_name: vehicleLabel,
+        client_name: name,
+        client_phone: phone,
+        pickup_date: pickupDate,
+        arrival_time: time,
+        distance_text: km + ' كم',
+        grand_total: grandTotalText,
+        driver_help_loading: helpLoading,
+        cargo_desc: cargoText,
+        route_summary: msg,
+        pickup_map_url: pickupUrl,
+        dropoff_map_url: dropoffUrl,
+        route_map_url: routeUrl,
+        piece_photos: photosToSend
+      };
 
-          const supaDone = supaReq.then(r => (r.ok ? r : Promise.reject(new Error(`DB ${r.status}`))));
-          const tgDone = tgReq.then(r => (r.ok ? r : Promise.reject(new Error(`TG ${r.status}`))));
-
-          supaDone.then(onFastOk).catch(() => {});
-          tgDone.then(onFastOk).catch(() => {});
-
-          const [supaRes, tgRes] = await Promise.allSettled([supaDone, tgDone]);
-          if (!confirmed) {
-            const supaErr = supaRes.status === 'fulfilled' ? '' : (supaRes.reason?.message || 'DB Network');
-            const tgErr = tgRes.status === 'fulfilled' ? '' : (tgRes.reason?.message || 'TG Network');
-            st.className = 'status-msg err';
-            st.textContent = lang === 'ar'
-              ? `تعذر الإرسال (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
-              : `Failed to submit (${[supaErr, tgErr].filter(Boolean).join(' | ')})`;
-          }
-        } else {
-          const [supaRes, tgRes] = await Promise.allSettled([supaReq, tgReq]);
-          const supaOk = supaRes.status === 'fulfilled' && supaRes.value.ok;
-          const tgOk = tgRes.status === 'fulfilled' && tgRes.value.ok;
-          const supaErr = (!supaOk && supaRes.status === 'fulfilled') ? `DB ${supaRes.value.status}` : (!supaOk ? 'DB Network' : '');
-          const tgErr = (!tgOk && tgRes.status === 'fulfilled') ? `TG ${tgRes.value.status}` : (!tgOk ? 'TG Network' : '');
-
-          if (supaOk || tgOk) {
-            markSuccess();
-          } else {
-            st.className = 'status-msg err';
-            st.textContent = lang === 'ar'
-              ? `تعذر الإرسال (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
-              : `Failed to submit (${[supaErr, tgErr].filter(Boolean).join(' | ')})`;
-          }
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = origBtnText;
-      }
+      lastPayload = { supaBody, tgBody, timeoutMs, isPiece, orderNo, total };
+      await sendOrderPayload(lastPayload);
     }
 
     calculateTotal();
