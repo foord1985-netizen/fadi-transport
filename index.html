@@ -64,6 +64,7 @@
     .map-btn.reset-btn { background:#fef2f2; color:var(--danger); border-color:#fecaca; flex:0.7; }
     #map { width:100%; height:310px; border-radius:12px; border:2px solid var(--border); margin-bottom:10px; z-index:1; background:#e2e8f0; }
     .coords-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:16px; font-size:13px; font-weight:700; }
+    .driver-sub-line { margin-top:3px; font-size:12px; font-weight:800; color:#1e3a8a; }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
     .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:12px; }
     .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:14px; }
@@ -176,12 +177,15 @@
       <div class="coords-summary">
         <div><span data-ar="الاستلام:" data-en="Pickup:">الاستلام:</span> <span id="startText">-</span></div>
         <div><span data-ar="التسليم:" data-en="Drop-off:">التسليم:</span> <span id="endText">-</span></div>
-        <div id="distSummaryItem"><span data-ar="مسافة النقل:" data-en="Trip Distance:">مسافة النقل:</span> <span id="distText" style="color:#b48224;">0 كم</span></div>
+        <div id="distSummaryItem">
+          <div><span data-ar="مسافة النقل:" data-en="Trip Distance:">مسافة النقل:</span> <span id="distText" style="color:#b48224;">0 كم</span></div>
+          <div class="driver-sub-line" id="driverDistSubLine">السائق يبعد عنك: —</div>
+        </div>
       </div>
 
       <form id="orderForm" novalidate onsubmit="submitOrder(event)">
         <div class="grid-4" id="topFieldsGrid">
-          <div id="roadDistField"><label data-ar="مسافة الطرق (كم)" data-en="Road Distance (km)">مسافة الطرق (كم)</label><input type="number" id="distanceKm" value="0" readonly /></div>
+          <div id="roadDistField"><label data-ar="مسافة النقل (كم)" data-en="Trip Distance (km)">مسافة النقل (كم)</label><input type="number" id="distanceKm" value="0" readonly /></div>
           <div><label id="pickupDateLabel" data-ar="يوم التحميل" data-en="Pickup Date">يوم التحميل</label><input type="date" id="pickupDate" required /></div>
           <div><label id="arrivalTimeLabel" data-ar="موعد التحميل (5 ص - 10 م)" data-en="Pickup Time (5 AM - 10 PM)">موعد التحميل (5 ص - 10 م)</label><select id="arrivalTime" required></select></div>
           <div id="boxesField"><label data-ar="كراتين (5 ريال للكرتونة)" data-en="Boxes (5 SAR each)">كراتين (5 ريال للكرتونة)</label><div class="counter-box"><button type="button" class="counter-btn" onclick="changeBoxes(-1)">−</button><span class="counter-val" id="boxesCountDisplay">0</span><button type="button" class="counter-btn" onclick="changeBoxes(1)">+</button></div></div>
@@ -321,19 +325,33 @@
 
     function updateDriverDistanceBanner() {
       const banner = document.getElementById('driverDistBanner');
+      const subLine = document.getElementById('driverDistSubLine');
+
       if (currentVehicle !== 'wanet') {
         banner.style.display = 'none';
+        if (subLine) subLine.style.display = 'none';
         return;
       }
+
       banner.style.display = 'block';
+      if (subLine) subLine.style.display = 'block';
+
       if (!startLatLng) {
         banner.textContent = lang === 'ar'
           ? '📍 حدد موقع التحميل لمعرفة بُعد السائق عنك بالكيلومتر'
           : '📍 Set pickup location to see how far the driver is from you';
+        if (subLine) {
+          subLine.textContent = lang === 'ar' ? 'السائق يبعد عنك: —' : 'Driver distance: —';
+        }
       } else {
         banner.textContent = lang === 'ar'
           ? `🚚 السائق يبعد عنك ${deadheadKm} كم`
           : `🚚 Driver is ${deadheadKm} km away from your pickup location`;
+        if (subLine) {
+          subLine.textContent = lang === 'ar'
+            ? `السائق يبعد عنك ${deadheadKm} كم`
+            : `Driver is ${deadheadKm} km away`;
+        }
       }
     }
 
@@ -362,6 +380,7 @@
       populateArrivalTimes();
       updateModeLabels();
       updateDriverDistanceBanner();
+      document.getElementById('distText').textContent = tripKm + (lang === 'ar' ? ' كم' : ' km');
       calculateTotal();
     }
 
@@ -577,7 +596,7 @@
 
     function calculateTotal() {
       if (currentVehicle === 'piece_shipping') return 0;
-      const km = parseFloat(document.getElementById('distanceKm').value) || 0;
+      const km = tripKm;
       let base = 0;
       if (currentVehicle === 'wanet') {
         const dispatchFee = deadheadKm * 1;
@@ -662,7 +681,7 @@
 
       const orderNo = Number(getNextOrderNumber());
       const total = calculateTotal();
-      const km = document.getElementById('distanceKm').value;
+      const km = tripKm;
       const helpLoading = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 'نعم' : 'لا';
       const { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
 
@@ -684,7 +703,7 @@
       const photoSuffix = isPiece ? ` | عدد صور القطع: ${piecePhotoDataUrls.length}` : '';
 
       const msg = (currentVehicle === 'wanet'
-        ? `بُعد السائق: ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
+        ? `السائق يبعد عنك ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
         : `من: ${startLabel} | إلى: ${endLabel}`) + closedSuffix + photoSuffix;
 
       const grandTotalText = isPiece ? 'سيتم التواصل للتسعير' : (total + ' ريال');
