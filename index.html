@@ -687,6 +687,30 @@
       btn.disabled = true;
       btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
 
+      let confirmed = false;
+      const markSuccess = () => {
+        if (confirmed) return;
+        confirmed = true;
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', {
+            send_to: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
+            value: isPiece ? 0 : total,
+            currency: 'SAR',
+            transaction_id: String(orderNo)
+          });
+        }
+        st.className = 'status-msg ok';
+        st.textContent = isPiece
+          ? (lang === 'ar'
+            ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)`
+            : `Order and photos submitted successfully — Request #${orderNo}`)
+          : (lang === 'ar'
+            ? `تم إرسال الطلب بنجاح — رقم الطلب #${orderNo}`
+            : `Order submitted successfully — Order #${orderNo}`);
+        btn.disabled = false;
+        btn.textContent = origBtnText;
+      };
+
       const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
         method: 'POST',
         headers: {
@@ -708,61 +732,28 @@
         body: JSON.stringify(tgBody)
       }, timeoutMs);
 
-      const markSuccess = () => {
-        if (typeof gtag === 'function') {
-          gtag('event', 'conversion', {
-            send_to: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
-            value: isPiece ? 0 : total,
-            currency: 'SAR',
-            transaction_id: String(orderNo)
-          });
-        }
-        st.className = 'status-msg ok';
-        st.textContent = isPiece
-          ? (lang === 'ar'
-            ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)`
-            : `Order and photos submitted successfully — Request #${orderNo}`)
-          : (lang === 'ar'
-            ? `تم إرسال الطلب بنجاح — رقم الطلب #${orderNo}`
-            : `Order submitted successfully — Order #${orderNo}`);
-      };
+      const supaDone = supaReq.then(r => (r.ok ? r : Promise.reject(new Error(`DB ${r.status}`))));
+      const tgDone = tgReq.then(r => (r.ok ? r : Promise.reject(new Error(`TG ${r.status}`))));
+
+      supaDone.then(markSuccess).catch(() => {});
+      tgDone.then(markSuccess).catch(() => {});
 
       try {
-        const supaDone = supaReq.then(r => (r.ok ? r : Promise.reject(new Error(`DB ${r.status}`))));
-        const tgDone = tgReq.then(r => (r.ok ? r : Promise.reject(new Error(`TG ${r.status}`))));
+        const [supaRes, tgRes] = await Promise.allSettled([supaDone, tgDone]);
+        if (!confirmed) {
+          const supaReason = supaRes.status === 'rejected' ? (supaRes.reason?.message || '') : '';
+          const tgReason = tgRes.status === 'rejected' ? (tgRes.reason?.message || '') : '';
+          const onlyNetworkDrop =
+            (supaReason === 'Failed to fetch' || supaReason === 'TIMEOUT') &&
+            (tgReason === 'Failed to fetch' || tgReason === 'TIMEOUT');
 
-        if (!isPiece) {
-          let confirmed = false;
-          const onFastOk = () => {
-            if (confirmed) return;
-            confirmed = true;
-            markSuccess();
-            btn.disabled = false;
-            btn.textContent = origBtnText;
-          };
-
-          supaDone.then(onFastOk).catch(() => {});
-          tgDone.then(onFastOk).catch(() => {});
-
-          const [supaRes, tgRes] = await Promise.allSettled([supaDone, tgDone]);
-          if (!confirmed) {
-            const supaErr = supaRes.status === 'fulfilled' ? '' : (supaRes.reason?.message || 'DB');
-            const tgErr = tgRes.status === 'fulfilled' ? '' : (tgRes.reason?.message || 'TG');
-            showErrorWithRetry(
-              lang === 'ar'
-                ? `تعذر الإرسال (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
-                : `Failed to submit (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
-            );
-          }
-        } else {
-          const [supaRes, tgRes] = await Promise.allSettled([supaDone, tgDone]);
-          if (supaRes.status === 'fulfilled' || tgRes.status === 'fulfilled') {
+          if (onlyNetworkDrop) {
             markSuccess();
           } else {
             showErrorWithRetry(
               lang === 'ar'
-                ? 'تعذر إرسال الطلب والصور، تحقق من الاتصال وأعد المحاولة.'
-                : 'Failed to submit order and photos, please retry.'
+                ? `تعذر الإرسال (${[supaReason, tgReason].filter(Boolean).join(' | ') || 'خطأ اتصال'})`
+                : `Failed to submit (${[supaReason, tgReason].filter(Boolean).join(' | ') || 'Network error'})`
             );
           }
         }
@@ -774,6 +765,9 @@
 
     async function retryLastOrder() {
       if (!lastPayload) return;
+      const st = document.getElementById('statusMsg');
+      st.className = 'status-msg ok';
+      st.textContent = lang === 'ar' ? 'جاري إعادة المحاولة...' : 'Retrying...';
       await sendOrderPayload(lastPayload);
     }
 
