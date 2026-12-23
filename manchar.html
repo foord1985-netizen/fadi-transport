@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ديكورات الرياض | تركيب منشر غسيل جداري - عرض 280 ريال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --white:#fff; --bg:#f1f5f9; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --danger:#dc2626; --ok:#15803d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding-bottom:60px; }
+    header { background:var(--navy); color:#fff; border-bottom:4px solid var(--gold); padding:14px 16px; position:sticky; top:0; z-index:1000; box-shadow:0 4px 16px rgba(14,30,54,0.12); }
+    .header-inner { max-width:960px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .brand-name { font-size:20px; font-weight:900; color:var(--gold-bright); }
+    .brand-sub { font-size:12px; color:#cbd5e1; font-weight:700; }
+    .call-btn { background:var(--gold); color:var(--navy-dark); text-decoration:none; padding:8px 16px; border-radius:8px; font-weight:900; font-size:14px; }
+    .hero { background:linear-gradient(135deg,#081224 0%,#0e1e36 100%); color:#fff; padding:28px 16px 34px; text-align:center; }
+    .hero h1 { font-size:clamp(22px,5vw,34px); font-weight:900; margin-bottom:8px; }
+    .price-badge { display:inline-flex; align-items:center; gap:12px; background:#fff; color:var(--navy); padding:10px 22px; border-radius:999px; margin:12px 0; border:3px solid var(--gold); box-shadow:0 8px 20px rgba(0,0,0,0.25); }
+    .old-price { text-decoration:line-through; color:var(--danger); font-size:18px; font-weight:800; }
+    .new-price { color:var(--ok); font-size:26px; font-weight:900; }
+    .hero-features { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .feat-pill { background:rgba(255,255,255,0.12); border:1px solid rgba(212,168,79,0.5); color:#f8fafc; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:800; }
+    .wrap { max-width:960px; margin:20px auto; padding:0 16px; }
+    .card { background:#fff; border-radius:16px; padding:20px; box-shadow:0 10px 26px rgba(14,30,54,0.08); border-top:4px solid var(--navy); margin-bottom:20px; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:12px; }
+    .img-box { border-radius:12px; overflow:hidden; border:2px solid #e2e8f0; background:#f8fafc; text-align:center; }
+    .img-box img { width:100%; height:260px; object-fit:cover; display:block; }
+    .img-caption { padding:8px; font-size:13px; font-weight:800; color:var(--navy); background:#f1f5f9; }
+    .sec-title { font-size:20px; font-weight:900; color:var(--navy); margin-bottom:6px; }
+    .pay-banner { background:#dcfce7; border:2px solid #22c55e; color:#166534; padding:12px; border-radius:10px; font-weight:900; text-align:center; margin-bottom:16px; font-size:15px; }
+    .map-search-row { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+    .map-search-row input { flex:1; min-width:200px; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'Cairo',sans-serif; font-size:14px; }
+    .btn-search { background:var(--navy); color:var(--gold-bright); border:none; border-radius:8px; padding:0 18px; font-family:'Cairo',sans-serif; font-weight:800; cursor:pointer; min-height:44px; }
+    #map { width:100%; height:290px; border-radius:12px; border:2px solid var(--border); margin-bottom:10px; z-index:1; }
+    .loc-summary { background:#f8fafc; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px; font-weight:800; margin-bottom:14px; color:var(--navy); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
+    label { display:block; font-size:13px; font-weight:800; color:var(--navy); margin-bottom:5px; }
+    input[type="text"], input[type="tel"], input[type="date"], select, textarea { width:100%; padding:11px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'Cairo',sans-serif; font-size:14px; background:#f8fafc; }
+    .phone-status { margin-top:4px; font-size:12px; font-weight:800; }
+    .phone-status.valid { color:var(--ok); }
+    .phone-status.invalid { color:var(--danger); }
+    .btn-submit { width:100%; background:var(--navy); color:var(--gold-bright); border:2px solid var(--gold); border-radius:10px; padding:15px; font-family:'Cairo',sans-serif; font-size:18px; font-weight:900; cursor:pointer; margin-top:6px; }
+    .btn-submit:disabled { opacity:0.7; cursor:not-allowed; }
+    .status-msg { display:none; margin-top:14px; padding:14px; border-radius:10px; font-weight:800; text-align:center; }
+    .status-msg.ok { display:block; background:#dcfce7; color:#166534; }
+    .status-msg.err { display:block; background:#fee2e2; color:#991b1b; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-name">ديكورات الرياض</div>
+        <div class="brand-sub">توريد وتركيب منشر الغسيل الجداري في الرياض</div>
+      </div>
+      <a href="tel:0530395663" class="call-btn">📞 0530395663</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>منشر غسيل جداري قابل للطي — عملي وأنيق</h1>
+    <div class="price-badge">
+      <span class="old-price">300 ريال</span>
+      <span class="new-price">280 ريال</span>
+    </div>
+    <div class="hero-features">
+      <span class="feat-pill">✅ شامل التوصيل والتركيب</span>
+      <span class="feat-pill">💵 الدفع بعد التركيب والمعاينة</span>
+      <span class="feat-pill">📍 داخل الرياض</span>
+      <span class="feat-pill">⚡ تركيب في نفس اليوم</span>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- قسم الصور -->
+    <div class="card">
+      <h2 class="sec-title">📸 صور منشر الغسيل الجداري</h2>
+      <div class="gallery-grid">
+        <div class="img-box">
+          <img src="rack1.jpg" alt="منشر غسيل جداري مطوي" onerror="this.src='https://placehold.co/600x400/0e1e36/eab308?text=منشر+غسيل+جداري+(rack1.jpg)'" />
+          <div class="img-caption">تصميم جداري أنيق يوفر المساحة</div>
+        </div>
+        <div class="img-box">
+          <img src="rack2.jpg" alt="منشر غسيل جداري مفرود" onerror="this.src='https://placehold.co/600x400/0e1e36/eab308?text=منشر+غسيل+جداري+(rack2.jpg)'" />
+          <div class="img-caption">يتحمل الأوزان العالية مع تثبيت قوي</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- نموذج الطلب -->
+    <div class="card" id="order-section">
+      <h2 class="sec-title">📝 احجز موعد التركيب الآن</h2>
+      <div class="pay-banner">💵 الدفع بعد التركيب والمعاينة — 280 ريال فقط شامل التوصيل والتركيب</div>
+
+      <div class="map-search-row">
+        <input type="text" id="mapSearchInput" placeholder="ابحث عن حيك في الرياض (مثال: العريجاء، الملقا، النرجس)..." />
+        <button type="button" class="btn-search" onclick="searchLocation()">🔍 بحث</button>
+      </div>
+
+      <div id="map"></div>
+      <div class="loc-summary" id="locSummary">📍 اضغط على الخريطة لتحديد عنوان التركيب في الرياض</div>
+
+      <form id="rackForm" onsubmit="submitRackOrder(event)" novalidate>
+        <div class="grid-2">
+          <div>
+            <label for="clientName">الاسم *</label>
+            <input type="text" id="clientName" placeholder="الاسم الكامل" required />
+          </div>
+          <div>
+            <label for="clientPhone">رقم الهاتف (سعودي) *</label>
+            <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" oninput="validatePhone()" required />
+            <div class="phone-status" id="phoneStatus"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="installDate">يوم التركيب *</label>
+            <input type="date" id="installDate" required />
+          </div>
+          <div>
+            <label for="installTime">موعد التركيب *</label>
+            <select id="installTime" required></select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label for="notes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="notes" rows="2" placeholder="رقم الشقة، الدور، أو أي ملاحظة للفني..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">تأكيد الحجز — 280 ريال (الدفع بعد التركيب)</button>
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
+    const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
+
+    // ضبط تاريخ اليوم كافتراضي
+    (function initDate() {
+      const el = document.getElementById('installDate');
+      const now = new Date();
+      const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      el.min = today;
+      el.value = today;
+    })();
+
+    // تعبئة المواعيد بنظام 12 ساعة
+    (function initTimes() {
+      const sel = document.getElementById('installTime');
+      sel.innerHTML = '<option value="">اختر الوقت</option>';
+      for (let h = 9; h <= 22; h++) {
+        const period = h < 12 ? 'ص' : 'م';
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        const val = `${String(h).padStart(2,'0')}:00`;
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = `${h12}:00 ${period}`;
+        sel.appendChild(opt);
+      }
+    })();
+
+    // الخريطة (الرياض)
+    const map = L.map('map').setView([24.7136, 46.6753], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    let marker = null, selectedLatLng = null;
+
+    function setPin(ll, label) {
+      selectedLatLng = ll;
+      if (marker) map.removeLayer(marker);
+      marker = L.marker(ll, { draggable: true }).addTo(map);
+      document.getElementById('locSummary').textContent = `📍 العنوان المحدد: ${label || (ll.lat.toFixed(5) + ', ' + ll.lng.toFixed(5))}`;
+      marker.on('dragend', e => {
+        selectedLatLng = e.target.getLatLng();
+        document.getElementById('locSummary').textContent = `📍 العنوان المحدد: ${selectedLatLng.lat.toFixed(5)}, ${selectedLatLng.lng.toFixed(5)}`;
+      });
+    }
+
+    map.on('click', e => setPin(e.latlng));
+
+    // تحديد موقع العميل تلقائياً
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(p => {
+        const ll = L.latLng(p.coords.latitude, p.coords.longitude);
+        if (!selectedLatLng) {
+          setPin(ll, 'موقعي الحالي');
+          map.setView(ll, 14);
+        }
+      }, () => {}, { timeout: 6000 });
+    }
+
+    async function searchLocation() {
+      const q = document.getElementById('mapSearchInput').value.trim();
+      if (!q) return;
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=sa&accept-language=ar&limit=1&q=${encodeURIComponent(q + ' الرياض')}`).then(r => r.json()).catch(() => []);
+      if (res && res.length) {
+        const ll = L.latLng(res[0].lat, res[0].lon);
+        map.setView(ll, 14);
+        setPin(ll, res[0].display_name.split(',')[0]);
+      } else {
+        alert('لم يتم العثور على الحي، يرجى تحديد الموقع يدوياً على الخريطة.');
+      }
+    }
+
+    function normalizePhone(raw) {
+      const d = (raw || '').replace(/\D/g, '');
+      if (/^05\d{8}$/.test(d)) return d;
+      if (/^5\d{8}$/.test(d)) return '0' + d;
+      if (/^9665\d{8}$/.test(d)) return '0' + d.slice(3);
+      return null;
+    }
+
+    function validatePhone() {
+      const v = document.getElementById('clientPhone').value.trim();
+      const s = document.getElementById('phoneStatus');
+      if (!v) { s.textContent = ''; return false; }
+      const n = normalizePhone(v);
+      s.className = 'phone-status ' + (n ? 'valid' : 'invalid');
+      s.textContent = n ? ('✓ ' + n) : '✗ أدخل رقم سعودي صحيح (05XXXXXXXX)';
+      return !!n;
+    }
+
+    async function submitRackOrder(e) {
+      e.preventDefault();
+      const st = document.getElementById('statusMsg');
+      const btn = document.getElementById('submitBtn');
+
+      const name = document.getElementById('clientName').value.trim();
+      const phone = normalizePhone(document.getElementById('clientPhone').value.trim());
+      const date = document.getElementById('installDate').value.trim();
+      const time = document.getElementById('installTime').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!name) { st.className = 'status-msg err'; st.textContent = 'اكتب الاسم.'; return; }
+      if (!phone) { validatePhone(); st.className = 'status-msg err'; st.textContent = 'أدخل رقم هاتف سعودي صحيح.'; return; }
+      if (!date || !time) { st.className = 'status-msg err'; st.textContent = 'اختر يوم وموعد التركيب.'; return; }
+      if (!selectedLatLng) { st.className = 'status-msg err'; st.textContent = 'حدد موقع التركيب على الخريطة.'; return; }
+
+      const orderNo = Math.floor(1000 + Math.random() * 9000);
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${selectedLatLng.lat.toFixed(6)},${selectedLatLng.lng.toFixed(6)}`;
+
+      btn.disabled = true;
+      btn.textContent = 'جاري تأكيد الحجز...';
+
+      try {
+        const res = await fetch(TG_FUNC_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY
+          },
+          body: JSON.stringify({
+            order_number: orderNo,
+            vehicle_name: 'ديكورات الرياض - منشر غسيل جداري',
+            client_name: name,
+            client_phone: phone,
+            pickup_date: date,
+            arrival_time: time,
+            distance_text: 'داخل الرياض',
+            grand_total: '280 ريال (بدلاً من 300) - الدفع بعد التركيب',
+            driver_help_loading: 'تركيب شامل التوصيل',
+            cargo_desc: notes || 'تركيب منشر غسيل جداري',
+            route_summary: `الرياض - ديكورات الرياض`,
+            pickup_map_url: mapUrl,
+            dropoff_map_url: '',
+            route_map_url: '',
+            piece_photos: []
+          })
+        });
+
+        if (res.ok) {
+          st.className = 'status-msg ok';
+          st.textContent = `تم استلام طلبك بنجاح! رقم الطلب #${orderNo} — سنتواصل معك لتأكيد الموعد (الدفع بعد التركيب).`;
+          document.getElementById('rackForm').reset();
+        } else {
+          throw new Error('send failed');
+        }
+      } catch (err) {
+        st.className = 'status-msg err';
+        st.textContent = 'حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى أو الاتصال على 0530395663.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'تأكيد الحجز — 280 ريال (الدفع بعد التركيب)';
+      }
+    }
+  </script>
+</body>
+</html>
