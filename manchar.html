@@ -17,7 +17,6 @@
     .header-inner { max-width:960px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .brand-name { font-size:20px; font-weight:900; color:var(--gold-bright); }
     .brand-sub { font-size:12px; color:#cbd5e1; font-weight:700; }
-    .call-btn { background:var(--gold); color:var(--navy-dark); text-decoration:none; padding:8px 16px; border-radius:8px; font-weight:900; font-size:14px; }
     .hero { background:linear-gradient(135deg,#081224 0%,#0e1e36 100%); color:#fff; padding:28px 16px 34px; text-align:center; }
     .hero h1 { font-size:clamp(22px,5vw,34px); font-weight:900; margin-bottom:8px; }
     .price-badge { display:inline-flex; align-items:center; gap:12px; background:#fff; color:var(--navy); padding:10px 22px; border-radius:999px; margin:12px 0; border:3px solid var(--gold); box-shadow:0 8px 20px rgba(0,0,0,0.25); }
@@ -60,7 +59,6 @@
         <div class="brand-name">ديكورات الرياض</div>
         <div class="brand-sub">توريد وتركيب منشر الغسيل الجداري في الرياض</div>
       </div>
-      <a href="tel:0530395663" class="call-btn">📞 0530395663</a>
     </div>
   </header>
 
@@ -134,7 +132,7 @@
           <textarea id="notes" rows="2" placeholder="رقم الشقة، الدور، أو أي ملاحظة للفني..."></textarea>
         </div>
 
-        <button type="submit" class="btn-submit" id="submitBtn">تأكيد الحجز — 280 ريال (الدفع بعد التركيب)</button>
+        <button type="submit" class="btn-submit" id="submitBtn">إرسال الطلب وتأكيد السعر</button>
         <div id="statusMsg" class="status-msg"></div>
       </form>
     </div>
@@ -259,16 +257,16 @@
       const { supaBody, tgBody, orderNo } = payload;
       const btn = document.getElementById('submitBtn');
       const st = document.getElementById('statusMsg');
-      const origText = btn.textContent;
+      const origText = 'إرسال الطلب وتأكيد السعر';
       btn.disabled = true;
-      btn.textContent = 'جاري تأكيد الحجز...';
+      btn.textContent = 'جاري إرسال الطلب وتأكيد السعر...';
 
       let confirmed = false;
       const markOk = () => {
         if (confirmed) return;
         confirmed = true;
         st.className = 'status-msg ok';
-        st.textContent = `تم استلام طلبك بنجاح! رقم الطلب #${orderNo} — سنتواصل معك لتأكيد الموعد (الدفع بعد التركيب).`;
+        st.textContent = `رقم التأكيد #${orderNo}`;
         if (resetFormOnSuccess) {
           document.getElementById('rackForm').reset();
           selectedLatLng = null;
@@ -304,7 +302,7 @@
       try {
         await Promise.allSettled([dbReq, tgReq]);
         if (!confirmed) {
-          showRackError('حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى أو الاتصال على 0530395663.');
+          showRackError('حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.');
         }
       } finally {
         btn.disabled = false;
