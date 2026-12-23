@@ -117,20 +117,13 @@
         </div>
 
         <div class="panel" id="carPanel">
-          <div class="grid-3">
+          <div class="grid-2">
             <div>
               <label for="carModel">نوع السيارة *</label>
               <select id="carModel" onchange="updateCarOptions()">
                 <option value="camry">كامري (بالسائق) — 1500 ريال</option>
                 <option value="staria">ستاريا (بالسائق) — 1700 ريال</option>
                 <option value="h1">H1 (بالسائق) — 1700 ريال</option>
-              </select>
-            </div>
-            <div>
-              <label for="tripWay">اتجاه الرحلة *</label>
-              <select id="tripWay" onchange="calculateTotal()">
-                <option value="one_way">ذهاب فقط</option>
-                <option value="round_trip">ذهاب وعودة</option>
               </select>
             </div>
             <div>
@@ -433,7 +426,6 @@
 
       if (type === 'car') {
         const model = document.getElementById('carModel').value;
-        const way = document.getElementById('tripWay').value;
         const purpose = document.getElementById('tripPurpose').value;
 
         let total = 0;
@@ -445,10 +437,9 @@
           total = dur === '3days' ? 1800 : 2500;
           desc = `باقة عمرة (${dur === '3days' ? '3 أيام' : '5 أيام'}) — ${route === 'makkah_only' ? 'مكة فقط' : 'شاملة مكة والمدينة'}`;
         } else {
-          const basePrice = model === 'camry' ? 1500 : 1700;
-          total = way === 'round_trip' ? basePrice * 2 : basePrice;
+          total = model === 'camry' ? 1500 : 1700;
           const cityText = document.getElementById('travelCity').options[document.getElementById('travelCity').selectedIndex].text;
-          desc = `سيارة خاصة بالسائق إلى ${cityText} (${way === 'round_trip' ? 'ذهاب وعودة' : 'ذهاب فقط'})`;
+          desc = `سيارة خاصة بالسائق إلى ${cityText}`;
         }
 
         totalEl.textContent = total + ' ريال';
