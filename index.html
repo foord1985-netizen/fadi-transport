@@ -122,6 +122,8 @@
         <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
         <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
+        <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a>
+        <a href="manchar.html" data-ar="منشر الغسيل" data-en="Clothesline">منشر الغسيل</a>
         <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
       </nav>
     </div>
@@ -248,6 +250,8 @@
     <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
     <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
+    <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a> |
+    <a href="manchar.html" data-ar="منشر الغسيل" data-en="Clothesline">منشر الغسيل</a> |
     <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
   </footer>
 
@@ -773,6 +777,14 @@
         }
 
         if (supaOk || tgOk) {
+          if (typeof gtag === 'function') {
+            gtag('event', 'conversion', {
+              send_to: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
+              value: isPiece ? 0 : total,
+              currency: 'SAR',
+              transaction_id: String(orderNo)
+            });
+          }
           st.className = 'status-msg ok';
           if (isPiece) {
             st.textContent = lang === 'ar'
