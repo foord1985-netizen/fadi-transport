@@ -256,7 +256,7 @@
   </footer>
 
   <script>
-    const SUPABASE_URL = 'https://bfokawjbctqurthidqyb.supabase.co';
+    const SUPABASE_URL = 'https://bfokawjbcitqurhidqyb.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
     const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
     const FLEET_ORIGIN = { label: 'المستودع', lat: 24.592528, lng: 46.615583 };
@@ -571,6 +571,14 @@
       const isClosed = v === 'dyna_box';
       const isPiece = v === 'piece_shipping';
 
+      if (!isPiece) {
+        piecePhotoDataUrls = [];
+        const fileInput = document.getElementById('piecePhotosInput');
+        if (fileInput) fileInput.value = '';
+        const previewsEl = document.getElementById('photoPreviews');
+        if (previewsEl) previewsEl.innerHTML = '';
+      }
+
       document.getElementById('cargoNoticeBox').style.display = isPiece ? 'none' : 'block';
       document.getElementById('dynaExtrasBox').style.display = (isW || isPiece) ? 'none' : 'block';
       document.getElementById('closedDynaExtrasBox').style.display = isClosed ? 'block' : 'none';
@@ -658,6 +666,7 @@
       const time = (timeEl.value || '').trim();
       const desc = (descEl.value || '').trim();
       const isPiece = currentVehicle === 'piece_shipping';
+      const photosToSend = isPiece ? piecePhotoDataUrls : [];
 
       const showErr = (msg, targetEl) => {
         st.className = 'status-msg err';
@@ -678,7 +687,7 @@
         validateSaudiPhone();
         return showErr(lang === 'ar' ? 'أدخل رقم تليفون سعودي صحيح (05XXXXXXXX).' : 'Enter a valid Saudi phone number (05XXXXXXXX).', phoneEl);
       }
-      if (isPiece && piecePhotoDataUrls.length === 0) {
+      if (isPiece && photosToSend.length === 0) {
         return showErr(lang === 'ar' ? 'أرفق صورة واحدة على الأقل للقطع.' : 'Please attach at least one photo of the items.', document.getElementById('piecePhotosInput'));
       }
       if (!isPiece && !desc) return showErr(lang === 'ar' ? 'اكتب توضيح الحمولة.' : 'Please describe the cargo.', descEl);
@@ -704,14 +713,14 @@
         if (screenCount > 0) closedNotes.push(`شاشة: ${screenCount}`);
       }
       const closedSuffix = closedNotes.length ? ` | خدمات: ${closedNotes.join('، ')}` : '';
-      const photoSuffix = isPiece ? ` | عدد صور القطع: ${piecePhotoDataUrls.length}` : '';
+      const photoSuffix = isPiece ? ` | عدد صور القطع: ${photosToSend.length}` : '';
 
       const msg = (currentVehicle === 'wanet'
         ? `السائق يبعد عنك ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
         : `من: ${startLabel} | إلى: ${endLabel}`) + closedSuffix + photoSuffix;
 
       const grandTotalText = isPiece ? 'سيتم التواصل للتسعير' : (total + ' ريال');
-      const cargoText = isPiece ? (desc || `شحن بالقطعة (${piecePhotoDataUrls.length} صور)`) : desc;
+      const cargoText = isPiece ? (desc || `شحن بالقطعة (${photosToSend.length} صور)`) : desc;
 
       const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
         method: 'POST',
@@ -756,7 +765,7 @@
           pickup_map_url: pickupUrl,
           dropoff_map_url: dropoffUrl,
           route_map_url: routeUrl,
-          piece_photos: isPiece ? piecePhotoDataUrls : []
+          piece_photos: photosToSend
         })
       });
 
