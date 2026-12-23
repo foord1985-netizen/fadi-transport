@@ -120,49 +120,21 @@
           <div class="grid-2">
             <div>
               <label for="carModel">نوع السيارة *</label>
-              <select id="carModel" onchange="updateCarOptions()">
+              <select id="carModel" onchange="calculateTotal()">
                 <option value="camry">كامري (بالسائق) — 1500 ريال</option>
                 <option value="staria">ستاريا (بالسائق) — 1700 ريال</option>
                 <option value="h1">H1 (بالسائق) — 1700 ريال</option>
               </select>
             </div>
             <div>
-              <label for="tripPurpose">الغرض من الرحلة *</label>
-              <select id="tripPurpose" onchange="updateCarOptions()">
-                <option value="travel">سفر</option>
-                <option value="umrah">عمرة</option>
+              <label for="travelCity">اختر المدينة / الوجهة *</label>
+              <select id="travelCity" onchange="calculateTotal()">
+                <option value="jeddah">جدة</option>
+                <option value="madinah">المدينة المنورة</option>
+                <option value="makkah">مكة المكرمة</option>
+                <option value="riyadh">الرياض</option>
               </select>
             </div>
-          </div>
-
-          <div id="umrahBox" style="display:none; margin-top:8px;">
-            <div class="grid-2">
-              <div>
-                <label for="umrahDuration">مدة باقة العمرة *</label>
-                <select id="umrahDuration" onchange="updateUmrahScope()">
-                  <option value="3days">3 أيام — 1800 ريال</option>
-                  <option value="5days">5 أيام — 2500 ريال</option>
-                </select>
-              </div>
-              <div>
-                <label for="umrahRoute">المدن المشمولة *</label>
-                <select id="umrahRoute" onchange="calculateTotal()">
-                  <option value="makkah_madinah">شاملة مكة والمدينة</option>
-                  <option value="makkah_only">مكة فقط</option>
-                </select>
-              </div>
-            </div>
-            <div class="info-pill" id="umrahNote">💡 ملاحظة: عند اختيار عمرة المدينة تظهر لك مكة لوحدها ضمن الباقة.</div>
-          </div>
-
-          <div id="travelBox" style="margin-top:8px;">
-            <label for="travelCity">اختر المدينة / الوجهة *</label>
-            <select id="travelCity" onchange="calculateTotal()">
-              <option value="jeddah">جدة</option>
-              <option value="madinah">المدينة المنورة</option>
-              <option value="makkah">مكة المكرمة</option>
-              <option value="riyadh">الرياض</option>
-            </select>
           </div>
         </div>
 
@@ -370,18 +342,6 @@
       const type = document.getElementById('serviceType').value;
       document.getElementById('carPanel').classList.toggle('show', type === 'car');
       document.getElementById('seatPanel').classList.toggle('show', type === 'seat');
-      if (type === 'car') updateCarOptions();
-      calculateTotal();
-    }
-
-    function updateCarOptions() {
-      const purpose = document.getElementById('tripPurpose').value;
-      document.getElementById('umrahBox').style.display = purpose === 'umrah' ? 'block' : 'none';
-      document.getElementById('travelBox').style.display = purpose === 'travel' ? 'block' : 'none';
-      calculateTotal();
-    }
-
-    function updateUmrahScope() {
       calculateTotal();
     }
 
@@ -416,24 +376,10 @@
 
       if (type === 'car') {
         const model = document.getElementById('carModel').value;
-        const purpose = document.getElementById('tripPurpose').value;
-
-        let total = 0;
-        let desc = '';
-
-        if (purpose === 'umrah') {
-          const dur = document.getElementById('umrahDuration').value;
-          const route = document.getElementById('umrahRoute').value;
-          total = dur === '3days' ? 1800 : 2500;
-          desc = `باقة عمرة (${dur === '3days' ? '3 أيام' : '5 أيام'}) — ${route === 'makkah_only' ? 'مكة فقط' : 'شاملة مكة والمدينة'}`;
-        } else {
-          total = model === 'camry' ? 1500 : 1700;
-          const cityText = document.getElementById('travelCity').options[document.getElementById('travelCity').selectedIndex].text;
-          desc = `سيارة خاصة بالسائق إلى ${cityText}`;
-        }
-
+        const total = model === 'camry' ? 1500 : 1700;
+        const cityText = document.getElementById('travelCity').options[document.getElementById('travelCity').selectedIndex].text;
         totalEl.textContent = total + ' ريال';
-        noteEl.textContent = desc;
+        noteEl.textContent = `سيارة خاصة بالسائق إلى ${cityText}`;
         return total;
       }
 
@@ -478,7 +424,7 @@
           'Content-Type': 'application/json',
           'apikey': SUPABASE_KEY,
           'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Prefer': 'return=representation'
+          'Prefer': 'return=minimal'
         },
         body: JSON.stringify(body)
       });
@@ -501,7 +447,6 @@
         try {
           await postToSupabase(supaBody);
         } catch (firstErr) {
-          // محاولة ثانية بحقول أساسية في حال اختلاف أعمدة الجدول
           if (fallbackBody) {
             await postToSupabase(fallbackBody);
           } else {
