@@ -41,7 +41,7 @@
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:14px; }
     .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:14px; }
     label { display:block; font-size:13px; font-weight:800; color:var(--navy); margin-bottom:5px; }
-    input[type="text"], input[type="tel"], input[type="date"], select, textarea { width:100%; padding:11px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'Cairo',sans-serif; font-size:14px; background:#f8fafc; }
+    input[type="text"], input[type="tel"], input[type="date"], select { width:100%; padding:11px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'Cairo',sans-serif; font-size:14px; background:#f8fafc; }
     .panel { display:none; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:16px; margin-bottom:16px; }
     .panel.show { display:block; }
     .counter-box { display:flex; align-items:center; border:1.5px solid var(--border); border-radius:8px; overflow:hidden; background:#fff; height:46px; }
@@ -204,11 +204,6 @@
             <label for="tripTime">موعد الانطلاق (7 صباحاً - 6 مساءً) *</label>
             <select id="tripTime" required></select>
           </div>
-        </div>
-
-        <div style="margin-bottom:10px;">
-          <label for="notes">ملاحظات إضافية (اختياري)</label>
-          <textarea id="notes" rows="2" placeholder="أي تفاصيل إضافية عن الرحلة أو الموقع..."></textarea>
         </div>
 
         <div class="total-box">
@@ -501,7 +496,6 @@
       const phone = normalizePhone(document.getElementById('clientPhone').value.trim());
       const date = document.getElementById('tripDate').value.trim();
       const time = document.getElementById('tripTime').value.trim();
-      const notes = document.getElementById('notes').value.trim();
 
       const err = msg => { st.className = 'status-msg err'; st.textContent = msg; };
 
@@ -516,7 +510,6 @@
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${selectedLatLng.lat.toFixed(6)},${selectedLatLng.lng.toFixed(6)}`;
       const summary = document.getElementById('priceBreakdown').textContent;
       const vehicleLabel = type === 'car' ? 'وصلني - سيارة خاصة' : 'وصلني - فرد/كرسي';
-      const cargoDesc = `${summary}${notes ? ' | ملاحظات: ' + notes : ''}`;
 
       const supaBody = {
         order_number: orderNo,
@@ -525,9 +518,9 @@
         client_name: name,
         client_phone: phone,
         distance_text: `${distanceKm} كم`,
-        cargo_desc: cargoDesc,
+        cargo_desc: summary,
         grand_total: `${total} ريال`,
-        chat_message: `#${orderNo} | اليوم: ${date} ${time} | ${cargoDesc} | موقع: ${mapUrl}`
+        chat_message: `#${orderNo} | اليوم: ${date} ${time} | ${summary} | موقع: ${mapUrl}`
       };
 
       const fallbackBody = {
@@ -536,7 +529,7 @@
         client_name: name,
         client_phone: phone,
         distance_text: `${distanceKm} كم`,
-        cargo_desc: cargoDesc,
+        cargo_desc: summary,
         grand_total: `${total} ريال`
       };
 
