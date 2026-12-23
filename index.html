@@ -262,7 +262,8 @@
     const FLEET_ORIGIN = { label: 'المستودع', lat: 24.592528, lng: 46.615583 };
     const fleetLatLng = L.latLng(FLEET_ORIGIN.lat, FLEET_ORIGIN.lng);
     const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
-    const SEND_TIMEOUT_MS = 25000;
+    const NORMAL_TIMEOUT_MS = 8000;
+    const PIECE_TIMEOUT_MS = 25000;
 
     let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
 
@@ -297,7 +298,7 @@
       return { pickupUrl, dropoffUrl, routeUrl };
     }
 
-    function fetchWithTimeout(url, options, timeoutMs = SEND_TIMEOUT_MS) {
+    function fetchWithTimeout(url, options, timeoutMs = NORMAL_TIMEOUT_MS) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       return fetch(url, { ...options, signal: controller.signal, keepalive: false })
@@ -667,6 +668,7 @@
       const desc = (descEl.value || '').trim();
       const isPiece = currentVehicle === 'piece_shipping';
       const photosToSend = isPiece ? piecePhotoDataUrls : [];
+      const timeoutMs = isPiece ? PIECE_TIMEOUT_MS : NORMAL_TIMEOUT_MS;
 
       const showErr = (msg, targetEl) => {
         st.className = 'status-msg err';
@@ -741,7 +743,7 @@
           grand_total: grandTotalText,
           chat_message: `#${orderNo} | اليوم: ${pickupDate} ${time} | ${msg} | استلام: ${pickupUrl || '-'} | تسليم: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
         })
-      });
+      }, timeoutMs);
 
       const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
         method: 'POST',
@@ -767,49 +769,72 @@
           route_map_url: routeUrl,
           piece_photos: photosToSend
         })
-      });
+      }, timeoutMs);
 
       const origBtnText = btn.textContent;
       btn.disabled = true;
       btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
 
+      const markSuccess = () => {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', {
+            send_to: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
+            value: isPiece ? 0 : total,
+            currency: 'SAR',
+            transaction_id: String(orderNo)
+          });
+        }
+        st.className = 'status-msg ok';
+        st.textContent = isPiece
+          ? (lang === 'ar'
+            ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)`
+            : `Order and photos submitted successfully — Request #${orderNo}`)
+          : (lang === 'ar'
+            ? `تم إرسال الطلب بنجاح — رقم الطلب #${orderNo}`
+            : `Order submitted successfully — Order #${orderNo}`);
+      };
+
       try {
-        const [supaRes, tgRes] = await Promise.allSettled([supaReq, tgReq]);
-        const supaOk = supaRes.status === 'fulfilled' && supaRes.value.ok;
-        const tgOk = tgRes.status === 'fulfilled' && tgRes.value.ok;
+        if (!isPiece) {
+          let confirmed = false;
+          const onFastOk = () => {
+            if (confirmed) return;
+            confirmed = true;
+            markSuccess();
+            btn.disabled = false;
+            btn.textContent = origBtnText;
+          };
 
-        const supaErr = (!supaOk && supaRes.status === 'fulfilled')
-          ? `DB ${supaRes.value.status}`
-          : (!supaOk ? 'DB Network' : '');
+          const supaDone = supaReq.then(r => (r.ok ? r : Promise.reject(new Error(`DB ${r.status}`))));
+          const tgDone = tgReq.then(r => (r.ok ? r : Promise.reject(new Error(`TG ${r.status}`))));
 
-        const tgErr = (!tgOk && tgRes.status === 'fulfilled')
-          ? `TG ${tgRes.value.status}`
-          : (!tgOk ? 'TG Network' : '');
+          supaDone.then(onFastOk).catch(() => {});
+          tgDone.then(onFastOk).catch(() => {});
 
-        if (supaOk || tgOk) {
-          if (typeof gtag === 'function') {
-            gtag('event', 'conversion', {
-              send_to: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
-              value: isPiece ? 0 : total,
-              currency: 'SAR',
-              transaction_id: String(orderNo)
-            });
-          }
-          st.className = 'status-msg ok';
-          if (isPiece) {
+          const [supaRes, tgRes] = await Promise.allSettled([supaDone, tgDone]);
+          if (!confirmed) {
+            const supaErr = supaRes.status === 'fulfilled' ? '' : (supaRes.reason?.message || 'DB Network');
+            const tgErr = tgRes.status === 'fulfilled' ? '' : (tgRes.reason?.message || 'TG Network');
+            st.className = 'status-msg err';
             st.textContent = lang === 'ar'
-              ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)`
-              : `Order and photos submitted successfully — Request #${orderNo}`;
-          } else {
-            st.textContent = lang === 'ar'
-              ? `تم إرسال الطلب بنجاح — رقم الطلب #${orderNo}`
-              : `Order submitted successfully — Order #${orderNo}`;
+              ? `تعذر الإرسال (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
+              : `Failed to submit (${[supaErr, tgErr].filter(Boolean).join(' | ')})`;
           }
         } else {
-          st.className = 'status-msg err';
-          st.textContent = lang === 'ar'
-            ? `تعذر الإرسال (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
-            : `Failed to submit (${[supaErr, tgErr].filter(Boolean).join(' | ')})`;
+          const [supaRes, tgRes] = await Promise.allSettled([supaReq, tgReq]);
+          const supaOk = supaRes.status === 'fulfilled' && supaRes.value.ok;
+          const tgOk = tgRes.status === 'fulfilled' && tgRes.value.ok;
+          const supaErr = (!supaOk && supaRes.status === 'fulfilled') ? `DB ${supaRes.value.status}` : (!supaOk ? 'DB Network' : '');
+          const tgErr = (!tgOk && tgRes.status === 'fulfilled') ? `TG ${tgRes.value.status}` : (!tgOk ? 'TG Network' : '');
+
+          if (supaOk || tgOk) {
+            markSuccess();
+          } else {
+            st.className = 'status-msg err';
+            st.textContent = lang === 'ar'
+              ? `تعذر الإرسال (${[supaErr, tgErr].filter(Boolean).join(' | ')})`
+              : `Failed to submit (${[supaErr, tgErr].filter(Boolean).join(' | ')})`;
+          }
         }
       } finally {
         btn.disabled = false;
