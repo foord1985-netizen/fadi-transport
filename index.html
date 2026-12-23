@@ -138,7 +138,7 @@
   <section class="hero">
     <div class="hero-inner">
       <h1 data-ar="اشحن أثاثك بتحديد السعر والخدمات المطلوبة" data-en="Ship Your Furniture with Exact Pricing & Services">اشحن أثاثك بتحديد السعر والخدمات المطلوبة</h1>
-      <p data-ar="شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن في فدي للنقليات." data-en="Shipping goods and items to most countries, plus local and intercity moving with Fadi Transport.">شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن في فدي للنقليات.</p>
+      <p data-ar="نقل داخلي وبين المدن بالونيت، دينا شبك، دينا مغلقة، والشحن بالقطعة في فدي للنقليات." data-en="Local and intercity moving with pickup truck, mesh dyna, enclosed dyna, and piece shipping.">نقل داخلي وبين المدن بالونيت، دينا شبك، دينا مغلقة، والشحن بالقطعة في فدي للنقليات.</p>
       <a href="#pricing-calc" class="btn-gold" data-ar="اطلب تسعيرة الآن" data-en="Get a Quote">اطلب تسعيرة الآن</a>
     </div>
   </section>
@@ -146,7 +146,7 @@
   <section class="section-wrap" id="pricing-calc">
     <div class="card-box">
       <h2 class="sec-title" data-ar="اشحن أثاثك بتحديد السعر والخدمات المطلوبة" data-en="Ship Your Furniture with Exact Pricing & Services">اشحن أثاثك بتحديد السعر والخدمات المطلوبة</h2>
-      <p class="sec-sub" data-ar="شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن." data-en="Shipping goods and items to most countries, with local and intercity moving.">شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن.</p>
+      <p class="sec-sub" data-ar="الونيت — دينا شبك — دينا مغلقة — الشحن بالقطعة فقط." data-en="Pickup truck, mesh dyna, enclosed dyna, and piece shipping only.">الونيت — دينا شبك — دينا مغلقة — الشحن بالقطعة فقط.</p>
       <div class="notice-box" id="cargoNoticeBox" data-ar="عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت." data-en="Please describe your cargo accurately, especially for the pickup truck.">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
 
       <div class="vehicle-grid">
@@ -289,23 +289,16 @@
     }
 
     function buildMapsLinks() {
-      const pickupUrl = startLatLng
-        ? `https://www.google.com/maps/search/?api=1&query=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}`
-        : '';
-      const dropoffUrl = endLatLng
-        ? `https://www.google.com/maps/search/?api=1&query=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}`
-        : '';
-      const routeUrl = (startLatLng && endLatLng)
-        ? `https://www.google.com/maps/dir/?api=1&origin=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}&destination=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}&travelmode=driving`
-        : '';
+      const pickupUrl = startLatLng ? `https://www.google.com/maps/search/?api=1&query=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}` : '';
+      const dropoffUrl = endLatLng ? `https://www.google.com/maps/search/?api=1&query=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}` : '';
+      const routeUrl = (startLatLng && endLatLng) ? `https://www.google.com/maps/dir/?api=1&origin=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}&destination=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}&travelmode=driving` : '';
       return { pickupUrl, dropoffUrl, routeUrl };
     }
 
     function fetchWithTimeout(url, options, timeoutMs = SEND_TIMEOUT_MS) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
-      return fetch(url, { ...options, signal: controller.signal, keepalive: false })
-        .finally(() => clearTimeout(timer));
+      return fetch(url, { ...options, signal: controller.signal, keepalive: false }).finally(() => clearTimeout(timer));
     }
 
     function formatTime12h(hh, mm, currentLang) {
@@ -333,36 +326,19 @@
 
     function updateDriverDistanceBanner() {
       const banner = document.getElementById('driverDistBanner');
-      if (currentVehicle !== 'wanet') {
-        banner.style.display = 'none';
-        return;
-      }
+      if (currentVehicle !== 'wanet') { banner.style.display = 'none'; return; }
       banner.style.display = 'block';
-      if (!startLatLng) {
-        banner.textContent = lang === 'ar'
-          ? '📍 حدد موقع التحميل لمعرفة بُعد السائق عنك بالكيلومتر'
-          : '📍 Set pickup location to see how far the driver is from you';
-      } else {
-        banner.textContent = lang === 'ar'
-          ? `🚚 السائق يبعد عنك ${deadheadKm} كم`
-          : `🚚 Driver is ${deadheadKm} km away from your pickup location`;
-      }
+      banner.textContent = !startLatLng
+        ? (lang === 'ar' ? '📍 حدد موقع التحميل لمعرفة بُعد السائق عنك بالكيلومتر' : '📍 Set pickup location')
+        : (lang === 'ar' ? `🚚 السائق يبعد عنك ${deadheadKm} كم` : `🚚 Driver is ${deadheadKm} km away`);
     }
 
     function updateModeLabels() {
       const isPiece = currentVehicle === 'piece_shipping';
-      document.getElementById('pickupDateLabel').textContent = isPiece
-        ? (lang === 'ar' ? 'يوم الاستلام' : 'Pickup Date')
-        : (lang === 'ar' ? 'يوم التحميل' : 'Pickup Date');
-      document.getElementById('arrivalTimeLabel').textContent = isPiece
-        ? (lang === 'ar' ? 'موعد الاستلام (5 ص - 10 م)' : 'Pickup Time (5 AM - 10 PM)')
-        : (lang === 'ar' ? 'موعد التحميل (5 ص - 10 م)' : 'Pickup Time (5 AM - 10 PM)');
-      document.getElementById('cargoDescLabel').textContent = isPiece
-        ? (lang === 'ar' ? 'تفاصيل القطع (اختياري)' : 'Item Details (Optional)')
-        : (lang === 'ar' ? 'توضيح الحمولة' : 'Cargo Description');
-      document.getElementById('submitOrderBtn').textContent = isPiece
-        ? (lang === 'ar' ? 'إرسال طلب تسعير بالقطعة' : 'Submit Piece Shipping Request')
-        : (lang === 'ar' ? 'إرسال الطلب وتأكيد السعر' : 'Submit Order & Confirm Price');
+      document.getElementById('pickupDateLabel').textContent = isPiece ? 'يوم الاستلام' : 'يوم التحميل';
+      document.getElementById('arrivalTimeLabel').textContent = isPiece ? 'موعد الاستلام (5 ص - 10 م)' : 'موعد التحميل (5 ص - 10 م)';
+      document.getElementById('cargoDescLabel').textContent = isPiece ? 'تفاصيل القطع (اختياري)' : 'توضيح الحمولة';
+      document.getElementById('submitOrderBtn').textContent = isPiece ? 'إرسال طلب تسعير بالقطعة' : 'إرسال الطلب وتأكيد السعر';
     }
 
     function toggleLang() {
@@ -376,7 +352,6 @@
       updateDriverDistanceBanner();
       calculateTotal();
     }
-
     populateArrivalTimes();
 
     function normalizeSaudiPhone(raw) {
@@ -392,7 +367,7 @@
       if (!v) { s.textContent = ''; return false; }
       const n = normalizeSaudiPhone(v);
       s.className = 'phone-status ' + (n ? 'valid' : 'invalid');
-      s.textContent = n ? ('✓ ' + n) : (lang === 'ar' ? '✗ رقم غير صحيح' : '✗ Invalid number');
+      s.textContent = n ? ('✓ ' + n) : '✗ رقم غير صحيح';
       return !!n;
     }
 
@@ -408,8 +383,7 @@
               else { w = Math.round((w * maxDim) / h); h = maxDim; }
             }
             const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
@@ -424,49 +398,20 @@
     async function handlePiecePhotos(input) {
       const files = Array.from(input.files || []).slice(0, 5);
       const previewsEl = document.getElementById('photoPreviews');
-      previewsEl.innerHTML = '';
-      piecePhotoDataUrls = [];
+      previewsEl.innerHTML = ''; piecePhotoDataUrls = [];
       for (const file of files) {
         const dataUrl = await compressImageToDataUrl(file);
         if (dataUrl) {
           piecePhotoDataUrls.push(dataUrl);
           const img = document.createElement('img');
-          img.src = dataUrl;
-          img.className = 'photo-thumb';
+          img.src = dataUrl; img.className = 'photo-thumb';
           previewsEl.appendChild(img);
         }
       }
     }
 
     const map = L.map('map').setView([24.7136, 46.6753], 10);
-    const tileSources = [
-      { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', attr: '&copy; OpenStreetMap' },
-      { url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', attr: '&copy; CARTO' },
-      { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', attr: '&copy; Esri' }
-    ];
-    let tileSourceIdx = 0, activeTileLayer = null, loadedTileCount = 0;
-
-    function attachTileLayer(idx) {
-      if (activeTileLayer) map.removeLayer(activeTileLayer);
-      const src = tileSources[idx] || tileSources[0];
-      let srcLoaded = 0, srcErrors = 0;
-      activeTileLayer = L.tileLayer(src.url, { attribution: src.attr, maxZoom: 19 }).addTo(map);
-      activeTileLayer.on('tileload', () => { srcLoaded++; loadedTileCount++; });
-      activeTileLayer.on('tileerror', () => {
-        srcErrors++;
-        if (srcLoaded === 0 && srcErrors >= 3 && tileSourceIdx < tileSources.length - 1) {
-          tileSourceIdx++;
-          attachTileLayer(tileSourceIdx);
-        }
-      });
-    }
-    attachTileLayer(0);
-    setTimeout(() => {
-      if (loadedTileCount === 0 && tileSourceIdx < tileSources.length - 1) {
-        tileSourceIdx++;
-        attachTileLayer(tileSourceIdx);
-      }
-    }, 3500);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(map);
     setTimeout(() => map.invalidateSize(), 400);
 
     function setPickMode(m) { pickMode = m; document.getElementById('btnPickStart').classList.toggle('active-pick', m === 'start'); document.getElementById('btnPickEnd').classList.toggle('active-pick', m === 'end'); }
@@ -482,42 +427,29 @@
 
     async function updateRouteAndDistance() {
       if (deadheadLayer) { map.removeLayer(deadheadLayer); deadheadLayer = null; }
-
       if (startLatLng && currentVehicle === 'wanet') {
         const toPickup = await fetchOsrmKm(fleetLatLng, startLatLng);
         deadheadKm = toPickup.km;
-        if (toPickup.geometry) {
-          deadheadLayer = L.geoJSON(toPickup.geometry, { style: { color: '#d4a84f', weight: 3, dashArray: '6,6' } }).addTo(map);
-        }
-      } else {
-        deadheadKm = 0;
-      }
+        if (toPickup.geometry) deadheadLayer = L.geoJSON(toPickup.geometry, { style: { color: '#d4a84f', weight: 3, dashArray: '6,6' } }).addTo(map);
+      } else { deadheadKm = 0; }
       document.getElementById('warehouseKm').value = deadheadKm;
-      document.getElementById('warehouseDistText').textContent = deadheadKm + (lang === 'ar' ? ' كم' : ' km');
+      document.getElementById('warehouseDistText').textContent = deadheadKm + ' كم';
       updateDriverDistanceBanner();
 
       if (!startLatLng || !endLatLng) {
         tripKm = 0;
         if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
         document.getElementById('distanceKm').value = 0;
-        document.getElementById('distText').textContent = lang === 'ar' ? '0 كم' : '0 km';
+        document.getElementById('distText').textContent = '0 كم';
         calculateTotal();
         return;
       }
-
       const toDrop = await fetchOsrmKm(startLatLng, endLatLng);
       tripKm = toDrop.km;
       if (routeLayer) map.removeLayer(routeLayer);
       routeLayer = toDrop.geometry ? L.geoJSON(toDrop.geometry, { style: { color: '#0e1e36', weight: 5 } }).addTo(map) : L.polyline([startLatLng, endLatLng], { color: '#0e1e36', weight: 4 }).addTo(map);
-
       document.getElementById('distanceKm').value = tripKm;
-      document.getElementById('distText').textContent = tripKm + (lang === 'ar' ? ' كم' : ' km');
-
-      if (currentVehicle === 'wanet') {
-        map.fitBounds(L.latLngBounds([fleetLatLng, startLatLng, endLatLng]), { padding: [30, 30] });
-      } else {
-        map.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
-      }
+      document.getElementById('distText').textContent = tripKm + ' كم';
       calculateTotal();
     }
 
@@ -529,7 +461,7 @@
     }
     map.on('click', e => { if (pickMode === 'start') { placeMarker('start', e.latlng); setPickMode('end'); } else { placeMarker('end', e.latlng); } });
     function resetMapPins() { [startMarker, endMarker, deadheadLayer, routeLayer].forEach(l => l && map.removeLayer(l)); startMarker = endMarker = deadheadLayer = routeLayer = startLatLng = endLatLng = null; document.getElementById('startText').textContent = '-'; document.getElementById('endText').textContent = '-'; setPickMode('start'); updateRouteAndDistance(); }
-    function autoDetectClientLocation() { if (!navigator.geolocation || autoLocatedDone) return; autoLocatedDone = true; navigator.geolocation.getCurrentPosition(p => { const ll = L.latLng(p.coords.latitude, p.coords.longitude); if (!startLatLng) { placeMarker('start', ll, lang === 'ar' ? 'موقعي الحالي' : 'My Location'); map.setView(ll, 13); setPickMode('end'); } }, () => {}, { enableHighAccuracy: true, timeout: 6000 }); }
+    function autoDetectClientLocation() { if (!navigator.geolocation || autoLocatedDone) return; autoLocatedDone = true; navigator.geolocation.getCurrentPosition(p => { const ll = L.latLng(p.coords.latitude, p.coords.longitude); if (!startLatLng) { placeMarker('start', ll, 'موقعي الحالي'); map.setView(ll, 13); setPickMode('end'); } }, () => {}, { enableHighAccuracy: true, timeout: 6000 }); }
 
     function handleLiveMapSearch() {
       const q = document.getElementById('mapSearchInput').value.trim(), box = document.getElementById('searchSuggestions');
@@ -558,10 +490,7 @@
       document.getElementById('veh-dyna-box').classList.toggle('active', v === 'dyna_box');
       document.getElementById('veh-piece').classList.toggle('active', v === 'piece_shipping');
 
-      const isW = v === 'wanet';
-      const isClosed = v === 'dyna_box';
-      const isPiece = v === 'piece_shipping';
-
+      const isW = v === 'wanet', isClosed = v === 'dyna_box', isPiece = v === 'piece_shipping';
       document.getElementById('cargoNoticeBox').style.display = isPiece ? 'none' : 'block';
       document.getElementById('dynaExtrasBox').style.display = (isW || isPiece) ? 'none' : 'block';
       document.getElementById('closedDynaExtrasBox').style.display = isClosed ? 'block' : 'none';
@@ -582,11 +511,8 @@
       document.getElementById('bubbleWrapPrice').textContent = v === 'wanet' ? '+50' : (v === 'dyna_open' ? '+150' : '+300');
 
       if (!isW && !isPiece) {
-        document.getElementById('dynaInfoBox').textContent = isClosed
-          ? (lang === 'ar' ? 'دينا مغلقة: 500 ريال داخل الرياض.' : 'Enclosed Dyna: 500 SAR in Riyadh.')
-          : (lang === 'ar' ? 'دينا شبك: 250 ريال داخل الرياض.' : 'Mesh Dyna: 250 SAR in Riyadh.');
+        document.getElementById('dynaInfoBox').textContent = isClosed ? 'دينا مغلقة: 500 ريال داخل الرياض.' : 'دينا شبك: 250 ريال داخل الرياض.';
       }
-
       updateModeLabels();
       updateRouteAndDistance();
     }
@@ -597,29 +523,17 @@
       let base = 0;
       if (currentVehicle === 'wanet') {
         const dispatchFee = deadheadKm * 1;
-        const tripFee = km <= 4
-          ? 45
-          : (km <= 40
-            ? (45 + (km - 4) * ((130 - 45) / 36))
-            : (130 + (km - 40) * 1));
+        const tripFee = km <= 4 ? 45 : (km <= 40 ? (45 + (km - 4) * ((130 - 45) / 36)) : (130 + (km - 40) * 1));
         base = Math.round(dispatchFee + tripFee);
       } else if (currentVehicle === 'dyna_open') {
-        base = km <= 50
-          ? 250
-          : Math.round(250 + (km - 50) * 1.5);
+        base = km <= 50 ? 250 : Math.round(250 + (km - 50) * 1.5);
       } else {
-        base = km <= 50
-          ? 500
-          : Math.round(500 + (km - 50) * 1.5);
+        base = km <= 50 ? 500 : Math.round(500 + (km - 50) * 1.5);
       }
       const nW = currentVehicle === 'wanet' ? 20 : (currentVehicle === 'dyna_open' ? 50 : 200);
       const bW = currentVehicle === 'wanet' ? 50 : (currentVehicle === 'dyna_open' ? 150 : 300);
       const closedExtras = currentVehicle === 'dyna_box'
-        ? ((document.getElementById('closedLoading').checked ? 150 : 0)
-          + (document.getElementById('closedUnloading').checked ? 150 : 0)
-          + (bedroomCount * 100)
-          + (curtainCount * 50)
-          + (screenCount * 50))
+        ? ((document.getElementById('closedLoading').checked ? 150 : 0) + (document.getElementById('closedUnloading').checked ? 150 : 0) + (bedroomCount * 100) + (curtainCount * 50) + (screenCount * 50))
         : 0;
       const extras = (boxesCount * 5)
         + (currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 30 : 0)
@@ -630,7 +544,7 @@
         + (document.getElementById('normalWrap').checked ? nW : 0)
         + (document.getElementById('bubbleWrap').checked ? bW : 0);
       const total = base + extras;
-      document.getElementById('grandTotal').textContent = total + (lang === 'ar' ? ' ريال' : ' SAR');
+      document.getElementById('grandTotal').textContent = total + ' ريال';
       return total;
     }
 
@@ -639,150 +553,58 @@
       const btn = document.querySelector('#orderForm .btn-submit');
       const st = document.getElementById('statusMsg');
 
-      const dateEl = document.getElementById('pickupDate');
-      const nameEl = document.getElementById('clientName');
-      const phoneEl = document.getElementById('clientPhone');
-      const timeEl = document.getElementById('arrivalTime');
-      const descEl = document.getElementById('cargoDesc');
-
-      const pickupDate = (dateEl.value || '').trim();
-      const name = (nameEl.value || '').trim();
-      const phone = normalizeSaudiPhone((phoneEl.value || '').trim());
-      const time = (timeEl.value || '').trim();
-      const desc = (descEl.value || '').trim();
+      const pickupDate = (document.getElementById('pickupDate').value || '').trim();
+      const name = (document.getElementById('clientName').value || '').trim();
+      const phone = normalizeSaudiPhone((document.getElementById('clientPhone').value || '').trim());
+      const time = (document.getElementById('arrivalTime').value || '').trim();
+      const desc = (document.getElementById('cargoDesc').value || '').trim();
       const isPiece = currentVehicle === 'piece_shipping';
 
-      const showErr = (msg, targetEl) => {
-        st.className = 'status-msg err';
-        st.textContent = msg;
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetEl.focus({ preventScroll: true });
-        }
-      };
-
-      if (isPiece && (!startLatLng || !endLatLng)) {
-        return showErr(lang === 'ar' ? 'حدد موقع الاستلام وموقع التسليم على الخريطة أولاً.' : 'Please set both pickup and drop-off locations on the map.');
-      }
-      if (!pickupDate) return showErr(lang === 'ar' ? 'اختر التاريخ أولاً.' : 'Please select a date.', dateEl);
-      if (!time) return showErr(lang === 'ar' ? 'اختر الموعد أولاً.' : 'Please select a time.', timeEl);
-      if (!name) return showErr(lang === 'ar' ? 'اكتب الاسم.' : 'Please enter your name.', nameEl);
-      if (!phone) {
-        validateSaudiPhone();
-        return showErr(lang === 'ar' ? 'أدخل رقم تليفون سعودي صحيح (05XXXXXXXX).' : 'Enter a valid Saudi phone number (05XXXXXXXX).', phoneEl);
-      }
-      if (isPiece && piecePhotoDataUrls.length === 0) {
-        return showErr(lang === 'ar' ? 'أرفق صورة واحدة على الأقل للقطع.' : 'Please attach at least one photo of the items.', document.getElementById('piecePhotosInput'));
-      }
-      if (!isPiece && !desc) return showErr(lang === 'ar' ? 'اكتب توضيح الحمولة.' : 'Please describe the cargo.', descEl);
+      const showErr = (msg) => { st.className = 'status-msg err'; st.textContent = msg; };
+      if (!pickupDate) return showErr('اختر التاريخ أولاً.');
+      if (!time) return showErr('اختر الموعد أولاً.');
+      if (!name) return showErr('اكتب الاسم.');
+      if (!phone) { validateSaudiPhone(); return showErr('أدخل رقم تليفون سعودي صحيح (05XXXXXXXX).'); }
+      if (isPiece && piecePhotoDataUrls.length === 0) return showErr('أرفق صورة واحدة على الأقل للقطع.');
+      if (!isPiece && !desc) return showErr('اكتب توضيح الحمولة.');
 
       const orderNo = Number(getNextOrderNumber());
       const total = calculateTotal();
       const km = document.getElementById('distanceKm').value;
       const helpLoading = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 'نعم' : 'لا';
       const { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
-
-      const vehicleLabel = currentVehicle === 'wanet'
-        ? 'ونيت'
-        : (currentVehicle === 'dyna_open'
-          ? 'دينا شبك'
-          : (currentVehicle === 'dyna_box' ? 'دينا مغلقة' : 'شحن بالقطعة (من الباب للباب)'));
-
-      const closedNotes = [];
-      if (currentVehicle === 'dyna_box') {
-        if (document.getElementById('closedLoading').checked) closedNotes.push('تحميل');
-        if (document.getElementById('closedUnloading').checked) closedNotes.push('تنزيل');
-        if (bedroomCount > 0) closedNotes.push(`غرفة نوم: ${bedroomCount}`);
-        if (curtainCount > 0) closedNotes.push(`ستارة: ${curtainCount}`);
-        if (screenCount > 0) closedNotes.push(`شاشة: ${screenCount}`);
-      }
-      const closedSuffix = closedNotes.length ? ` | خدمات: ${closedNotes.join('، ')}` : '';
-      const photoSuffix = isPiece ? ` | عدد صور القطع: ${piecePhotoDataUrls.length}` : '';
-
-      const msg = (currentVehicle === 'wanet'
-        ? `المسافة من المستودع: ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
-        : `من: ${startLabel} | إلى: ${endLabel}`) + closedSuffix + photoSuffix;
-
+      const vehicleLabel = currentVehicle === 'wanet' ? 'ونيت' : (currentVehicle === 'dyna_open' ? 'دينا شبك' : (currentVehicle === 'dyna_box' ? 'دينا مغلقة' : 'شحن بالقطعة (من الباب للباب)'));
       const grandTotalText = isPiece ? 'سيتم التواصل للتسعير' : (total + ' ريال');
-      const cargoText = isPiece ? (desc || `شحن بالقطعة (${piecePhotoDataUrls.length} صور)`) : desc;
+      const msg = (currentVehicle === 'wanet' ? `المسافة من المستودع: ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}` : `من: ${startLabel} | إلى: ${endLabel}`);
 
       const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify({
-          order_number: orderNo,
-          kind: isPiece ? 'piece_shipping' : 'order',
-          vehicle_name: vehicleLabel,
-          client_name: name,
-          client_phone: phone,
-          distance_text: km + ' كم',
-          cargo_desc: cargoText,
-          grand_total: grandTotalText,
-          chat_message: `#${orderNo} | اليوم: ${pickupDate} ${time} | ${msg} | استلام: ${pickupUrl || '-'} | تسليم: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
-        })
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ order_number: orderNo, kind: isPiece ? 'piece_shipping' : 'order', vehicle_name: vehicleLabel, client_name: name, client_phone: phone, distance_text: km + ' كم', cargo_desc: desc || vehicleLabel, grand_total: grandTotalText, chat_message: `#${orderNo} | اليوم: ${pickupDate} ${time} | ${msg}` })
       });
 
       const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY
-        },
-        body: JSON.stringify({
-          order_number: orderNo,
-          vehicle_name: vehicleLabel,
-          client_name: name,
-          client_phone: phone,
-          pickup_date: pickupDate,
-          arrival_time: time,
-          distance_text: km + ' كم',
-          warehouse_distance_text: deadheadKm + ' كم',
-          grand_total: grandTotalText,
-          driver_help_loading: helpLoading,
-          cargo_desc: cargoText,
-          route_summary: msg,
-          pickup_map_url: pickupUrl,
-          dropoff_map_url: dropoffUrl,
-          route_map_url: routeUrl,
-          piece_photos: isPiece ? piecePhotoDataUrls : []
-        })
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
+        body: JSON.stringify({ order_number: orderNo, vehicle_name: vehicleLabel, client_name: name, client_phone: phone, pickup_date: pickupDate, arrival_time: time, distance_text: km + ' كم', grand_total: grandTotalText, driver_help_loading: helpLoading, cargo_desc: desc || vehicleLabel, route_summary: msg, pickup_map_url: pickupUrl, dropoff_map_url: dropoffUrl, route_map_url: routeUrl, piece_photos: isPiece ? piecePhotoDataUrls : [] })
       });
 
       const origBtnText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
-
+      btn.disabled = true; btn.textContent = 'جاري الإرسال...';
       try {
         const [supaRes, tgRes] = await Promise.allSettled([supaReq, tgReq]);
-        const supaOk = supaRes.status === 'fulfilled' && supaRes.value.ok;
-        const tgOk = tgRes.status === 'fulfilled' && tgRes.value.ok;
-
-        if (!supaOk && supaRes.status === 'fulfilled') {
-          console.error('Supabase error:', await supaRes.value.text().catch(() => ''));
-        }
-        if (!tgOk && tgRes.status === 'fulfilled') {
-          console.error('Telegram error:', await tgRes.value.text().catch(() => ''));
-        }
-
-        if (supaOk || tgOk) {
+        const supaStatus = supaRes.status === 'fulfilled' ? supaRes.value.status : 0;
+        const tgStatus = tgRes.status === 'fulfilled' ? tgRes.value.status : 0;
+        const ok = (supaStatus >= 200 && supaStatus < 300) || (tgStatus >= 200 && tgStatus < 300);
+        if (ok) {
           st.className = 'status-msg ok';
-          st.textContent = lang === 'ar'
-            ? `تم الإرسال — رقم الطلب #${orderNo}`
-            : `Submitted — Order #${orderNo}`;
+          st.textContent = `تم الإرسال — رقم الطلب #${orderNo}`;
         } else {
+          console.error('Submit failed:', { supaStatus, tgStatus, supaRes, tgRes });
           st.className = 'status-msg err';
-          st.textContent = lang === 'ar' ? 'تعذر الإرسال، حاول مرة أخرى' : 'Failed to submit, please try again';
+          st.textContent = 'تعذر الإرسال، حاول مرة أخرى';
         }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = origBtnText;
-      }
+      } finally { btn.disabled = false; btn.textContent = origBtnText; }
     }
 
     calculateTotal();
