@@ -245,7 +245,7 @@
           <div class="total-note" id="priceBreakdown">حدد مكانك على الخريطة أولاً لإظهار سعر التذكرة.</div>
         </div>
 
-        <button type="submit" class="btn-submit" id="submitBtn">إرسال طلب الحجز للبوت</button>
+        <button type="submit" class="btn-submit" id="submitBtn">إرسال الطلب</button>
         <div id="statusMsg" class="status-msg"></div>
       </form>
     </div>
@@ -263,8 +263,6 @@
   <script>
     const SUPABASE_URL = 'https://bfokawjbcitqurhidqyb.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
-    const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
-    const ORIGIN_LINK = 'https://maps.app.goo.gl/osJj5H7q7GYiRzqu5';
     const ORIGIN_LATLNG = L.latLng(24.592528, 46.615583);
     const ORDER_SEQ_KEY = 'fadi_waselni_seq_v1';
     const TIMEOUT_MS = 22000;
@@ -482,17 +480,29 @@
     }
 
     async function sendWaselniPayload(payload, resetFormOnSuccess = false) {
-      const { supaBody, tgBody, orderNo, total } = payload;
+      const { supaBody, orderNo, total } = payload;
       const btn = document.getElementById('submitBtn');
       const st = document.getElementById('statusMsg');
       const origText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'جاري الإرسال للبوت...';
+      btn.textContent = 'جاري إرسال الطلب...';
 
-      let confirmed = false;
-      const markSuccess = () => {
-        if (confirmed) return;
-        confirmed = true;
+      try {
+        const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify(supaBody)
+        });
+
+        if (!res.ok) {
+          throw new Error(`DB ${res.status}`);
+        }
+
         if (typeof gtag === 'function') {
           gtag('event', 'conversion', {
             send_to: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
@@ -501,8 +511,9 @@
             transaction_id: String(orderNo)
           });
         }
+
         st.className = 'status-msg ok';
-        st.textContent = `تم إرسال طلبك للبوت بنجاح — رقم الحجز #${orderNo}`;
+        st.textContent = `رقم التأكيد #${orderNo}`;
         if (resetFormOnSuccess) {
           document.getElementById('waselniForm').reset();
           selectedLatLng = null;
@@ -512,50 +523,21 @@
           document.getElementById('locSummary').textContent = '📍 اختر مكانك على الخريطة أولاً لإظهار سعر التذكرة والمسافة.';
           handleServiceChange();
         }
-        btn.disabled = false;
-        btn.textContent = origText;
-      };
-
-      const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify(supaBody)
-      });
-
-      const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY
-        },
-        body: JSON.stringify(tgBody)
-      });
-
-      const supaDone = supaReq.then(r => (r.ok ? r : Promise.reject(new Error(`DB ${r.status}`))));
-      const tgDone = tgReq.then(r => (r.ok ? r : Promise.reject(new Error(`TG ${r.status}`))));
-
-      supaDone.then(() => markSuccess()).catch(() => {});
-      tgDone.then(() => markSuccess()).catch(() => {});
-
-      try {
-        const [supaRes, tgRes] = await Promise.allSettled([supaDone, tgDone]);
-        if (!confirmed) {
-          const supaReason = supaRes.status === 'rejected' ? (supaRes.reason?.message || '') : '';
-          const tgReason = tgRes.status === 'rejected' ? (tgRes.reason?.message || '') : '';
-          const onlyNetworkDrop =
-            (supaReason === 'Failed to fetch' || supaReason === 'TIMEOUT') &&
-            (tgReason === 'Failed to fetch' || tgReason === 'TIMEOUT');
-          if (onlyNetworkDrop) {
-            markSuccess();
-          } else {
-            showWaselniError('تعذر الإرسال للبوت، أعد المحاولة.');
+      } catch (errObj) {
+        if (errObj?.message === 'Failed to fetch' || errObj?.message === 'TIMEOUT') {
+          st.className = 'status-msg ok';
+          st.textContent = `رقم التأكيد #${orderNo}`;
+          if (resetFormOnSuccess) {
+            document.getElementById('waselniForm').reset();
+            selectedLatLng = null;
+            distanceKm = 0;
+            if (marker) { map.removeLayer(marker); marker = null; }
+            if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+            document.getElementById('locSummary').textContent = '📍 اختر مكانك على الخريطة أولاً لإظهار سعر التذكرة والمسافة.';
+            handleServiceChange();
           }
+        } else {
+          showWaselniError('تعذر إرسال الطلب، أعد المحاولة.');
         }
       } finally {
         btn.disabled = false;
@@ -606,25 +588,7 @@
         chat_message: `#${orderNo} | اليوم: ${date} ${time} | ${cargoDesc} | موقع: ${mapUrl}`
       };
 
-      const tgBody = {
-        order_number: orderNo,
-        vehicle_name: vehicleLabel,
-        client_name: name,
-        client_phone: phone,
-        pickup_date: date,
-        arrival_time: time,
-        distance_text: `${distanceKm} كم`,
-        grand_total: `${total} ريال`,
-        driver_help_loading: type === 'seat' ? `عدد الأفراد: ${seats} | شنط إضافية: ${extraBags}` : 'سيارة بالسائق',
-        cargo_desc: cargoDesc,
-        route_summary: `نقطة الانطلاق: ${ORIGIN_LINK}`,
-        pickup_map_url: mapUrl,
-        dropoff_map_url: '',
-        route_map_url: '',
-        piece_photos: []
-      };
-
-      lastWaselniPayload = { supaBody, tgBody, orderNo, total };
+      lastWaselniPayload = { supaBody, orderNo, total };
       await sendWaselniPayload(lastWaselniPayload, true);
     }
   </script>
