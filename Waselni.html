@@ -175,15 +175,15 @@
 
         <div class="panel" id="seatPanel">
           <div class="info-pill">
-            📍 التوصيل من أمام بيتك في أي مكان بالرياض — التذكرة الأساسية <strong>160 ريال</strong> للفرد + <strong>2 ريال لكل كم</strong> بعد المسافة من نقطة الانطلاق المحددة على الخريطة.
+            📍 التوصيل من أمام بيتك في أي مكان بالرياض — يظهر سعر التذكرة وحساب المسافة بعد تحديد موقعك على الخريطة.
           </div>
           <div class="grid-3">
             <div>
               <label for="seatCity">الوجهة *</label>
               <select id="seatCity" onchange="calculateTotal()">
-                <option value="jeddah">جدة — 160 ريال</option>
-                <option value="madinah">المدينة المنورة — 160 ريال</option>
-                <option value="makkah">مكة المكرمة — 160 ريال</option>
+                <option value="jeddah">جدة</option>
+                <option value="madinah">المدينة المنورة</option>
+                <option value="makkah">مكة المكرمة</option>
               </select>
             </div>
             <div>
@@ -209,13 +209,13 @@
         </div>
 
         <div style="margin:14px 0 8px;">
-          <label>حدد موقعك على الخريطة (يتحدد تلقائياً أو بالبحث) *</label>
+          <label>حدد موقعك على الخريطة (بالبحث أو بالضغط على الخريطة) *</label>
           <div class="map-search-row">
             <input type="text" id="mapSearchInput" placeholder="ابحث عن حيك في الرياض (مثال: العريجاء، الملقا، النرجس)..." />
             <button type="button" class="btn-search" onclick="searchLocation()">🔍 بحث</button>
           </div>
           <div id="map"></div>
-          <div class="loc-summary" id="locSummary">📍 جاري تحديد موقعك أو اضغط على الخريطة...</div>
+          <div class="loc-summary" id="locSummary">📍 اختر مكانك على الخريطة أولاً لإظهار سعر التذكرة والمسافة.</div>
         </div>
 
         <div class="grid-2">
@@ -248,8 +248,8 @@
 
         <div class="total-box">
           <strong>السعر التقديري الإجمالي</strong>
-          <span class="total-number" id="grandTotal">0 ريال</span>
-          <div class="total-note" id="priceBreakdown">اختر نوع الخدمة لعرض تفاصيل السعر.</div>
+          <span class="total-number" id="grandTotal">—</span>
+          <div class="total-note" id="priceBreakdown">حدد مكانك على الخريطة أولاً لإظهار سعر التذكرة.</div>
         </div>
 
         <button type="submit" class="btn-submit" id="submitBtn">إرسال طلب الحجز للبوت</button>
@@ -370,16 +370,6 @@
 
     map.on('click', e => setPin(e.latlng));
 
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(p => {
-        const ll = L.latLng(p.coords.latitude, p.coords.longitude);
-        if (!selectedLatLng) {
-          map.setView(ll, 13);
-          setPin(ll, 'موقعي الحالي');
-        }
-      }, () => {}, { enableHighAccuracy: true, timeout: 6000 });
-    }
-
     async function searchLocation() {
       const q = document.getElementById('mapSearchInput').value.trim();
       if (!q) return;
@@ -429,10 +419,16 @@
       const totalEl = document.getElementById('grandTotal');
       const noteEl = document.getElementById('priceBreakdown');
 
+      if (!selectedLatLng) {
+        totalEl.textContent = '—';
+        noteEl.textContent = 'حدد مكانك على الخريطة أولاً لإظهار سعر التذكرة.';
+        return null;
+      }
+
       if (!type) {
-        totalEl.textContent = '0 ريال';
+        totalEl.textContent = '—';
         noteEl.textContent = 'اختر نوع الخدمة لعرض تفاصيل السعر.';
-        return 0;
+        return null;
       }
 
       if (type === 'car') {
@@ -518,6 +514,11 @@
         st.textContent = `تم إرسال طلبك للبوت بنجاح — رقم الحجز #${orderNo}`;
         if (resetFormOnSuccess) {
           document.getElementById('waselniForm').reset();
+          selectedLatLng = null;
+          distanceKm = 0;
+          if (marker) { map.removeLayer(marker); marker = null; }
+          if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+          document.getElementById('locSummary').textContent = '📍 اختر مكانك على الخريطة أولاً لإظهار سعر التذكرة والمسافة.';
           handleServiceChange();
         }
         btn.disabled = false;
@@ -589,14 +590,14 @@
 
       const err = msg => { st.className = 'status-msg err'; st.textContent = msg; };
 
+      if (!selectedLatLng) return err('حدد مكانك على الخريطة أولاً.');
       if (!type) return err('اختر نوع الخدمة (سيارة كاملة أو كرسي فقط).');
       if (!name) return err('اكتب الاسم.');
       if (!phone) { validatePhone(); return err('أدخل رقم هاتف سعودي صحيح (05XXXXXXXX).'); }
       if (!date || !time) return err('اختر تاريخ وموعد الرحلة.');
-      if (!selectedLatLng) return err('حدد موقعك على الخريطة.');
 
       const orderNo = getNextOrderNumber();
-      const total = calculateTotal();
+      const total = calculateTotal() ?? 0;
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${selectedLatLng.lat.toFixed(6)},${selectedLatLng.lng.toFixed(6)}`;
       const summary = document.getElementById('priceBreakdown').textContent;
       const vehicleLabel = type === 'car' ? 'وصلني - سيارة خاصة' : 'وصلني - فرد/كرسي';
