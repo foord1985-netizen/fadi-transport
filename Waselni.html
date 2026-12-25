@@ -327,7 +327,7 @@
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
     const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
     const ORIGIN_LINK = 'https://maps.app.goo.gl/FutjT5cp1v33UGtHA?g_st=ac';
-    const ORIGIN_LATLNG = L.latLng(24.592528, 46.615583);
+    const ORIGIN_LATLNG = L.latLng(24.6411967, 46.7171338);
     const RIYADH_BOUNDS = L.latLngBounds([24.35, 46.20], [25.15, 47.20]);
     const ORDER_SEQ_KEY = 'fadi_waselni_seq_v1';
     const TIMEOUT_MS = 22000;
@@ -385,7 +385,7 @@
       maxBounds: RIYADH_BOUNDS,
       maxBoundsViscosity: 1.0,
       minZoom: 10
-    }).setView([24.6877, 46.7219], 11);
+    }).setView([24.6411967, 46.7171338], 11);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
     setTimeout(() => map.invalidateSize(), 400);
 
