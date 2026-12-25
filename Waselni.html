@@ -25,10 +25,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "كيف يتم احتساب سعر خدمة راكب (عمرة أو سفر) من الرياض؟",
+        "name": "ما أسعار راكب في باقة العمرة؟",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "في باقة العمرة يظهر خيار 3 أيام بسعر 150 ريال أو 5 أيام بسعر 180 ريال، وفي باقة السفر يبدأ السعر من 160 ريال ويضاف عليه فرق المسافة داخل الرياض من نقطة الانطلاق (50 ريال حتى 3 كم، 70 ريال من 3 إلى 10 كم، 80 ريال من 10 إلى 30 كم، 100 ريال من 30 إلى 50 كم)."
+          "text": "تتوفر باقة 3 أيام بسعر 150 ريال وباقة 5 أيام بسعر 180 ريال للراكب الواحد، وسيتم التواصل معك فور الطلب."
         }
       },
       {
@@ -192,7 +192,7 @@
 
         <div class="panel" id="seatPanel">
           <div class="info-pill">
-            📍 التوصيل من أمام بيتك داخل الرياض فقط — اختر (عمرة أو سفر) وحدد موقعك على الخريطة.
+            سيتم التواصل معك فور الطلب
           </div>
           <div class="grid-3">
             <div>
@@ -240,7 +240,7 @@
             </div>
           </div>
           <div style="font-size:12px; color:var(--muted); font-weight:700;">
-            * في السفر يبدأ السعر من 160 ريال للراكب + زيادة المسافة داخل الرياض (حتى 3 كم: 50 | 3–10 كم: 70 | 10–30 كم: 80 | 30–50 كم: 100 ريال) + شنط إضافية (50 ريال).
+            سيتم التواصل معك فور الطلب
           </div>
         </div>
 
@@ -303,8 +303,8 @@
         <div class="faq-a">تتوفر باقة 3 أيام بسعر 150 ريال وباقة 5 أيام بسعر 180 ريال للراكب الواحد.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">كيف يُحسب سعر راكب في باقة السفر؟</div>
-        <div class="faq-a">يبدأ من 160 ريال للراكب، وتُضاف زيادة المسافة من نقطة الانطلاق داخل الرياض: 50 ريال (حتى 3 كم)، 70 ريال (3–10 كم)، 80 ريال (10–30 كم)، 100 ريال (30–50 كم)، بالإضافة إلى 50 ريال لكل شنطة إضافية.</div>
+        <div class="faq-q">متى يتم تأكيد الحجز؟</div>
+        <div class="faq-a">سيتم التواصل معك فور الطلب</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">هل يمكن اختيار موقع خارج مدينة الرياض؟</div>
@@ -480,13 +480,13 @@
 
       if (!selectedLatLng) {
         totalEl.textContent = '—';
-        noteEl.textContent = 'حدد نقطة الانطلاق داخل الرياض على الخريطة أولاً لإظهار السعر.';
+        noteEl.textContent = 'سيتم التواصل معك فور الطلب';
         return null;
       }
 
       if (!type) {
         totalEl.textContent = '—';
-        noteEl.textContent = 'اختر نوع الخدمة لعرض تفاصيل السعر.';
+        noteEl.textContent = 'سيتم التواصل معك فور الطلب';
         return null;
       }
 
@@ -495,7 +495,7 @@
         const total = model === 'camry' ? 1500 : 1700;
         const cityText = document.getElementById('travelCity').options[document.getElementById('travelCity').selectedIndex].text;
         totalEl.textContent = total + ' ريال';
-        noteEl.textContent = `سيارة خاصة بالسائق إلى ${cityText}`;
+        noteEl.textContent = `سيارة خاصة بالسائق إلى ${cityText} — سيتم التواصل معك فور الطلب`;
         return total;
       }
 
@@ -508,7 +508,7 @@
         const unitPrice = days === '5' ? 180 : 150;
         const total = (seats * unitPrice) + bagsFee;
         totalEl.textContent = total + ' ريال';
-        noteEl.textContent = `راكب — عمرة ${days} أيام (${seats} × ${unitPrice} = ${seats * unitPrice}) + شنط إضافية (${extraBags} × 50 = ${bagsFee})`;
+        noteEl.textContent = `راكب — عمرة ${days} أيام (${seats}) • سيتم التواصل معك فور الطلب`;
         return total;
       }
 
@@ -516,7 +516,7 @@
       const total = baseFare + distFee + bagsFee;
       const cityText = document.getElementById('seatCity').options[document.getElementById('seatCity').selectedIndex].text;
       totalEl.textContent = total + ' ريال';
-      noteEl.textContent = `راكب — سفر إلى ${cityText} (${seats} × 160 = ${baseFare}) + مسافة ${distanceKm} كم (+${distFee}) + شنط إضافية (${extraBags} × 50 = ${bagsFee})`;
+      noteEl.textContent = `راكب — سفر إلى ${cityText} (${seats}) • سيتم التواصل معك فور الطلب`;
       return total;
     }
 
