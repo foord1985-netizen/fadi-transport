@@ -240,7 +240,6 @@
 
         <div class="addons-grid" id="generalAddonsGrid">
           <label class="addon-item" for="fragileGlass"><input type="checkbox" id="fragileGlass" onchange="calculateTotal()" /><span data-ar="زجاج قابل للكسر" data-en="Fragile Glass">زجاج قابل للكسر</span></label>
-          <label class="addon-item" for="driverHelp" id="wrapDriverHelp"><input type="checkbox" id="driverHelp" onchange="calculateTotal()" /><span data-ar="مساعدة السائق في التحميل" data-en="Driver Help in Loading">مساعدة السائق في التحميل</span><span class="addon-price">+30</span></label>
           <label class="addon-item" for="extraWorker" id="wrapExtraWorker"><input type="checkbox" id="extraWorker" onchange="calculateTotal()" /><span data-ar="عامل إضافي" data-en="Extra Worker">عامل إضافي</span><span class="addon-price">+30</span></label>
           <label class="addon-item" for="normalWrap"><input type="checkbox" id="normalWrap" onchange="calculateTotal()" /><span data-ar="تغليف عادي" data-en="Normal Wrapping">تغليف عادي</span><span class="addon-price" id="normalWrapPrice">+20</span></label>
           <label class="addon-item" for="bubbleWrap"><input type="checkbox" id="bubbleWrap" onchange="calculateTotal()" /><span data-ar="تغليف فقاعات" data-en="Bubble Wrap">تغليف فقاعات</span><span class="addon-price" id="bubbleWrapPrice">+50</span></label>
@@ -632,7 +631,6 @@
       document.getElementById('totalPriceBox').style.display = isPiece ? 'none' : 'flex';
       document.getElementById('quoteContactBanner').style.display = isPiece ? 'block' : 'none';
 
-      document.getElementById('wrapDriverHelp').style.display = isW ? 'flex' : 'none';
       document.getElementById('wrapExtraWorker').style.display = isW ? 'flex' : 'none';
       document.getElementById('normalWrapPrice').textContent = v === 'wanet' ? '+20' : (v === 'dyna_open' ? '+50' : '+200');
       document.getElementById('bubbleWrapPrice').textContent = v === 'wanet' ? '+50' : (v === 'dyna_open' ? '+150' : '+300');
@@ -678,7 +676,6 @@
           + (screenCount * 50))
         : 0;
       const extras = (boxesCount * 5)
-        + (currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 30 : 0)
         + (currentVehicle === 'wanet' && document.getElementById('extraWorker').checked ? 30 : 0)
         + (currentVehicle !== 'wanet' && document.getElementById('kitchenInstall').checked ? 100 : 0)
         + (currentVehicle !== 'wanet' ? acCount * 150 : 0)
@@ -833,7 +830,6 @@
       const orderNo = Number(getNextOrderNumber());
       const total = calculateTotal();
       const km = tripKm;
-      const helpLoading = currentVehicle === 'wanet' && document.getElementById('driverHelp').checked ? 'نعم' : 'لا';
       const { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
 
       const vehicleLabel = currentVehicle === 'wanet'
@@ -881,7 +877,6 @@
         arrival_time: time,
         distance_text: km + ' كم',
         grand_total: grandTotalText,
-        driver_help_loading: helpLoading,
         cargo_desc: cargoText,
         route_summary: msg,
         pickup_map_url: pickupUrl,
