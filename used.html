@@ -93,6 +93,10 @@
       box-shadow: 0 12px 30px rgba(14,30,54,0.08);
       border-top: 4px solid var(--navy);
     }
+    .quick-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .quick-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 14px; border-radius: 12px; text-decoration: none; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 900; border: 2px solid transparent; cursor: pointer; }
+    .quick-btn.call { background: var(--navy); color: var(--gold-bright); border-color: var(--gold); }
+    .quick-btn.wa { background: #15803d; color: #fff; border-color: #166534; }
     .lead-banner {
       background: #fffbeb;
       border: 1.5px solid #fcd34d;
@@ -299,6 +303,11 @@
 
   <section class="section-wrap">
     <div class="card-box">
+      <div class="quick-actions-grid">
+        <a href="tel:0530395663" class="quick-btn call" data-ar="📞 اتصال مباشر" data-en="📞 Call Now">📞 اتصال مباشر</a>
+        <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%A3%D8%AB%D8%A7%D8%AB%20%D8%A3%D9%88%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%D8%A9." target="_blank" rel="noopener" class="quick-btn wa" data-ar="💬 رسالة واتساب" data-en="💬 WhatsApp">💬 رسالة واتساب</a>
+      </div>
+
       <div class="lead-banner" data-ar="نقدم خدمة عرض أثاثك والأجهزة المستعملة أو التي ترغب ببيعها لتجار ومعارض الأثاث المستعمل أو التخلص منها." data-en="We offer a service to list your used furniture and appliances for sale to dealers and showrooms, or for disposal.">
         نقدم خدمة عرض أثاثك والأجهزة المستعملة أو التي ترغب ببيعها لتجار ومعارض الأثاث المستعمل أو التخلص منها.
       </div>
