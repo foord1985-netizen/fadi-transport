@@ -43,6 +43,11 @@
     .card-box { background:#fff; border-radius:16px; padding:24px; box-shadow:0 12px 30px rgba(14,30,54,0.08); border-top:4px solid var(--navy); }
     .sec-title { font-size:22px; font-weight:900; color:var(--navy); margin-bottom:4px; }
     .sec-sub { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .quick-actions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-bottom:16px; }
+    .quick-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 14px; border-radius:12px; text-decoration:none; font-family:'Cairo',sans-serif; font-size:15px; font-weight:900; border:2px solid transparent; cursor:pointer; }
+    .quick-btn.call { background:var(--navy); color:var(--gold-bright); border-color:var(--gold); }
+    .quick-btn.wa { background:#15803d; color:#fff; border-color:#166534; }
+    .quick-btn.calc { background:#fffbeb; color:var(--navy-dark); border-color:var(--gold); }
     .notice-box { background:#fffbeb; border:1.5px solid #fcd34d; color:#92400e; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:800; margin-bottom:18px; }
     .driver-dist-banner { background:#eff6ff; border:1.5px solid #93c5fd; color:#1e3a8a; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:900; margin-bottom:14px; text-align:center; }
     .vehicle-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:18px; }
@@ -149,6 +154,13 @@
     <div class="card-box">
       <h2 class="sec-title" data-ar="اشحن أثاثك بتحديد السعر والخدمات المطلوبة" data-en="Ship Your Furniture with Exact Pricing & Services">اشحن أثاثك بتحديد السعر والخدمات المطلوبة</h2>
       <p class="sec-sub" data-ar="شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن." data-en="Shipping goods and items to most countries, with local and intercity moving.">شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن.</p>
+
+      <div class="quick-actions-grid" id="quickActionsBar">
+        <a href="tel:0530395663" class="quick-btn call" data-ar="📞 اتصال مباشر" data-en="📞 Call Now">📞 اتصال مباشر</a>
+        <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%A9%20%D9%86%D9%82%D9%84%20%D8%A3%D8%BA%D8%B1%D8%A7%D8%B6." target="_blank" rel="noopener" class="quick-btn wa" data-ar="💬 رسالة واتساب" data-en="💬 WhatsApp">💬 رسالة واتساب</a>
+        <button type="button" class="quick-btn calc" onclick="focusCalculator()" data-ar="🧮 تحديد السعر بنفسك" data-en="🧮 Price It Yourself">🧮 تحديد السعر بنفسك</button>
+      </div>
+
       <div class="notice-box" id="cargoNoticeBox" data-ar="عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت." data-en="Please describe your cargo accurately, especially for the pickup truck.">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
 
       <div class="vehicle-grid">
@@ -205,7 +217,7 @@
           <div class="photo-previews" id="photoPreviews"></div>
         </div>
 
-        <div style="margin-bottom:14px;"><label id="cargoDescLabel" data-ar="توضيح الحمولة" data-en="Cargo Description">توضيح الحمولة</label><textarea id="cargoDesc" required></textarea></div>
+        <div style="margin-bottom:14px;"><label id="cargoDescLabel" data-ar="توضيح الحمولة (اختياري)" data-en="Cargo Description (Optional)">توضيح الحمولة (اختياري)</label><textarea id="cargoDesc"></textarea></div>
 
         <div class="dyna-extras-box" id="dynaExtrasBox">
           <div class="grid-2" style="margin-bottom:0;">
@@ -268,6 +280,11 @@
 
     let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
     let lastPayload = null;
+
+    function focusCalculator() {
+      const el = document.getElementById('pricing-calc');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
     (function initPickupDate() {
       const dateEl = document.getElementById('pickupDate');
@@ -393,7 +410,7 @@
         : (lang === 'ar' ? 'موعد التحميل (5 ص - 10 م)' : 'Pickup Time (5 AM - 10 PM)');
       document.getElementById('cargoDescLabel').textContent = isPiece
         ? (lang === 'ar' ? 'تفاصيل القطع (اختياري)' : 'Item Details (Optional)')
-        : (lang === 'ar' ? 'توضيح الحمولة' : 'Cargo Description');
+        : (lang === 'ar' ? 'توضيح الحمولة (اختياري)' : 'Cargo Description (Optional)');
       document.getElementById('submitOrderBtn').textContent = isPiece
         ? (lang === 'ar' ? 'إرسال طلب تسعير بالقطعة' : 'Submit Piece Shipping Request')
         : (lang === 'ar' ? 'إرسال الطلب وتأكيد السعر' : 'Submit Order & Confirm Price');
@@ -812,7 +829,6 @@
       if (isPiece && photosToSend.length === 0) {
         return showErr(lang === 'ar' ? 'أرفق صورة واحدة على الأقل للقطع.' : 'Please attach at least one photo of the items.', document.getElementById('piecePhotosInput'));
       }
-      if (!isPiece && !desc) return showErr(lang === 'ar' ? 'اكتب توضيح الحمولة.' : 'Please describe the cargo.', descEl);
 
       const orderNo = Number(getNextOrderNumber());
       const total = calculateTotal();
@@ -842,7 +858,7 @@
         : `من: ${startLabel} | إلى: ${endLabel}`) + closedSuffix + photoSuffix;
 
       const grandTotalText = isPiece ? 'سيتم التواصل للتسعير' : (total + ' ريال');
-      const cargoText = isPiece ? (desc || `شحن بالقطعة (${photosToSend.length} صور)`) : desc;
+      const cargoText = desc || (isPiece ? `شحن بالقطعة (${photosToSend.length} صور)` : 'غير محدد');
 
       const supaBody = {
         order_number: orderNo,
