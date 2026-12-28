@@ -74,8 +74,8 @@
     }
     .hero-inner { max-width: 980px; margin: 0 auto; }
     .emblem-box {
-      width: 138px;
-      height: 92px;
+      width: 158px;
+      height: 104px;
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 10px 26px rgba(0,0,0,0.38);
@@ -266,15 +266,14 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <!-- شعار/علم يتغير حسب التبويب -->
       <div class="emblem-box" id="heroEmblem"></div>
 
       <h1 id="heroTitle">اشحن من الرياض وجميع مدن المملكة إلى جميع مدن لبنان وشحن السيارات</h1>
       <div class="hero-badge" id="heroBadge">أسرع شحن للبنان من الباب للباب</div>
-      <p id="heroSub">لشحن الأجهزة والأثاث وكافة أغراضك المراد شحنها للبنان — بالإضافة إلى الشحن إلى الأردن والخليج وشحن البضائع الدولي.</p>
+      <p id="heroSub">لشحن الأجهزة والأثاث وكافة أغراضك المراد شحنها للبنان — مع ترتيب إجراءات الشحن والتخليص الجمركي.</p>
       <div class="quick-actions-grid">
         <a href="tel:0530395663" class="quick-btn call">📞 اتصال مباشر: 0530395663</a>
-        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A." target="_blank" rel="noopener" class="quick-btn wa">💬 واتساب: 0530395663</a>
+        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D8%A5%D9%84%D9%89%20%D9%84%D8%A8%D9%86%D8%A7%D9%86." target="_blank" rel="noopener" class="quick-btn wa">💬 واتساب: 0530395663</a>
       </div>
     </div>
   </section>
@@ -282,10 +281,10 @@
   <div class="wrap">
     <!-- التبويبات الأربعة -->
     <div class="tabs-bar">
-      <button type="button" class="tab-btn active" onclick="openTab('tab-lebanon', this)">🇱🇧 1. شحن إلى لبنان</button>
-      <button type="button" class="tab-btn" onclick="openTab('tab-jordan', this)">🇯🇴 2. الشحن للأردن</button>
-      <button type="button" class="tab-btn" onclick="openTab('tab-gulf', this)">🏛️ 3. الشحن للخليج</button>
-      <button type="button" class="tab-btn" onclick="openTab('tab-freight', this)">🌍 4. شحن البضائع والشحن الدولي</button>
+      <button type="button" class="tab-btn active" onclick="openTab('tab-lebanon', this)">1. شحن إلى لبنان</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab-jordan', this)">2. الشحن للأردن</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab-gulf', this)">3. الشحن للخليج</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab-freight', this)">4. شحن البضائع والشحن الدولي</button>
     </div>
 
     <!-- ======================= 1. تبويب لبنان ======================= -->
@@ -760,12 +759,19 @@
           <circle cx="46" cy="100" r="6" fill="#ce1126"/>
         </svg>`,
       'tab-gulf': `
-        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="علم مجلس التعاون الخليجي">
-          <rect width="300" height="200" fill="#0e2a47"/>
-          <rect x="0" y="168" width="300" height="32" fill="#d4a84f"/>
-          <circle cx="150" cy="92" r="56" fill="none" stroke="#d4a84f" stroke-width="5"/>
-          <path d="M122 68 Q152 58 176 80 Q188 96 172 118 Q154 134 132 122 Q144 102 138 86 Z" fill="#d4a84f"/>
-          <text x="150" y="190" text-anchor="middle" fill="#0e1e36" font-size="22" font-weight="900" font-family="Cairo,sans-serif">GCC</text>
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار مجلس التعاون الخليجي">
+          <defs>
+            <linearGradient id="gccBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b1d33"/>
+              <stop offset="100%" stop-color="#17355c"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="200" fill="url(#gccBg)"/>
+          <circle cx="150" cy="86" r="54" fill="none" stroke="#d4a84f" stroke-width="5"/>
+          <circle cx="150" cy="86" r="46" fill="none" stroke="rgba(234,179,8,0.35)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="M126 58 L156 54 L177 72 L182 96 L168 118 L149 125 L134 112 L141 93 L131 74 Z" fill="#eab308"/>
+          <rect x="24" y="152" width="252" height="34" rx="8" fill="rgba(212,168,79,0.16)" stroke="#d4a84f" stroke-width="1.5"/>
+          <text x="150" y="175" text-anchor="middle" fill="#eab308" font-size="18" font-weight="900" font-family="Cairo,sans-serif">مجلس التعاون الخليجي</text>
         </svg>`,
       'tab-freight': `
         <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="الكرة الأرضية للشحن الدولي">
