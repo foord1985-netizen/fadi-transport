@@ -32,7 +32,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فدي للنقليات | FADI TRANSPORT — شحن دولي وداخلي ولوجستيات</title>
   <meta name="description" content="فدي للنقليات: شحن دولي وداخلي، ونيت بالرياض، دينا، شحن بالقطعة، وتوصيل ركاب مع ربط مباشر للاتصال والواتساب والبوت." />
-  <link rel="canonical" href="https://fadi-transport.vercel.app/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -55,12 +54,12 @@
     .nav-links a, .dd-trigger { color:var(--navy); text-decoration:none; font-size:14px; font-weight:800; background:none; border:none; font-family:'Cairo',sans-serif; cursor:pointer; padding:6px 4px; }
     .nav-links a:hover, .nav-links a.active, .dd-trigger:hover { color:#b48224; }
     .dropdown-wrap { position:relative; }
-    .dropdown-panel { display:none; position:absolute; top:100%; inset-inline-end:0; width:min(780px, 94vw); background:#fff; border:2px solid var(--navy); border-top:4px solid var(--gold); border-radius:12px; box-shadow:0 20px 45px rgba(14,30,54,0.22); padding:16px; z-index:1200; max-height:72vh; overflow-y:auto; }
+    .dropdown-panel { display:none; position:absolute; top:100%; inset-inline-end:0; width:min(820px, 94vw); background:#fff; border:2px solid var(--navy); border-top:4px solid var(--gold); border-radius:12px; box-shadow:0 20px 45px rgba(14,30,54,0.22); padding:16px; z-index:1200; max-height:74vh; overflow-y:auto; }
     .dropdown-wrap.open .dropdown-panel { display:block; }
-    .dd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:14px; }
-    .dd-group strong { display:block; color:var(--navy); font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px; margin-bottom:6px; }
-    .dd-group a { display:block; font-size:12.5px; font-weight:700; color:#334155; padding:3px 0; text-decoration:none; }
-    .dd-group a:hover { color:#b48224; }
+    .dd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:14px; }
+    .dd-group strong { display:block; color:var(--navy); font-size:13px; border-bottom:2px solid var(--gold); padding-bottom:4px; margin-bottom:6px; }
+    .dd-group a { display:block; font-size:12.5px; font-weight:700; color:#1e293b; padding:4px 6px; border-radius:6px; text-decoration:none; }
+    .dd-group a:hover { color:#fff; background:var(--navy); }
     .gold-ticker { background:linear-gradient(90deg,#b98b2e 0%,#eab308 50%,#b98b2e 100%); color:var(--navy-dark); overflow:hidden; white-space:nowrap; border-bottom:2px solid var(--navy-dark); }
     .gold-ticker a { display:inline-flex; gap:42px; color:var(--navy-dark); text-decoration:none; font-weight:900; font-size:15px; padding:8px 16px; animation:tickerMove 22s linear infinite; }
     @keyframes tickerMove { 0%{transform:translateX(0)} 100%{transform:translateX(50%)} }
@@ -134,10 +133,24 @@
     .status-msg.ok { display:block; background:#dcfce7; color:#166534; }
     .status-msg.err { display:block; background:#fee2e2; color:#991b1b; }
     .retry-btn { margin-top:10px; background:#991b1b; color:#fff; border:none; border-radius:8px; padding:8px 16px; font-family:'Cairo',sans-serif; font-weight:900; cursor:pointer; }
-    .routes-directory { margin-top:26px; }
-    .routes-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-    .route-pill { background:#f8fafc; border:1px solid var(--border); color:var(--navy); text-decoration:none; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:800; }
-    .route-pill:hover { border-color:var(--gold); background:#fffbeb; }
+
+    /* مسطيلات ملونة وظاهرة لدليل الصفحات */
+    .routes-directory { margin-top:26px; padding:18px; border-radius:14px; background:#f8fafc; border:1.5px solid #cbd5e1; }
+    .routes-dir-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+    .routes-filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .filter-chip { border:1.5px solid var(--navy); background:#fff; color:var(--navy); border-radius:999px; padding:5px 12px; font-family:'Cairo',sans-serif; font-size:12px; font-weight:900; cursor:pointer; }
+    .filter-chip.active { background:var(--navy); color:var(--gold-bright); }
+    .routes-search { max-width:280px; padding:7px 12px !important; font-size:13px !important; background:#fff !important; }
+    .routes-tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:10px; margin-top:10px; }
+    .route-tile { display:flex; flex-direction:column; justify-content:space-between; gap:4px; padding:11px 13px; border-radius:11px; text-decoration:none; font-weight:900; font-size:13px; box-shadow:0 4px 10px rgba(14,30,54,0.08); transition:transform .15s ease, box-shadow .15s ease; border:1px solid rgba(0,0,0,0.08); }
+    .route-tile:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(14,30,54,0.16); }
+    .route-tile small { font-size:10.5px; font-weight:700; opacity:0.9; direction:ltr; text-align:start; }
+    .tile-intl { background:linear-gradient(135deg,#0e1e36,#1d4ed8); color:#fff; }
+    .tile-gcc { background:linear-gradient(135deg,#92400e,#eab308); color:#081224; }
+    .tile-asia { background:linear-gradient(135deg,#065f46,#10b981); color:#fff; }
+    .tile-ksa { background:linear-gradient(135deg,#1e3a8a,#0ea5e9); color:#fff; }
+    .tile-spec { background:linear-gradient(135deg,#581c87,#a855f7); color:#fff; }
+
     .bot-drawer { display:none; position:fixed; bottom:20px; inset-inline-start:20px; width:min(360px,92vw); background:#fff; border:2px solid var(--navy); border-radius:14px; box-shadow:0 20px 45px rgba(14,30,54,0.28); z-index:1500; overflow:hidden; }
     .bot-drawer.open { display:block; }
     .bot-head { background:var(--navy); color:var(--gold-bright); padding:12px 14px; display:flex; justify-content:space-between; align-items:center; font-weight:900; }
@@ -186,7 +199,6 @@
           <div class="dropdown-panel" id="routesDropdownPanel"></div>
         </div>
         <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
-        <a href="lebanon.html" data-ar="شحن إلى لبنان" data-en="Shipping to Lebanon">شحن إلى لبنان</a>
         <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
         <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a>
@@ -317,9 +329,13 @@
         <div id="statusMsg" class="status-msg"></div>
       </form>
 
-      <div class="routes-directory">
-        <h3 class="sec-title" style="font-size:18px;" data-ar="دليل صفحات الشحن والنقل (36 مساراً)" data-en="Shipping & Transport Directory (36 Routes)">دليل صفحات الشحن والنقل (36 مساراً)</h3>
-        <div class="routes-chips" id="routesChips"></div>
+      <div class="routes-directory" id="routesDirectory">
+        <div class="routes-dir-head">
+          <h3 class="sec-title" style="font-size:18px;margin:0;" data-ar="دليل صفحات الشحن والنقل (36 مساراً)" data-en="Shipping & Transport Directory (36 Routes)">دليل صفحات الشحن والنقل (36 مساراً)</h3>
+          <input type="text" id="routesSearchInput" class="routes-search" placeholder="ابحث عن صفحة أو دولة..." oninput="renderRoutesMenu()" />
+        </div>
+        <div class="routes-filter-bar" id="routesFilterBar"></div>
+        <div class="routes-tiles" id="routesChips"></div>
       </div>
     </div>
   </section>
@@ -340,7 +356,6 @@
 
   <footer>
     <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
-    <a href="lebanon.html" data-ar="شحن إلى لبنان" data-en="Shipping to Lebanon">شحن إلى لبنان</a> |
     <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
     <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a> |
@@ -357,26 +372,17 @@
     const NORMAL_TIMEOUT_MS = 22000;
     const PIECE_TIMEOUT_MS = 35000;
 
-    let lang = 'ar';
-    let currentVehicle = 'wanet';
-    let boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0;
-    let deadheadKm = 0, tripKm = 0;
-    let deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null;
-    let startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-';
-    let pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
-    let lastPayload = null;
-
     const ROUTES_CATALOG = [
-      { groupAr: 'الشحن الدولي والأنماط', groupEn: 'International & Modes', items: [
-        { slug: 'lebanon', ar: 'شحن للبنان', en: 'Shipping to Lebanon', lang: 'ar' },
-        { slug: 'lebanon', ar: 'شحن لبيروت', en: 'Shipping to Beirut', lang: 'ar' },
+      { key: 'intl', tileClass: 'tile-intl', groupAr: 'الشحن الدولي والأنماط', groupEn: 'International & Modes', items: [
+        { slug: 'shipping-lebanon', href: 'shipping-to-lebanon-furniture-cars-appliances.html', ar: 'شحن للبنان', en: 'Shipping to Lebanon', lang: 'ar' },
+        { slug: 'shipping-beirut', href: 'shipping-to-beirut-lebanon-from-saudi-arabia.html', ar: 'شحن لبيروت', en: 'Shipping to Beirut', lang: 'ar' },
         { slug: 'shipping-jordan', ar: 'شحن للاردن', en: 'Shipping to Jordan', lang: 'ar' },
         { slug: 'cargo-shipping', ar: 'شحن بضائع', en: 'Cargo Shipping', lang: 'en' },
         { slug: 'sea-freight', ar: 'شحن بحري', en: 'Sea Freight', lang: 'en' },
         { slug: 'land-freight', ar: 'شحن بري', en: 'Land Freight', lang: 'en' },
         { slug: 'air-freight', ar: 'شحن جوي', en: 'Air Freight', lang: 'en' }
       ]},
-      { groupAr: 'الخليج والشرق الأوسط وأفريقيا', groupEn: 'GCC, Levant & Africa', items: [
+      { key: 'gcc', tileClass: 'tile-gcc', groupAr: 'الخليج والشرق الأوسط وأفريقيا', groupEn: 'GCC, Levant & Africa', items: [
         { slug: 'shipping-oman', ar: 'شحن لعمان', en: 'Shipping to Oman', lang: 'ar' },
         { slug: 'shipping-yemen', ar: 'شحن لليمن', en: 'Shipping to Yemen', lang: 'ar' },
         { slug: 'shipping-turkey', ar: 'شحن لتركيا', en: 'Shipping to Turkey', lang: 'tr' },
@@ -387,12 +393,12 @@
         { slug: 'shipping-morocco', ar: 'شحن للمغرب', en: 'Shipping to Morocco', lang: 'fr' },
         { slug: 'shipping-sudan', ar: 'شحن السودان', en: 'Shipping to Sudan', lang: 'ar' }
       ]},
-      { groupAr: 'آسيا (لغات مخصصة)', groupEn: 'Asia (Localized)', items: [
+      { key: 'asia', tileClass: 'tile-asia', groupAr: 'آسيا (لغات مخصصة)', groupEn: 'Asia (Localized)', items: [
         { slug: 'shipping-india', ar: 'شحن للهند', en: 'Shipping to India', lang: 'hi' },
         { slug: 'shipping-bangladesh', ar: 'شحن بنجلاديش', en: 'Shipping to Bangladesh', lang: 'bn' },
         { slug: 'shipping-pakistan', ar: 'شحن باكستان', en: 'Shipping to Pakistan', lang: 'ur' }
       ]},
-      { groupAr: 'المدن والموانئ داخل السعودية', groupEn: 'Saudi Cities & Ports', items: [
+      { key: 'ksa', tileClass: 'tile-ksa', groupAr: 'المدن والموانئ داخل السعودية', groupEn: 'Saudi Cities & Ports', items: [
         { slug: 'inside-riyadh', ar: 'شحن داخل الرياض', en: 'Inside Riyadh', lang: 'ar' },
         { slug: 'shipping-jeddah', ar: 'شحن لجده', en: 'Shipping to Jeddah', lang: 'ar' },
         { slug: 'from-jeddah', ar: 'شحن من جده', en: 'From Jeddah', lang: 'en' },
@@ -409,7 +415,7 @@
         { slug: 'shipping-jubail', ar: 'شحن للجبيل', en: 'Shipping to Jubail', lang: 'ar' },
         { slug: 'shipping-jazan', ar: 'شحن لجازان', en: 'Shipping to Jazan', lang: 'ar' }
       ]},
-      { groupAr: 'نقل متخصص وركاب', groupEn: 'Specialized & Passengers', items: [
+      { key: 'spec', tileClass: 'tile-spec', groupAr: 'نقل متخصص وركاب', groupEn: 'Specialized & Passengers', items: [
         { slug: 'wanet-riyadh', ar: 'ونيت بالرياض', en: 'Pickup Truck Riyadh', lang: 'ar' },
         { slug: 'furniture-shipping', ar: 'شحن اثاث', en: 'Furniture Shipping', lang: 'ar' },
         { slug: 'appliances-shipping', ar: 'شحن اجهزه', en: 'Appliances Shipping', lang: 'en' },
@@ -418,20 +424,51 @@
       ]}
     ];
 
+    let activeRouteGroup = 'all';
+
+    function getRouteHref(item) {
+      return item.href || `${item.slug}.html?lang=${item.lang}`;
+    }
+
+    function setRouteGroupFilter(groupKey) {
+      activeRouteGroup = groupKey;
+      renderRoutesMenu();
+    }
+
     function renderRoutesMenu() {
       const panel = document.getElementById('routesDropdownPanel');
+      const filterBar = document.getElementById('routesFilterBar');
       const chips = document.getElementById('routesChips');
+      const q = (document.getElementById('routesSearchInput')?.value || '').trim().toLowerCase();
+
       if (panel) {
         panel.innerHTML = `<div class="dd-grid">${ROUTES_CATALOG.map(g => `
           <div class="dd-group">
             <strong>${lang === 'ar' ? g.groupAr : g.groupEn}</strong>
-            ${g.items.map(it => `<a href="${it.slug}.html?lang=${it.lang}" data-route-lang="${it.lang}">${lang === 'ar' ? it.ar : it.en}</a>`).join('')}
+            ${g.items.map(it => `<a href="${getRouteHref(it)}">${lang === 'ar' ? it.ar : it.en}</a>`).join('')}
           </div>
         `).join('')}</div>`;
       }
+
+      if (filterBar) {
+        const allLabel = lang === 'ar' ? 'الكل (38)' : 'All (38)';
+        const btns = [
+          `<button type="button" class="filter-chip ${activeRouteGroup === 'all' ? 'active' : ''}" onclick="setRouteGroupFilter('all')">${allLabel}</button>`,
+          ...ROUTES_CATALOG.map(g => `<button type="button" class="filter-chip ${activeRouteGroup === g.key ? 'active' : ''}" onclick="setRouteGroupFilter('${g.key}')">${lang === 'ar' ? g.groupAr : g.groupEn}</button>`)
+        ];
+        filterBar.innerHTML = btns.join('');
+      }
+
       if (chips) {
-        const all = ROUTES_CATALOG.flatMap(g => g.items);
-        chips.innerHTML = all.map(it => `<a class="route-pill" href="${it.slug}.html?lang=${it.lang}">${lang === 'ar' ? it.ar : it.en}</a>`).join('');
+        const filtered = ROUTES_CATALOG
+          .filter(g => activeRouteGroup === 'all' || g.key === activeRouteGroup)
+          .flatMap(g => g.items.map(it => ({ ...it, tileClass: g.tileClass })))
+          .filter(it => !q || it.ar.toLowerCase().includes(q) || it.en.toLowerCase().includes(q) || it.slug.toLowerCase().includes(q));
+
+        chips.innerHTML = filtered.map(it => {
+          const href = getRouteHref(it);
+          return `<a class="route-tile ${it.tileClass}" href="${href}"><span>${lang === 'ar' ? it.ar : it.en}</span><small>${href.split('?')[0]}</small></a>`;
+        }).join('');
       }
     }
 
@@ -478,6 +515,9 @@
       inp.value = '';
       box.scrollTop = box.scrollHeight;
     }
+
+    let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
+    let lastPayload = null;
 
     function focusCalculator() {
       const el = document.getElementById('pricing-calc');
