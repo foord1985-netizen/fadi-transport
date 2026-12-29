@@ -32,6 +32,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فدي للنقليات | FADI TRANSPORT — شحن دولي وداخلي ولوجستيات</title>
   <meta name="description" content="فدي للنقليات: شحن دولي وداخلي، ونيت بالرياض، دينا، شحن بالقطعة، وتوصيل ركاب مع ربط مباشر للاتصال والواتساب والبوت." />
+  <link rel="canonical" href="https://fadi-transport.vercel.app/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -185,6 +186,7 @@
           <div class="dropdown-panel" id="routesDropdownPanel"></div>
         </div>
         <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
+        <a href="lebanon.html" data-ar="شحن إلى لبنان" data-en="Shipping to Lebanon">شحن إلى لبنان</a>
         <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
         <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a>
@@ -338,6 +340,7 @@
 
   <footer>
     <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
+    <a href="lebanon.html" data-ar="شحن إلى لبنان" data-en="Shipping to Lebanon">شحن إلى لبنان</a> |
     <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
     <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a> |
@@ -354,10 +357,19 @@
     const NORMAL_TIMEOUT_MS = 22000;
     const PIECE_TIMEOUT_MS = 35000;
 
+    let lang = 'ar';
+    let currentVehicle = 'wanet';
+    let boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0;
+    let deadheadKm = 0, tripKm = 0;
+    let deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null;
+    let startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-';
+    let pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
+    let lastPayload = null;
+
     const ROUTES_CATALOG = [
       { groupAr: 'الشحن الدولي والأنماط', groupEn: 'International & Modes', items: [
-        { slug: 'shipping-lebanon', ar: 'شحن للبنان', en: 'Shipping to Lebanon', lang: 'ar' },
-        { slug: 'shipping-beirut', ar: 'شحن لبيروت', en: 'Shipping to Beirut', lang: 'ar' },
+        { slug: 'lebanon', ar: 'شحن للبنان', en: 'Shipping to Lebanon', lang: 'ar' },
+        { slug: 'lebanon', ar: 'شحن لبيروت', en: 'Shipping to Beirut', lang: 'ar' },
         { slug: 'shipping-jordan', ar: 'شحن للاردن', en: 'Shipping to Jordan', lang: 'ar' },
         { slug: 'cargo-shipping', ar: 'شحن بضائع', en: 'Cargo Shipping', lang: 'en' },
         { slug: 'sea-freight', ar: 'شحن بحري', en: 'Sea Freight', lang: 'en' },
@@ -466,9 +478,6 @@
       inp.value = '';
       box.scrollTop = box.scrollHeight;
     }
-
-    let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
-    let lastPayload = null;
 
     function focusCalculator() {
       const el = document.getElementById('pricing-calc');
