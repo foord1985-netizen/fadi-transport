@@ -7,636 +7,496 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
+
+    function trackAdsConversion(actionKey) {
+      const k = 'fadi_conv_lb_' + actionKey;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      if (typeof gtag === 'function') {
+        const labels = {
+          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
+        };
+        gtag('event', 'conversion', {
+          send_to: labels[actionKey] || labels.whatsapp,
+          value: 0,
+          currency: 'SAR'
+        });
+      }
+    }
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فدي للنقليات | شحن العفش والأغراض من السعودية إلى لبنان من الباب للباب</title>
-  <meta name="description" content="شحن العفش والأثاث والأجهزة الكهربائية والكراتين من السعودية (الرياض، جدة، الطائف، القصيم، المدينة المنورة) إلى لبنان من الباب للباب مع التغليف والتخليص الجمركي. تواصل: 0530395663." />
+  <title>شحن إلى لبنان من السعودية | أثاث، سيارات وأجهزة بأمان وسرعة</title>
+  <meta name="description" content="دليل شامل لخدمات الشحن إلى لبنان من الرياض وكافة مدن السعودية: شحن أثاث، سيارات، وأجهزة كهربائية، التخليص الجمركي، التغليف، وأهم النصائح. تواصل معنا الآن: 0530395663." />
+  <meta name="keywords" content="شحن إلى لبنان، شحن أثاث إلى لبنان، شحن سيارات إلى لبنان، شحن أجهزة كهربائية إلى لبنان، شحن من السعودية إلى لبنان، شحن بري وبحري إلى لبنان، تغليف أثاث للشحن الدولي، التخليص الجمركي لبنان" />
+  <link rel="canonical" href="https://fadi-transport.vercel.app/shipping-to-lebanon-furniture-cars-appliances" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "شحن إلى لبنان من السعودية: الدليل الشامل لنقل الأثاث والسيارات والأجهزة بأمان واحترافية",
+        "description": "دليل شامل لخدمات الشحن إلى لبنان من الرياض وكافة مدن السعودية: شحن أثاث، سيارات، وأجهزة كهربائية، التخليص الجمركي، التغليف، وأهم النصائح.",
+        "author": { "@type": "Organization", "name": "فدي للنقليات" },
+        "publisher": { "@type": "Organization", "name": "فدي للنقليات" },
+        "mainEntityOfPage": "https://fadi-transport.vercel.app/shipping-to-lebanon-furniture-cars-appliances"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://fadi-transport.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "الشحن الدولي", "item": "https://fadi-transport.vercel.app/international.html" },
+          { "@type": "ListItem", "position": 3, "name": "شحن إلى لبنان", "item": "https://fadi-transport.vercel.app/shipping-to-lebanon-furniture-cars-appliances" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "ما هي أفضل طريقة لشحن الأثاث والأجهزة من السعودية إلى لبنان؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "تعتمد الطريقة الأفضل على حجم شحنتك وميزانيتك. لشحن أثاث شقة كاملة أو فيلا مع أجهزة كهربائية، فإن الحاوية البحرية الكاملة (FCL) غالباً توفر أعلى حماية وخصوصية، أو يمكنك اختيار الشحن البري المخصص عند توفر المسار. أما للشحنات الصغيرة فخيار الشحن التجميعي (LCL) بالمتر المكعب يكون أكثر اقتصادية." }
+          },
+          {
+            "@type": "Question",
+            "name": "هل يمكن شحن السيارة مع الأثاث المنزلي في حاوية واحدة؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "في بعض الحالات يمكن ترتيب وضع السيارة والأثاث داخل حاوية مغلقة (40 قدماً غالباً) بشرط توافق ذلك مع الأنظمة الجمركية في كل من السعودية ولبنان وعزل السيارة وتثبيتها هندسياً لمنع أي احتكاك." }
+          },
+          {
+            "@type": "Question",
+            "name": "كم تستغرق عملية الشحن من الرياض أو جدة إلى بيروت؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "لا توجد مدة ثابتة مطلقة، لأن الزمن الكلي يعتمد على وسيلة النقل المختارة (بري أم بحري)، ومواعيد الإبحار أو التحرك، ومدة التخليص الجمركي لبنان عند الوصول، ويُنصح دائماً بالتخطيط المسبق قبل الموعد بـ 7 إلى 14 يوماً." }
+          },
+          {
+            "@type": "Question",
+            "name": "ما هي أبرز المستندات المطلوبة للشحن إلى لبنان؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "بوليصة الشحن، قائمة التعبئة (Packing List) التفصيلية، إثبات هوية المرسل والمستلم، الفاتورة التجارية عند الحاجة، وبالنسبة للسيارات أصل استمارة المركبة ومستندات التصدير ورقم الهيكل (VIN) مع تفويض أو وكالة رسمية إن لزم." }
+          },
+          {
+            "@type": "Question",
+            "name": "كيف يتم حساب تكلفة الشحن إلى لبنان بالريال السعودي؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "تُحتسب التكلفة بالريال السعودي وفق الحجم الفعلي بالمتر المكعب (CBM) أو نوع الحاوية/السيارة، وتكلفة الفك والتغليف والمناولة، وأجور النقل الداخلي، بالإضافة إلى المستندات والرسوم الجمركية والتخليص." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
-    :root {
-      --navy: #0e1e36;
-      --navy-dark: #081224;
-      --gold: #d4a84f;
-      --gold-bright: #eab308;
-      --white: #ffffff;
-      --bg: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --danger: #dc2626;
-      --ok: #15803d;
-      --lb-red: #ee161f;
-      --lb-green: #00a651;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Cairo', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      padding-bottom: 84px;
-    }
-    header {
-      background: var(--white);
-      border-bottom: 3px solid var(--gold);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 4px 16px rgba(14,30,54,0.08);
-    }
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .logo-titles strong { display: block; color: var(--navy); font-size: 20px; font-weight: 900; line-height: 1.1; }
-    .logo-titles span { color: #9a7324; font-size: 11px; font-weight: 800; }
-    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .nav-links a { color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 800; }
-    .nav-links a.active, .nav-links a:hover { color: #b48224; }
+    :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --bg:#f8fafc; --white:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --lb-red:#ce1126; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.85; }
+    header { background:#fff; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(14,30,54,0.06); }
+    .nav-bar { max-width:1120px; margin:0 auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .brand { text-decoration:none; color:var(--navy); font-weight:900; font-size:20px; }
+    .brand span { color:#9a7324; font-size:12px; margin-inline-start:6px; }
+    .nav-links { display:flex; gap:14px; flex-wrap:wrap; }
+    .nav-links a { color:var(--navy); text-decoration:none; font-weight:800; font-size:14px; }
+    .nav-links a:hover, .nav-links a.active { color:#b48224; }
 
-    /* Hero with Lebanon Flag */
-    .hero {
-      background: linear-gradient(135deg, rgba(10,22,42,0.96) 0%, rgba(14,30,54,0.90) 60%, rgba(20,40,70,0.86) 100%);
-      color: var(--white);
-      padding: 40px 16px 36px;
-      border-bottom: 3px solid var(--gold);
-      text-align: center;
+    .hero-banner {
+      background: linear-gradient(90deg, rgba(8,18,36,0.93) 0%, rgba(8,18,36,0.75) 55%, rgba(8,18,36,0.48) 100%),
+                  url('https://trela.ae/wp-content/uploads/2025/02/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%B4%D8%AD%D9%86-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A-%D9%85%D9%86-%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%89-%D9%84%D8%A8%D9%86%D8%A7%D9%86.gif') center/cover no-repeat;
+      color:#fff; padding:54px 16px; border-bottom:4px solid var(--lb-red);
     }
-    .hero-inner { max-width: 900px; margin: 0 auto; }
-    .flag-badge {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .lebanon-flag {
-      width: 150px;
-      height: 100px;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.38);
-      border: 2px solid rgba(255,255,255,0.85);
-      background: #fff;
-    }
-    .hero h1 { font-size: clamp(24px, 4.4vw, 38px); font-weight: 900; margin-bottom: 8px; line-height: 1.3; }
-    .hero-highlight {
-      display: inline-block;
-      background: rgba(212,168,79,0.18);
-      border: 1px solid var(--gold);
-      color: var(--gold-bright);
-      font-size: 15px;
-      font-weight: 800;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .hero p { color: #e2e8f0; font-size: 16px; font-weight: 700; margin-bottom: 18px; }
+    .hero-inner { max-width:980px; margin:0 auto; }
+    .flag-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.35); padding:5px 14px; border-radius:999px; font-size:13px; font-weight:800; margin-bottom:14px; }
+    .hero-inner h1 { font-size:clamp(26px,4.4vw,38px); font-weight:900; line-height:1.35; margin-bottom:12px; }
+    .hero-inner p { color:#e2e8f0; max-width:780px; font-size:16px; margin-bottom:22px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:10px; text-decoration:none; font-weight:900; font-size:15px; }
+    .btn-call { background:var(--gold); color:var(--navy-dark); }
+    .btn-wa { background:#15803d; color:#fff; }
 
-    .wrap { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
-    .card {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 12px 30px rgba(14,30,54,0.08);
-      border-top: 4px solid var(--navy);
-      margin-bottom: 22px;
-    }
-    .sec-title { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
-    .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    main { max-width:980px; margin:28px auto; padding:0 16px; }
+    article { background:#fff; border-radius:16px; padding:34px; box-shadow:0 8px 28px rgba(14,30,54,0.06); border-top:4px solid var(--navy); }
+    .part-tag { display:inline-block; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:800; margin-bottom:6px; }
+    .toc { background:#f8fafc; border:1px solid #e2e8f0; border-inline-start:4px solid var(--gold); padding:18px 20px; border-radius:12px; margin:22px 0; }
+    .toc strong { display:block; color:var(--navy); margin-bottom:10px; font-size:16px; }
+    .toc ol { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:6px 18px; }
+    .toc a { color:#1e3a8a; text-decoration:none; font-size:13.5px; font-weight:700; }
+    .toc a:hover { text-decoration:underline; }
 
-    .quick-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0 6px; }
-    .quick-btn {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 16px; border-radius: 12px; text-decoration: none;
-      font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 900; border: 2px solid transparent;
-    }
-    .quick-btn.call { background: var(--gold); color: var(--navy); border-color: var(--gold-bright); }
-    .quick-btn.wa { background: #15803d; color: #fff; border-color: #166534; }
+    h2 { color:var(--navy); font-size:23px; font-weight:900; margin:34px 0 12px; padding-bottom:8px; border-bottom:2px solid #e2e8f0; }
+    h3 { color:#1e3a8a; font-size:18px; font-weight:800; margin:22px 0 8px; }
+    p { margin-bottom:14px; color:#1e293b; }
+    ul, ol { margin:10px 0 16px 22px; color:#1e293b; }
+    li { margin-bottom:6px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 14px; }
-    label { display: block; font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
-    input[type="text"], input[type="tel"], select, textarea {
-      width: 100%; padding: 12px 13px; border: 1.5px solid var(--border);
-      border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 14px; background: #f8fafc;
-    }
-    textarea { resize: vertical; }
-    .phone-status { margin-top: 4px; font-size: 12px; font-weight: 800; }
-    .phone-status.valid { color: var(--ok); }
-    .phone-status.invalid { color: var(--danger); }
+    .callout { background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:16px 18px; margin:18px 0; color:#92400e; font-weight:700; }
+    .callout.alert { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+    .callout a { color:var(--navy); font-weight:900; }
+    .formula-box { background:var(--navy); color:var(--gold-bright); padding:18px 20px; border-radius:12px; font-weight:800; text-align:center; margin:18px 0; font-size:15.5px; }
+    .ref-links { background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:12px 16px; margin:16px 0; font-size:13px; color:#475569; }
+    .ref-links a { color:#1e3a8a; font-weight:700; text-decoration:none; }
 
-    .btn-submit {
-      width: 100%; background: var(--navy); color: var(--gold-bright);
-      border: 2px solid var(--gold); border-radius: 12px; padding: 15px;
-      font-family: 'Cairo', sans-serif; font-size: 18px; font-weight: 900; cursor: pointer;
-    }
-    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
-    .status-msg { display: none; margin-top: 14px; padding: 14px; border-radius: 10px; font-weight: 800; text-align: center; }
-    .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
-    .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
-    .retry-btn { margin-top: 10px; background: #991b1b; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-family: 'Cairo', sans-serif; font-weight: 900; cursor: pointer; }
+    .table-wrap { overflow-x:auto; margin:18px 0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:right; vertical-align:top; }
+    th { background:var(--navy); color:#fff; font-weight:800; }
+    tr:nth-child(even) td { background:#f8fafc; }
 
-    /* Highlight Q&A Box */
-    .featured-qa {
-      background: #fffbeb;
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .featured-qa h3 { color: var(--navy); font-size: 18px; font-weight: 900; margin-bottom: 8px; }
-    .featured-qa p { color: #1e293b; font-size: 15px; font-weight: 600; }
+    .faq-item { border:1px solid #e2e8f0; border-radius:10px; padding:15px 18px; margin-bottom:12px; background:#f8fafc; }
+    .faq-item h3 { margin:0 0 6px; font-size:16px; color:var(--navy); }
+    .faq-item p { margin:0; font-size:14.5px; }
 
-    /* FAQ Accordion */
-    .faq-list { display: flex; flex-direction: column; gap: 10px; }
-    details.faq-item {
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      transition: border-color 0.2s;
-    }
-    details.faq-item[open] {
-      border-color: var(--gold);
-      background: #fff;
-    }
-    details.faq-item summary {
-      font-weight: 900;
-      font-size: 15px;
-      color: var(--navy);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after {
-      content: '+';
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--gold);
-      flex-shrink: 0;
-    }
-    details.faq-item[open] summary::after { content: '−'; }
-    .faq-answer {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
-      color: #334155;
-      font-size: 14.5px;
-      font-weight: 600;
-    }
-    .faq-answer ul { padding-right: 20px; margin-top: 6px; }
-    .faq-answer li { margin-bottom: 4px; }
+    .final-cta { background:linear-gradient(135deg,#0e1e36,#081224); color:#fff; padding:28px; border-radius:14px; text-align:center; margin-top:32px; border:2px solid var(--gold); }
+    .final-cta h2 { color:var(--gold-bright); border:none; margin:0 0 10px; padding:0; }
+    .final-cta p { color:#e2e8f0; }
 
-    /* Closing Banner */
-    .closing-card {
-      background: linear-gradient(135deg, var(--navy) 0%, #162946 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 26px;
-      text-align: center;
-      border-top: 4px solid var(--gold);
-      margin-bottom: 20px;
-    }
-    .closing-card h2 { font-size: 22px; font-weight: 900; color: var(--gold-bright); margin-bottom: 10px; }
-    .closing-card p { font-size: 15px; color: #e2e8f0; margin-bottom: 10px; max-width: 780px; margin-inline: auto; }
-
-    /* Sticky Bottom Bar */
-    .sticky {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(14,30,54,0.97);
-      border-top: 2px solid var(--gold);
-      padding: 10px 14px;
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      z-index: 1000;
-      box-shadow: 0 -4px 18px rgba(0,0,0,0.2);
-    }
-    .sticky a {
-      flex: 1; max-width: 260px; text-align: center; text-decoration: none;
-      font-weight: 900; padding: 11px; border-radius: 10px; font-size: 15px;
-    }
+    footer { text-align:center; padding:24px 16px; font-size:13px; color:var(--muted); font-weight:700; }
+    footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
+    @media (max-width:640px) { article { padding:20px 16px; } }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="header-inner">
-      <a href="index.html" class="logo-wrap">
-        <svg width="46" height="32" viewBox="0 0 80 56" fill="none"><path d="M8 34C22 16 44 10 72 12C54 18 42 26 32 38L8 34Z" fill="#d4a84f"/><path d="M18 42C32 28 50 22 74 22C58 29 46 37 38 47L18 42Z" fill="#0e1e36"/></svg>
-        <div class="logo-titles">
-          <strong>فدي للنقليات</strong>
-          <span>LEBANON SHIPPING</span>
-        </div>
-      </a>
-      <nav class="nav-links">
+    <div class="nav-bar">
+      <a href="index.html" class="brand">فدي للنقليات <span>FADI TRANSPORT</span></a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
         <a href="index.html">الرئيسية</a>
-        <a href="Waselni.html">وصلني</a>
         <a href="international.html">الشحن الدولي</a>
-        <a href="lebanon.html" class="active">الشحن إلى لبنان</a>
+        <a href="shipping-to-lebanon-furniture-cars-appliances.html" class="active">شحن إلى لبنان</a>
         <a href="used.html">الأثاث المستعمل</a>
         <a href="store.html">المتجر</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero-banner">
     <div class="hero-inner">
-      <div class="flag-badge">
-        <!-- علم لبنان SVG -->
-        <svg class="lebanon-flag" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="علم لبنان">
-          <rect width="300" height="50" y="0" fill="#ee161f"/>
-          <rect width="300" height="100" y="50" fill="#ffffff"/>
-          <rect width="300" height="50" y="150" fill="#ee161f"/>
-          <!-- شجرة الأرز -->
-          <path d="M150 58 L143 72 L147 72 L136 86 L142 86 L128 102 L137 102 L122 120 L135 120 L118 134 L144 134 L144 142 L156 142 L156 134 L182 134 L165 120 L178 120 L163 102 L172 102 L158 86 L164 86 L153 72 L157 72 Z" fill="#00a651"/>
-        </svg>
-      </div>
-      <h1>بنستلم أغراضك من الباب للباب في لبنان</h1>
-      <div class="hero-highlight">تغليف مميز وخدمة سريعة إلى لبنان</div>
-      <p>شحن العفش، غرف النوم، الأجهزة الكهربائية، والكراتين من جميع مدن السعودية إلى كافة مناطق لبنان مع ترتيب إجراءات الشحن والتخليص الجمركي.</p>
-
-      <div class="quick-actions-grid" style="max-width:560px; margin:0 auto;">
-        <a href="tel:0530395663" class="quick-btn call">📞 اتصال مباشر: 0530395663</a>
-        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%AD%D9%86%20%D8%A3%D8%BA%D8%B1%D8%A7%D8%B6%20%D8%A5%D9%84%D9%89%20%D9%84%D8%A8%D9%86%D8%A7%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D8%A8%20%D9%84%D9%84%D8%A8%D8%A7%D8%A8." target="_blank" rel="noopener" class="quick-btn wa">💬 واتساب: 0530395663</a>
+      <div class="flag-badge">🇱🇧 دليل الشحن الشامل: السعودية — لبنان (10 أجزاء)</div>
+      <h1>شحن إلى لبنان من السعودية: الدليل الشامل لنقل الأثاث والسيارات والأجهزة بأمان واحترافية</h1>
+      <p>المرجع الكامل لتخطيط وتنفيذ شحنتك من الرياض أو جدة وكافة مدن المملكة إلى بيروت ومناطق لبنان — الفك، التغليف، السيارات، الجمارك، حساب التكلفة بالريال السعودي، والجدول الزمني.</p>
+      <div class="cta-row">
+        <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn btn-call">📞 اتصال مباشر: 0530395663</a>
+        <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%A9%20%D8%B4%D8%AD%D9%86%20%D8%A5%D9%84%D9%89%20%D9%84%D8%A8%D9%86%D8%A7%D9%86." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="btn btn-wa">💬 استشارة واتساب فورية</a>
       </div>
     </div>
   </section>
 
-  <div class="wrap">
-    <!-- نموذج طلب الشحن إلى لبنان -->
-    <section class="card" id="order-form">
-      <h2 class="sec-title">اطلب شحن أغراضك إلى لبنان</h2>
-      <p class="sec-sub">أدخل المدينة بالسعودية والمدينة بلبنان والأغراض المراد شحنها، وسنتواصل معك فوراً بالتفاصيل والتسعيرة.</p>
+  <main>
+    <article>
+      <nav class="toc" aria-label="فهرس الدليل">
+        <strong>فهرس الأجزاء العشرة للدليل:</strong>
+        <ol>
+          <li><a href="#part-1">1. المقدمة الشاملة ونظرة عامة</a></li>
+          <li><a href="#part-2">2. شحن الأثاث والعفش والتغليف الاحترافي</a></li>
+          <li><a href="#part-3">3. شحن السيارات (البري، البحري، والرورو)</a></li>
+          <li><a href="#part-4">4. شحن الأجهزة الكهربائية والإلكترونية</a></li>
+          <li><a href="#part-5">5. مقارنة البري مقابل البحري (FCL / LCL)</a></li>
+          <li><a href="#part-6">6. التخليص الجمركي والمستندات المطلوبة</a></li>
+          <li><a href="#part-7">7. كيفية حساب التكلفة بالريال السعودي</a></li>
+          <li><a href="#part-8">8. أخطاء شائعة وكيف تتجنبها</a></li>
+          <li><a href="#part-9">9. الجدول الزمني وخطوات التنفيذ</a></li>
+          <li><a href="#part-10">10. الأسئلة الشائعة (FAQ) والخاتمة</a></li>
+        </ol>
+      </nav>
 
-      <form id="lebanonForm" onsubmit="submitLebanonOrder(event)" novalidate>
-        <div class="grid-2">
-          <div>
-            <label for="saCity">المدينة بالسعودية *</label>
-            <input type="text" id="saCity" list="saCities" placeholder="مثال: الرياض، جدة، الطائف، القصيم، المدينة المنورة" required />
-            <datalist id="saCities">
-              <option value="الرياض"></option>
-              <option value="جدة"></option>
-              <option value="الطائف"></option>
-              <option value="القصيم - بريدة"></option>
-              <option value="القصيم - عنيزة"></option>
-              <option value="المدينة المنورة"></option>
-              <option value="مكة المكرمة"></option>
-              <option value="الدمام"></option>
-              <option value="الخبر"></option>
-            </datalist>
-          </div>
-
-          <div>
-            <label for="lbCity">المدينة بلبنان *</label>
-            <input type="text" id="lbCity" list="lbCities" placeholder="مثال: بيروت، طرابلس، صيدا، صور، زحلة..." required />
-            <datalist id="lbCities">
-              <option value="بيروت"></option>
-              <option value="طرابلس"></option>
-              <option value="صيدا"></option>
-              <option value="صور"></option>
-              <option value="زحلة"></option>
-              <option value="بعلبك"></option>
-              <option value="النبطية"></option>
-              <option value="جونية"></option>
-              <option value="جبيل"></option>
-              <option value="البترون"></option>
-              <option value="زغرتا"></option>
-              <option value="الكورة"></option>
-              <option value="بشري"></option>
-              <option value="عكار"></option>
-            </datalist>
-          </div>
+      <!-- الجزء 1 -->
+      <section id="part-1">
+        <span class="part-tag">الجزء 1</span>
+        <h2>المقدمة الشاملة: نظرة عامة على الشحن من السعودية إلى لبنان</h2>
+        <p>يمثل التخطيط لعملية <strong>شحن إلى لبنان</strong> انطلاقاً من الرياض أو جدة أو أي مدينة أخرى في المملكة العربية السعودية خطوة تتطلب دقة عالية وتنظيماً مسبقاً؛ فالأمر لا يقتصر على مجرد تحميل الأغراض في شاحنة أو حاوية، بل يشمل سلسلة متكاملة من الإجراءات الفنية واللوجستية التي تبدأ من لحظة تقييم الشحنة وتغليفها، وتمر بمرحلة إعداد المستندات والتخليص الجمركي، وتنتهي بالتسليم السليم في الوجهة المحددة داخل الأراضي اللبنانية.</p>
+        <p>سواء كنت تستعد للانتقال العائلي وتحتاج إلى <strong>شحن أثاث إلى لبنان</strong>، أو ترغب في إرسال مركبتك عبر خدمات <strong>شحن سيارات إلى لبنان</strong>، أو تبحث عن طريقة آمنة لـ <strong>شحن أجهزة كهربائية إلى لبنان</strong> دون تعرضها للتلف أو الرطوبة، فإن هذا الدليل المرجعي يمنحك الصورة الكاملة والواضحة لتتخذ قرارك بثقة وتتفادى التكاليف المفاجئة أو التأخير غير المبرر.</p>
+        <div class="callout">
+          هل تبحث عن استشارة مباشرة أو حجز موعد لمعاينة شحنتك؟ تواصل مباشرة عبر الاتصال أو الواتساب على الرقم <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a> للحصول على توجيه مبدئي واضح حول الخيار الأنسب لنوع شحنتك.
         </div>
 
-        <div class="grid-2">
-          <div>
-            <label for="clientName">الاسم *</label>
-            <input type="text" id="clientName" placeholder="الاسم الكامل" required />
-          </div>
-          <div>
-            <label for="clientPhone">رقم الجوال (سعودي) *</label>
-            <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" oninput="validatePhone()" required />
-            <div class="phone-status" id="phoneStatus"></div>
-          </div>
+        <h3>لماذا تتطلب عملية الشحن من السعودية إلى لبنان تخطيطاً مختلفاً عن النقل الداخلي؟</h3>
+        <ul>
+          <li><strong>طبيعة المسار الطويل وتعدد نقاط المناولة:</strong> قد تنتقل الشحنة بين مستودعات التجميع، ثم الشاحنات المخصصة، ثم الميناء أو المنفذ البري، مما يستلزم تغليفاً مضاعفاً.</li>
+          <li><strong>المتطلبات الجمركية والمستندات النظامية:</strong> كل صنف يُشحن عبر الحدود يحتاج إلى توصيف دقيق، وفاتورة أو قائمة تعبئة واضحة، ومطابقة لبيانات المرسل والمستلم لتجنب الغرامات أو حجز الشحنة.</li>
+          <li><strong>حساسية الأصناف المشحونة:</strong> الأجهزة الكهربائية، الشاشات، القطع الخشبية الفاخرة، والسيارات تحتاج إلى عزل وتثبيت هندسي خاص يضمن بقاءها في وضعيتها الآمنة طوال الرحلة.</li>
+          <li><strong>التباين المناخي:</strong> اختلاف درجات الحرارة ونسبة الرطوبة بين وسط المملكة والمناطق الساحلية أو البحرية يفرض استخدام النايلون الاسترتش عالي الكثافة والفقاعات الهوائية والكراتين المقواة.</li>
+        </ul>
+
+        <h3>الفئات الثلاث الأكثر طلباً في الشحن إلى لبنان</h3>
+        <ol>
+          <li><strong>شحن الأثاث والعفش المنزلي والمكتبي:</strong> غرف النوم، المجالس، الكنب، المطابخ الجاهزة، الطاولات، والمقتنيات الشخصية مع فك احترافي وترقيم وتغليف متعدد الطبقات.</li>
+          <li><strong>شحن السيارات والمركبات:</strong> عبر سطحات أو ناقلات مخصصة، أو شحن بحري داخل حاويات مغلقة أو سفن الرورو مع استيفاء الشروط والمستندات الجمركية.</li>
+          <li><strong>شحن الأجهزة الكهربائية والإلكترونية:</strong> الثلاجات، الغسالات، الأفران، المكيفات، الشاشات، وأجهزة الكمبيوتر والمعدات المكتبية بعزل وتثبيت يمنع الصدمات والرطوبة.</li>
+        </ol>
+
+        <h3>كيف تستعد قبل طلب عرض سعر للشحن إلى لبنان؟</h3>
+        <ol>
+          <li>تحديد مدينة التحميل في السعودية ومدينة التسليم في لبنان بدقة.</li>
+          <li>تجهيز قائمة جرد مبدئية أو صور/فيديو للشحنة لتقدير الحجم بالمتر المكعب (CBM).</li>
+          <li>تحديد نوع الخدمة المطلوبة (فك وتغليف وتحميل من المنزل أم تحميل فقط).</li>
+          <li>تحديد الجدول الزمني المفضل (عاجل أم مرن).</li>
+        </ol>
+        <div class="ref-links">🔗 ربط داخلي: <a href="#part-2">دليل شحن الأثاث والتغليف الاحترافي للشحن الدولي</a></div>
+      </section>
+
+      <!-- الجزء 2 -->
+      <section id="part-2">
+        <span class="part-tag">الجزء 2</span>
+        <h2>شحن الأثاث والعفش إلى لبنان: التقييم، الفك، التغليف الاحترافي، وتفادي التلف</h2>
+        <p>عند التخطيط لعملية <strong>شحن أثاث إلى لبنان</strong> انطلاقاً من الرياض أو جدة أو أي مدينة أخرى في السعودية، فإن نجاح الرحلة بالكامل يتحدد قبل أن تتحرك الشاحنة متراً واحداً.</p>
+
+        <h3>المرحلة الأولى: التقييم الفني وجرد الأثاث قبل الشحن</h3>
+        <ol>
+          <li><strong>فرز الأثاث حسب القيمة والحساسية:</strong> قطع ثقيلة وصلبة، قطع قابلة للكسر أو الخدش السريع، ومقتنيات شخصية وملابس ومفروشات.</li>
+          <li><strong>توثيق حالة القطع بالصور والفيديو:</strong> لتسهيل المراجعة وإعادة التركيب في لبنان.</li>
+          <li><strong>إعداد قائمة التعبئة (Packing List):</strong> منح كل كرتون رقماً تسلسلياً لتسهيل إجراءات <strong>التخليص الجمركي لبنان</strong>.</li>
+        </ol>
+
+        <h3>المرحلة الثانية: الفك الاحترافي للغرف والمطابخ والستائر</h3>
+        <ul>
+          <li><strong>فك غرف النوم والدواليب:</strong> وضع المسامير والمفصلات داخل كيس بلاستيكي محكم يُلصق مباشرة على القطعة الخشبية نفسها.</li>
+          <li><strong>المطابخ الجاهزة والستائر:</strong> عزل الرخام أو الأسطح الحساسة بشكل مستقل ووضعها عمودياً عند النقل لا أفقياً.</li>
+          <li><strong>الترقيم والتنظيم:</strong> ملصقات واضحة على ألواح السرير وأبواب الخزانة تختصر وقت إعادة التركيب للنصف.</li>
+        </ul>
+
+        <h3>المرحلة الثالثة: دليل التغليف الاحترافي للشحن الدولي (مادة بمادة)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>مادة التغليف</th><th>الاستخدام الأساسي</th><th>الهدف والحماية</th></tr></thead>
+            <tbody>
+              <tr><td><strong>رول الفقاعات الهوائية (Bubble Wrap)</strong></td><td>الزجاج، المرايا، الإطارات، الأجهزة، والزوايا الحساسة</td><td>امتصاص الصدمات والاهتزازات أثناء التحميل والطريق</td></tr>
+              <tr><td><strong>نايلون الاسترتش (Stretch Film)</strong></td><td>الكنب، المراتب، الدواليب المغلفة، ولف القطع معاً</td><td>عزل تام عن الغبار والرطوبة ومنع فتح الأدراج</td></tr>
+              <tr><td><strong>الكرتون المقوى (طبقتين أو أكثر)</strong></td><td>الملابس، الأواني، الكتب، وحماية ألواح الخشب</td><td>منع الاحتكاك المباشر بين القطع الصلبة وتوزيع الوزن</td></tr>
+              <tr><td><strong>الشريط اللاصق القوي (Tape)</strong></td><td>إحكام إغلاق الكراتين وتثبيت طبقات التغليف</td><td>ضمان بقاء التغليف متماسكاً طوال فترة الشحن والمناولة</td></tr>
+              <tr><td><strong>الفلين أو زوايا الحماية</strong></td><td>حواف الطاولات الرخامية والشاشات واللوحات الفنية</td><td>حماية أضعف نقطة في الأثاث وهي الزوايا والأطراف</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">قاعدة ذهبية عند تعبئة الكراتين: ضع الأغراض الثقيلة في قاع الكرتون، والأغراض الخفيفة في الأعلى، ولا تترك فراغات داخلية تسمح للمحتوى بالتحرك.</div>
+
+        <h3>المرحلة الرابعة: الرص داخل الشاحنة أو الحاوية</h3>
+        <ol>
+          <li>توزيع الوزن من الأسفل إلى الأعلى.</li>
+          <li>تثبيت الألواح الزجاجية والرخامية بشكل عمودي (قائم) مع التبطين.</li>
+          <li>استخدام أحزمة التثبيت (الشدادات) لمنع الفراغات والحركة.</li>
+          <li>عزل الكنب والمفروشات بالكامل عن الأرضية والرطوبة.</li>
+        </ol>
+      </section>
+
+      <!-- الجزء 3 -->
+      <section id="part-3">
+        <span class="part-tag">الجزء 3</span>
+        <h2>شحن السيارات إلى لبنان (البري، البحري، والرورو): الشروط، المستندات، والتجهيز</h2>
+        <div class="callout alert">تنبيه مهني: قد تتغير اشتراطات الاستيراد، أو الرسوم الجمركية، أو حدود العمر المسموح به للمركبات في لبنان أو ضوابط التصدير في السعودية؛ لذا يُعد التحقق المباشر قبل إصدار بوليصة الشحن خطوة إلزامية.</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المعيار</th><th>الشحن البري (سطحات / ناقلات)</th><th>الشحن البحري في حاوية (FCL / مشاركة)</th><th>شحن الرورو (Ro-Ro — الدحرجة)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>طبيعة النقل</strong></td><td>مسارات برية وناقلات مخصصة أو سطحات</td><td>تثبيت السيارة داخل حاوية مغلقة (20 أو 40 قدماً)</td><td>قيادة السيارة أو سحبها إلى سطح السفينة وتثبيتها</td></tr>
+              <tr><td><strong>مستوى الحماية</strong></td><td>جيد مع التغطية والربط</td><td>الأعلى حماية من العوامل الجوية والعبث</td><td>مناسب للسيارات العاملة مع حماية أساسية</td></tr>
+              <tr><td><strong>المرونة مع الأغراض</strong></td><td>محدودة جداً وغالباً تُمنع الأغراض السائبة</td><td>إمكانية تنظيم المساحة وفق الضوابط الجمركية</td><td>غالباً مقيدة بشدة أو ممنوعة للأغراض الشخصية</td></tr>
+              <tr><td><strong>الأنسب لـ</strong></td><td>التنسيق الإقليمي أو الربط البري</td><td>السيارات الفارهة، الكلاسيكية، أو المجمعة مع أثاث</td><td>السيارات القياسية العاملة</td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <div style="margin-bottom: 16px;">
-          <label for="itemsDesc">الأغراض المراد شحنها *</label>
-          <textarea id="itemsDesc" rows="4" placeholder="اكتب تفاصيل الأغراض (مثال: غرفة نوم كاملة، ثلاجة، غسالة، 10 كراتين ملابس، شاشة تلفزيون...) وموعد الشحن المطلوب." required></textarea>
+        <h3>المستندات والأوراق المطلوبة (قائمة تحقق عملية)</h3>
+        <ul>
+          <li>أصل استمارة السيارة / رخصة السير.</li>
+          <li>إثبات هوية المالك (الهوية الوطنية أو الإقامة وجواز السفر ساري المفعول).</li>
+          <li>تفويض أو وكالة رسمية في حال كان الشحن أو الاستلام عبر وكيل أو مفوض.</li>
+          <li>فاتورة الشراء أو عقد البيع (عند الحاجة للقيمة الجمركية).</li>
+          <li>بوليصة الشحن (Bill of Lading) وبيانات المستلم النهائي في لبنان.</li>
+          <li>مستندات التصدير والمقاصة الجمركية.</li>
+        </ul>
+
+        <h3>تجهيز السيارة فنياً قبل التحميل</h3>
+        <ol>
+          <li>التصوير التوثيقي الشامل للزوايا الأربع والسقف والجنوط والزجاج وعداد الكيلومترات.</li>
+          <li>التنظيف الداخلي والخارجي لتسهيل الفحص عند التسليم والاستلام.</li>
+          <li>إفراغ المقصورة والصندوق تماماً من المقتنيات الثمينة أو الأدوات السائبة.</li>
+          <li>فحص السوائل والبطارية والإطارات والالتزام بمستوى الوقود المسموح.</li>
+          <li>تعطيل أجهزة الإنذار الحساسة لتفادي استنزاف البطارية.</li>
+        </ol>
+      </section>
+
+      <!-- الجزء 4 -->
+      <section id="part-4">
+        <span class="part-tag">الجزء 4</span>
+        <h2>شحن الأجهزة الكهربائية والإلكترونية والمعدات: الحماية من الصدمات والرطوبة</h2>
+        <p>تتطلب عملية <strong>شحن أجهزة كهربائية إلى لبنان</strong> عناية مضاعفة لحماية المكونات الداخلية الدقيقة، والألواح الزجاجية، والمحركات من الصدمات الميكانيكية والتكاثف الحراري أثناء الرحلة الطويلة.</p>
+
+        <h3>التجهيز الفني المسبق للأجهزة قبل التغليف</h3>
+        <ol>
+          <li>فصل التيار الكهربائي وتصريف بقايا المياه من الغسالات والنشافات والخزانات قبل التحميل بوقت كافٍ.</li>
+          <li>تثبيت الأرفف والأدراج الداخلية وأحواض الغسالات بدعامات التثبيت المخصصة أو الشريط اللاصق الآمن.</li>
+          <li>فصل الكابلات وأجهزة التحكم وجمعها في أكياس مرقّمة ومرتبطة بنفس رقم الجهاز.</li>
+          <li>مراعاة إرشادات فني التبريد عند فك وتجهيز المكيفات (الوحدات الداخلية والخارجية).</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>فئة الجهاز</th><th>أخطر نقاط الضعف</th><th>أسلوب الحماية الموصى به</th><th>الوضعية أثناء النقل</th></tr></thead>
+            <tbody>
+              <tr><td><strong>الثلاجات والمجمدات</strong></td><td>الأبواب، الضاغط، المواسير، والزوايا</td><td>فوم زاوية + فقاعات هوائية + كرتون مقوى + استرتش</td><td>قائمة (عمودية)</td></tr>
+              <tr><td><strong>الغسالات والنشافات</strong></td><td>حوض الغسيل والميزان الداخلي</td><td>تثبيت الحوض + بطانة داخلية + غلاف خارجي عازل</td><td>قائمة أو حسب تعليمات المصنّع</td></tr>
+              <tr><td><strong>الشاشات والتلفزيونات</strong></td><td>اللوحة الزجاجية والحواف الرقيقة</td><td>فلين/كرتون سميك + صندوق مزدوج الجدران</td><td>قائمة دون أي ضغط جانبي</td></tr>
+              <tr><td><strong>الحواسيب والمعدات</strong></td><td>الأقراص والمنافذ والدوائر الإلكترونية</td><td>أكياس مضادة للكهرباء الساكنة + حشو محكم</td><td>مستقرة داخل صناديق مبطنة</td></tr>
+              <tr><td><strong>المكيفات</strong></td><td>الزعانف المعدنية والزوايا</td><td>ألواح حماية للواجهة + تغليف ضد الغبار</td><td>متوازنة ومربوطة بإحكام</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">بعد وصول الثلاجات والمكيفات والشاشات إلى لبنان، يُنصح بتركها لتستقر حرارياً لعدة ساعات قبل توصيلها بالكهرباء وفق دليل الشركة المصنعة.</div>
+      </section>
+
+      <!-- الجزء 5 -->
+      <section id="part-5">
+        <span class="part-tag">الجزء 5</span>
+        <h2>مقارنة طرق الشحن إلى لبنان: البري مقابل البحري (الحاويات الكاملة والمشتركة)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>وجه المقارنة</th><th>الشحن البري</th><th>الشحن البحري — حاوية كاملة (FCL)</th><th>الشحن البحري — حاوية مشتركة (LCL)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>الحجم المناسب</strong></td><td>متوسط إلى كبير حسب نوع الشاحنة</td><td>شحنة كبيرة (شقة كاملة / فيلا / بضائع)</td><td>شحنة صغيرة إلى متوسطة (بضع كراتين أو غرفة)</td></tr>
+              <tr><td><strong>طريقة التسعير</strong></td><td>حسب الحجم أو حجز الشاحنة</td><td>سعر مقطوع للحاوية (20 أو 40 قدماً)</td><td>حسب المتر المكعب (CBM) أو الوزن الفعلي</td></tr>
+              <tr><td><strong>الخصوصية وتقليل المناولة</strong></td><td>مرتفعة في الشاحنات المخصصة</td><td>الأعلى (قفل جمركي مستقل)</td><td>متوسطة (تتطلب فرزاً وتغليفاً قوياً)</td></tr>
+              <tr><td><strong>الحساسية للظروف</strong></td><td>تتأثر بالمعابر البرية والطرق</td><td>تخضع لمواعيد الإبحار والموانئ</td><td>تخضع لمواعيد التجميع والإبحار والفرز</td></tr>
+              <tr><td><strong>الأنسب لـ</strong></td><td>الشحن المباشر عند توفر المسار البري</td><td>الأثاث الكامل والأجهزة والكميات الكبيرة</td><td>الشحنات الشخصية الجزئية والاقتصادية</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- الجزء 6 -->
+      <section id="part-6">
+        <span class="part-tag">الجزء 6</span>
+        <h2>التخليص الجمركي والمستندات المطلوبة في السعودية ولبنان (دليل عملي)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المستند</th><th>الغرض الرئيسي</th><th>ملاحظات عملية لتفادي التأخير</th></tr></thead>
+            <tbody>
+              <tr><td><strong>بوليصة الشحن (Bill of Lading)</strong></td><td>إثبات عقد النقل واستلام الشحنة وتحديد مسارها</td><td>مراجعة اسم المرسل والمستلم ورقم الهاتف والوجهة بدقة</td></tr>
+              <tr><td><strong>قائمة التعبئة (Packing List)</strong></td><td>بيان تفصيلي بعدد الطرود والكراتين ومحتواها</td><td>تجنب العبارات العامة الغامضة مثل «أغراض متنوعة»</td></tr>
+              <tr><td><strong>الفاتورة التجارية / إثبات القيمة</strong></td><td>تحديد القيمة التقديرية أو الشرائية للأصناف</td><td>مطلوبة غالباً للبضائع الجديدة أو بعض الأجهزة والمركبات</td></tr>
+              <tr><td><strong>إثبات الهوية والصفة</strong></td><td>التحقق من هوية المرسل والمستلم أو المفوض</td><td>التأكد من صلاحية الوثائق وتطابق الأسماء</td></tr>
+              <tr><td><strong>مستندات المركبة (للسيارات)</strong></td><td>إثبات الملكية والبيانات الفنية (VIN)</td><td>ضرورية لإجراءات التصدير والمقاصة والتسجيل</td></tr>
+              <tr><td><strong>التفويض أو الوكالة الرسمية</strong></td><td>تمكين المخلص أو المستلم من إنهاء الإجراءات</td><td>يُحضّر مبكراً إذا لم يكن المالك حاضراً شخصياً</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- الجزء 7 -->
+      <section id="part-7">
+        <span class="part-tag">الجزء 7</span>
+        <h2>كيفية حساب تكلفة الشحن إلى لبنان بالريال السعودي والعوامل المؤثرة في السعر</h2>
+        <div class="formula-box">
+          التكلفة الإجمالية التقديرية (بالريال السعودي) = تكلفة النقل الأساسي (بري/بحري/سيارة) + مواد الفك والتغليف والمناولة + رسوم المنافذ والمستندات والتخليص + أي خدمات إضافية اختيارية
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>بند التسعير</th><th>ماذا يشمل غالباً؟</th><th>كيف تتحقق منه قبل الدفع؟</th></tr></thead>
+            <tbody>
+              <tr><td><strong>أجرة النقل الرئيسية</strong></td><td>المسار البري أو الملاحي للحاوية/المركبة/الطرود</td><td>اطلب توضيحاً هل السعر يشمل المسار الكامل أم جزءاً منه</td></tr>
+              <tr><td><strong>الفك والتغليف والتحميل</strong></td><td>العمالة، الكراتين المقواة، الفقاعات، الاسترتش، والرافعات</td><td>اطلب بنداً واضحاً لعدد الطبقات ونوع المواد</td></tr>
+              <tr><td><strong>المستندات والتخليص</strong></td><td>إعداد البيان، إجراءات الخروج/الدخول، والرسوم النظامية</td><td>اسأل بوضوح عن الرسوم الحكومية المتغيرة مقابل أتعاب المخلص</td></tr>
+              <tr><td><strong>الأرضيات والتأخير</strong></td><td>رسوم الانتظار أو التخزين في حال تأخر الأوراق أو الاستلام</td><td>راجع المهلة المسموحة للتفريغ والتخليص</td></tr>
+              <tr><td><strong>التغطية والتأمين</strong></td><td>الحماية التعاقدية وفق شروط البوليصة المعتمدة</td><td>اقرأ نطاق التغطية والاستثناءات كتابياً</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- الجزء 8 -->
+      <section id="part-8">
+        <span class="part-tag">الجزء 8</span>
+        <h2>أخطاء شائعة يقع فيها العملاء عند الشحن إلى لبنان وكيف تتجنبها</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الخطأ الشائع</th><th>الأثر المتوقع</th><th>التصرف الصحيح</th></tr></thead>
+            <tbody>
+              <tr><td><strong>مقارنة السعر الإجمالي فقط</strong></td><td>رسوم مخفية عند التحميل أو الوصول</td><td>مراجعة البنود المشمولة والمستثنيات مكتوبةً</td></tr>
+              <tr><td><strong>تغليف خفيف للشحن الدولي</strong></td><td>خدوش وكسور وتلف أجهزة</td><td>تغليف متعدد الطبقات وتثبيت محكم</td></tr>
+              <tr><td><strong>عدم ترقيم الكراتين</strong></td><td>ارتباك جمركي وصعوبة فرز</td><td>قائمة تعبئة دقيقة وترقيم كل طرد</td></tr>
+              <tr><td><strong>تأخير الأوراق والتفويض</strong></td><td>تأخير وغرامات أرضيات</td><td>إكمال ومطابقة الملف قبل المغادرة</td></tr>
+              <tr><td><strong>إهمال التصوير التوثيقي</strong></td><td>صعوبة التحقق من الحالة عند الوصول</td><td>تصوير شامل قبل الفك والتحميل</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- الجزء 9 -->
+      <section id="part-9">
+        <span class="part-tag">الجزء 9</span>
+        <h2>جدول زمني وخطوات تنفيذ الشحنة من الباب إلى الباب (من الرياض وجدة إلى بيروت وكافة المناطق)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المرحلة الزمنية</th><th>المحور الرئيسي</th><th>المخرجات المطلوبة قبل الانتقال للتالية</th></tr></thead>
+            <tbody>
+              <tr><td><strong>قبل التحميل بـ 7–14 يوماً</strong></td><td>المعاينة، الجرد، وتحديد المسار</td><td>قائمة تعبئة مبدئية، صور/فيديو للشحنة، واختيار المسار</td></tr>
+              <tr><td><strong>قبل التحميل بـ 3–7 أيام</strong></td><td>مراجعة الأوراق والتفويض وتأكيد الحجز</td><td>مطابقة بيانات المرسل والمستلم، تجهيز الوكالة، وتثبيت الموعد</td></tr>
+              <tr><td><strong>يوم التحميل (اليوم 0)</strong></td><td>الفك، التغليف، التوثيق، والتحميل</td><td>توثيق مصور، ترقيم الطرود، إغلاق الشحنة أو الحاوية</td></tr>
+              <tr><td><strong>أثناء العبور والتصدير</strong></td><td>النقل الداخلي، الخروج، والملاحة/الطريق</td><td>متابعة البوليصة وإشعار المستلم في لبنان</td></tr>
+              <tr><td><strong>الوصول والتخليص الجمركي</strong></td><td>المعاينة الجمركية والرسوم والإفراج</td><td>إنهاء البيان والرسوم وتأكيد جاهزية التفريغ</td></tr>
+              <tr><td><strong>التسليم النهائي والتركيب</strong></td><td>التوصيل الداخلي، التفريغ، والفرز</td><td>مطابقة الجرد مع المستلم وفحص التوثيق</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- الجزء 10 -->
+      <section id="part-10">
+        <span class="part-tag">الجزء 10</span>
+        <h2>الأسئلة الشائعة (FAQ) حول الشحن إلى لبنان من السعودية</h2>
+        <div class="faq-item">
+          <h3>1. ما هي أفضل طريقة لشحن الأثاث والأجهزة من السعودية إلى لبنان؟</h3>
+          <p>تعتمد على حجم الشحنة وميزانيتك: الحاوية البحرية الكاملة (FCL) أو الشحن البري المخصص للشقق والفلل الكاملة، بينما الشحن التجميعي (LCL) بالمتر المكعب هو الأفضل اقتصادياً للشحنات الصغيرة والمتوسطة.</p>
+        </div>
+        <div class="faq-item">
+          <h3>2. هل يمكن شحن السيارة مع الأثاث المنزلي في حاوية واحدة؟</h3>
+          <p>في بعض الحالات يمكن ترتيب وضع السيارة والأثاث داخل حاوية مغلقة (40 قدماً غالباً) بشرط توافق ذلك مع الأنظمة الجمركية في السعودية ولبنان وعزل السيارة وتثبيتها هندسياً.</p>
+        </div>
+        <div class="faq-item">
+          <h3>3. كم تستغرق عملية الشحن من الرياض أو جدة إلى بيروت؟</h3>
+          <p>تعتمد المدة على وسيلة النقل (بري أم بحري)، ومواعيد الإبحار أو التحرك، ومدة التخليص الجمركي. يُنصح دائماً بالتخطيط المسبق قبل الموعد المطلوب بـ 7 إلى 14 يوماً.</p>
+        </div>
+        <div class="faq-item">
+          <h3>4. ما هي أبرز المستندات المطلوبة للشحن إلى لبنان؟</h3>
+          <p>بوليصة الشحن، قائمة التعبئة (Packing List)، إثبات هوية المرسل والمستلم، الفاتورة التجارية عند الحاجة، وبالنسبة للسيارات أصل الاستمارة ورقم الهيكل (VIN) وتفويض رسمي إن لزم.</p>
+        </div>
+        <div class="faq-item">
+          <h3>5. كيف يتم حساب تكلفة الشحن إلى لبنان بالريال السعودي؟</h3>
+          <p>وفق الحجم الفعلي بالمتر المكعب (CBM) أو نوع الحاوية/السيارة، وتكلفة الفك والتغليف والمناولة، وأجور النقل الداخلي، والمستندات والرسوم الجمركية والتخليص.</p>
+        </div>
+        <div class="faq-item">
+          <h3>6. هل يشمل التغليف حماية الأجهزة الكهربائية والرخام والزجاج؟</h3>
+          <p>نعم، عبر الفقاعات الهوائية والكرتون المقوى متعدد الطبقات والاسترتش وزوايا الفلين مع وضع الزجاج والرخام بشكل عمودي (قائم).</p>
+        </div>
+        <div class="faq-item">
+          <h3>7. ما هي الأشياء الممنوع وضعها داخل كراتين الشحن أو السيارة؟</h3>
+          <p>يُمنع إدراج المواد القابلة للاشتعال، السوائل الكيميائية الخطرة، البطاريات المقيدة، أو المقتنيات الثمينة والأوراق الرسمية داخل مقصورة السيارة.</p>
+        </div>
+        <div class="faq-item">
+          <h3>8. كيف أضمن وصول شحنتي دون فقدان أي قطع أو مسامير؟</h3>
+          <p>عبر نظام الترقيم المزدوج، ووضع مسامير ومفصلات كل غرفة داخل كيس بلاستيكي محكم يُلصق على القطعة نفسها، وتصوير الشحنة قبل التحميل.</p>
         </div>
 
-        <button type="submit" class="btn-submit" id="submitBtn">إرسال الطلب</button>
-        <div id="statusMsg" class="status-msg"></div>
-      </form>
-    </section>
-
-    <!-- السؤال الرئيسي عن التخليص الجمركي -->
-    <section class="card">
-      <div class="featured-qa">
-        <h3>1. هل شحن العفش من السعودية إلى لبنان شامل التخليص الجمركي والتوصيل؟</h3>
-        <p>إيه، خدمة الشحن من السعودية إلى لبنان بتكون شاملة ترتيب إجراءات الشحن والتخليص الجمركي، والتوصيل من الباب للباب، يعني منستلم عفشك وأغراضك من عنوانك بالسعودية ومننسّق توصيلها لحد باب البيت بالمنطقة المطلوبة بلبنان، حسب تفاصيل الشحنة وشروط النقل والجمارك، من دون ما تضطر تتابع كل مرحلة لحالك.</p>
-      </div>
-
-      <h2 class="sec-title">أسئلة وأجوبة حول شحن العفش والأثاث والأجهزة من السعودية إلى لبنان</h2>
-      <p class="sec-sub">اضغط على أي سؤال لعرض الإجابة الكاملة.</p>
-
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>1. كيف فيني اشحن عفش بيتي من السعودية إلى لبنان؟</summary>
-          <div class="faq-answer">إذا عندك عفش بيت أو أغراض منزلية بالسعودية وبدك تبعتها على لبنان، فيك تطلب تنسيق خدمة شحن ونقل تشمل الأثاث والأجهزة الكهربائية والكراتين والشنط، حسب نوع الحمولة وشروط الشحن.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>2. من أي مدن بالسعودية فيكن تستلموا العفش للشحن إلى لبنان؟</summary>
-          <div class="faq-answer">مننسّق طلبات الشحن من عدة مدن سعودية، منها الرياض وجدة والطائف والقصيم والمدينة المنورة، مع تحديد موقع استلام العفش والاتفاق على تفاصيل النقل.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>3. هل فيني اشحن غرفة نوم كاملة من الرياض إلى لبنان؟</summary>
-          <div class="faq-answer">أكيد، فيك تطلب تسعيرة لشحن غرفة نوم كاملة، بما فيها التخت والخزانة والكومودينات والتسريحة، مع تحديد إذا القطع بحاجة لفك وتغليف قبل النقل.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>4. هل بتشحنوا البرادات والغسالات والأجهزة الكهربائية إلى لبنان؟</summary>
-          <div class="faq-answer">ممكن تنسيق شحن البرادات والغسالات والفريزرات والتلفزيونات والمكيفات وغيرها من الأجهزة المنزلية، بعد التأكد من قبولها وشروط نقلها ومتطلبات الجمارك.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>5. هل في خدمة شحن كراتين وأغراض شخصية من السعودية إلى لبنان؟</summary>
-          <div class="faq-answer">إيه، فيك تطلب شحن كراتين الملابس وأغراض البيت والمستلزمات الشخصية والشنط، وبتختلف التكلفة حسب الحجم والوزن وطريقة الشحن.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>6. هل فيني انقل عفش بيت كامل من جدة إلى بيروت؟</summary>
-          <div class="faq-answer">نعم، فيك تطلب تسعيرة لنقل أثاث بيت كامل من جدة إلى بيروت، وبيتم تحديد طريقة الشحن المناسبة بحسب كمية العفش وحجم الحمولة والخدمات المطلوبة.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>7. هل بتوصلوا شحنات العفش إلى طرابلس وصيدا وصور؟</summary>
-          <div class="faq-answer">مننسّق طلبات الشحن إلى طرابلس وصيدا وصور، بالإضافة إلى باقي المدن اللبنانية، بعد التأكد من توفر خدمة التوصيل للمنطقة المطلوبة.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>8. هل بتشحنوا عفش من الطائف إلى لبنان؟</summary>
-          <div class="faq-answer">إيه، فيك تطلب تنسيق شحن الأثاث والأجهزة المنزلية والكراتين من الطائف إلى لبنان، مع إرسال صور الأغراض لتحديد حجم الشحنة والتكلفة.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>9. هل في شحن عفش من القصيم إلى لبنان؟</summary>
-          <div class="faq-answer">منستقبل طلبات الشحن من بريدة وعنيزة ومختلف مناطق القصيم، وبتقدر تحدد إذا الشحنة عفش بيت كامل أو أجهزة كهربائية أو أغراض شخصية.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>10. هل فيني ابعت أغراض من المدينة المنورة إلى أهلي بلبنان؟</summary>
-          <div class="faq-answer">أكيد، فيك تستفسر عن شحن الأغراض المنزلية والكراتين والأجهزة من المدينة المنورة إلى العنوان المطلوب بلبنان.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>11. قديش تكلفة نقل العفش من السعودية إلى لبنان؟</summary>
-          <div class="faq-answer">السعر بيتحدد حسب مدينة الاستلام، والمنطقة بلبنان، وحجم العفش ووزنه، وعدد الأجهزة والكراتين، وطريقة الشحن. الأفضل تبعت صور الأغراض لتحصل على تسعيرة أقرب للواقع.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>12. هل سعر شحن العفش بيكون بالكيلو أو بحجم الحمولة؟</summary>
-          <div class="faq-answer">هالشي بيعتمد على شركة الشحن وطبيعة البضاعة. بعض الشحنات بتتسعّر حسب الوزن، وبعضها حسب الحجم أو المساحة اللي بتاخدها الحمولة.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>13. هل لازم فك غرف النوم والخزائن قبل الشحن؟</summary>
-          <div class="faq-answer">إذا الأثاث كبير وما بيناسب التحميل متل ما هو، ممكن يحتاج فك قبل الشحن. ويفضّل توضيب البراغي والقطع الصغيرة بأكياس منفصلة مع كتابة اسم كل قطعة.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>14. كيف بتحافظوا على الأثاث من الخدوش والكسر أثناء النقل؟</summary>
-          <div class="faq-answer">الأفضل استخدام النايلون المطاطي والبطانيات الواقية والكرتون المقوّى ومواد حماية الزوايا، مع تغليف الزجاج والمرايا والأجهزة بطريقة مناسبة.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>15. هل فيني اشحن كنبايات وصالونات وطاولات من السعودية إلى لبنان؟</summary>
-          <div class="faq-answer">إيه، ممكن تنسيق شحن الكنب والصالونات والطاولات والكراسي والسجاد وباقي قطع الأثاث، بحسب حجمها وشروط قبولها.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>16. هل بتشحنوا عفش إلى زحلة وبعلبك والنبطية؟</summary>
-          <div class="faq-answer">منستقبل استفسارات للشحن إلى زحلة وبعلبك والنبطية، وكمان إلى باقي مناطق البقاع والجنوب اللبناني، مع التحقق من إمكانية التوصيل للعنوان النهائي.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>17. هل في شحن إلى جونية وجبيل والبترون وزغرتا؟</summary>
-          <div class="faq-answer">فينا ننسّق طلبات الشحن إلى جونية وجبيل والبترون وزغرتا والكورة وبشري وعكار، حسب المنطقة وخيارات التوصيل المتاحة.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>18. شو المعلومات المطلوبة حتى آخد سعر شحن العفش إلى لبنان؟</summary>
-          <div class="faq-answer">
-            كل اللي بدنا ياه:
-            <ul>
-              <li>مدينة استلام العفش بالسعودية.</li>
-              <li>المدينة أو البلدة بلبنان.</li>
-              <li>صور الأثاث والأجهزة.</li>
-              <li>عدد الغرف أو حجم الحمولة.</li>
-              <li>هل بدك شحن كراتين فقط أو عفش كامل؟</li>
-              <li>موعد الشحن المطلوب.</li>
-            </ul>
+        <div class="final-cta">
+          <h2>هل أنت جاهز لتنسيق شحنتك من السعودية إلى لبنان؟</h2>
+          <p>تواصل مباشرة مع فريق فدي للنقليات للحصول على توجيه عملي واضح وتقدير مبدئي بالريال السعودي مناسب لحجم ونوع شحنتك:</p>
+          <p style="font-size:14px; color:#cbd5e1; margin-top:8px;">لتسريع الرد أرسل: (1) مدينة التحميل في السعودية + مدينة التسليم في لبنان، (2) نوع الشحنة مع صور/فيديو مختصر، (3) هل تحتاج خدمة شاملة أم تحميل فقط.</p>
+          <div class="cta-row" style="justify-content:center; margin-top:16px;">
+            <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn btn-call">📞 اتصال مباشر: 0530395663</a>
+            <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%AD%D9%86%20%D8%A5%D9%84%D9%89%20%D9%84%D8%A8%D9%86%D8%A7%D9%86." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="btn btn-wa">💬 واتساب مباشر</a>
           </div>
-        </details>
+        </div>
+      </section>
+    </article>
+  </main>
 
-        <details class="faq-item">
-          <summary>19. هل فيني اشحن أغراض من أكتر من مدينة سعودية إلى لبنان؟</summary>
-          <div class="faq-answer">ممكن الاستفسار عن تجميع الأغراض من أكتر من موقع، لكن هالشي بيتوقف على مسار النقل وتوفر خدمة الاستلام وتكلفتها.</div>
-        </details>
-
-        <details class="faq-item">
-          <summary>20. كيف فيني احجز شحن عفشي من السعودية إلى لبنان؟</summary>
-          <div class="faq-answer">ابعتلنا تفاصيل الأغراض وصورها، وحدد مدينة الاستلام والوجهة بلبنان، ومنساعدك بمعرفة خيارات الشحن والتكلفة والترتيبات المطلوبة قبل تأكيد الطلب.</div>
-        </details>
-      </div>
-    </section>
-
-    <!-- الخاتمة -->
-    <section class="closing-card">
-      <h2>من السعودية إلى كل مناطق لبنان</h2>
-      <p>سواء كنت بالرياض أو جدة أو الطائف أو القصيم أو المدينة المنورة، وبدك تبعت عفش بيتك أو أجهزتك أو أغراضك الشخصية إلى بيروت أو طرابلس أو صيدا أو صور أو زحلة أو أي منطقة لبنانية، فيك تتواصل معنا وتطلب تسعيرة حسب تفاصيل شحنتك.</p>
-      <p style="font-weight:900; color:#fff;">عفشك وأغراض بيتك إلها طريق للبنان، ابعتلنا الصور وحدد المنطقة ومنساعدك بترتيب الشحن.</p>
-      <div class="quick-actions-grid" style="max-width:560px; margin:16px auto 0;">
-        <a href="tel:0530395663" class="quick-btn call">📞 اتصال: 0530395663</a>
-        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%A9%20%D9%84%D8%B4%D8%AD%D9%86%20%D8%B9%D9%81%D8%B4%20%D8%A5%D9%84%D9%89%20%D9%84%D8%A8%D9%86%D8%A7%D9%86." target="_blank" rel="noopener" class="quick-btn wa">💬 واتساب: 0530395663</a>
-      </div>
-    </section>
-  </div>
-
-  <!-- الشريط الثابت أسفل الشاشة -->
-  <div class="sticky">
-    <a href="tel:0530395663" style="background: var(--gold); color: var(--navy);">📞 اتصال: 0530395663</a>
-    <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%AD%D9%86%20%D8%A3%D8%BA%D8%B1%D8%A7%D8%B6%20%D8%A5%D9%84%D9%89%20%D9%84%D8%A8%D9%86%D8%A7%D9%86." target="_blank" rel="noopener" style="background: #15803d; color: #fff;">💬 واتساب: 0530395663</a>
-  </div>
-
-  <script>
-    const SUPABASE_URL = 'https://bfokawjbcitqurhidqyb.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
-    const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
-    const ORDER_SEQ_KEY = 'fadi_lebanon_seq_v1';
-    let lastPayload = null;
-
-    function getNextOrderNumber() {
-      const saved = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '999', 10);
-      const next = Number.isFinite(saved) && saved >= 999 ? saved + 1 : 1000;
-      localStorage.setItem(ORDER_SEQ_KEY, String(next));
-      return next;
-    }
-
-    function normalizePhone(raw) {
-      const d = (raw || '').replace(/\D/g, '');
-      if (/^05\d{8}$/.test(d)) return d;
-      if (/^5\d{8}$/.test(d)) return '0' + d;
-      if (/^9665\d{8}$/.test(d)) return '0' + d.slice(3);
-      return null;
-    }
-
-    function validatePhone() {
-      const v = document.getElementById('clientPhone').value.trim();
-      const s = document.getElementById('phoneStatus');
-      if (!v) { s.textContent = ''; return false; }
-      const n = normalizePhone(v);
-      s.className = 'phone-status ' + (n ? 'valid' : 'invalid');
-      s.textContent = n ? ('✓ ' + n) : '✗ أدخل رقم جوال سعودي صحيح (05XXXXXXXX)';
-      return !!n;
-    }
-
-    function showError(msg) {
-      const st = document.getElementById('statusMsg');
-      st.className = 'status-msg err';
-      st.innerHTML = `<div>${msg}</div><button type="button" class="retry-btn" onclick="retryLebanonOrder()">إعادة المحاولة</button>`;
-    }
-
-    async function sendLebanonPayload(payload, resetOnSuccess = false) {
-      const { supaBody, tgBody, orderNo } = payload;
-      const btn = document.getElementById('submitBtn');
-      const st = document.getElementById('statusMsg');
-      btn.disabled = true;
-      btn.textContent = 'جاري إرسال الطلب...';
-
-      let confirmed = false;
-      const onOk = () => {
-        if (confirmed) return;
-        confirmed = true;
-        st.className = 'status-msg ok';
-        st.textContent = `تم إرسال طلب الشحن إلى لبنان بنجاح — رقم التأكيد #${orderNo}`;
-        if (resetOnSuccess) {
-          document.getElementById('lebanonForm').reset();
-          document.getElementById('phoneStatus').textContent = '';
-        }
-      };
-
-      const dbReq = fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify(supaBody)
-      }).then(r => (r.ok ? r : Promise.reject(new Error(`DB ${r.status}`))));
-
-      const tgReq = fetch(TG_FUNC_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY
-        },
-        body: JSON.stringify(tgBody)
-      }).then(r => (r.ok ? r : Promise.reject(new Error(`TG ${r.status}`))));
-
-      dbReq.then(() => onOk()).catch(() => {});
-      tgReq.then(() => onOk()).catch(() => {});
-
-      try {
-        await Promise.allSettled([dbReq, tgReq]);
-        if (!confirmed) showError('تعذر إرسال الطلب، يرجى المحاولة مرة أخرى.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'إرسال الطلب';
-      }
-    }
-
-    async function retryLebanonOrder() {
-      if (!lastPayload) return;
-      await sendLebanonPayload(lastPayload, false);
-    }
-
-    async function submitLebanonOrder(e) {
-      e.preventDefault();
-      const st = document.getElementById('statusMsg');
-      const err = msg => { st.className = 'status-msg err'; st.textContent = msg; };
-
-      const saCity = document.getElementById('saCity').value.trim();
-      const lbCity = document.getElementById('lbCity').value.trim();
-      const name = document.getElementById('clientName').value.trim();
-      const phone = normalizePhone(document.getElementById('clientPhone').value.trim());
-      const itemsDesc = document.getElementById('itemsDesc').value.trim();
-
-      if (!saCity) return err('اكتب المدينة بالسعودية.');
-      if (!lbCity) return err('اكتب المدينة بلبنان.');
-      if (!name) return err('اكتب الاسم.');
-      if (!phone) { validatePhone(); return err('أدخل رقم جوال سعودي صحيح (05XXXXXXXX).'); }
-      if (!itemsDesc) return err('اكتب الأغراض المراد شحنها.');
-
-      const orderNo = getNextOrderNumber();
-      const todayStr = new Date().toISOString().slice(0, 10);
-
-      const supaBody = {
-        order_number: orderNo,
-        kind: 'lebanon',
-        vehicle_name: 'شحن إلى لبنان (من الباب للباب)',
-        client_name: name,
-        client_phone: phone,
-        distance_text: `${saCity} ← ${lbCity}`,
-        cargo_desc: itemsDesc,
-        grand_total: 'تسعير حسب الأغراض',
-        chat_message: `#${orderNo} | من: ${saCity} إلى: ${lbCity} | الأغراض: ${itemsDesc}`
-      };
-
-      const tgBody = {
-        order_number: orderNo,
-        vehicle_name: 'شحن إلى لبنان (من الباب للباب)',
-        client_name: name,
-        client_phone: phone,
-        pickup_date: todayStr,
-        arrival_time: 'حسب التنسيق',
-        distance_text: `${saCity} ← ${lbCity}`,
-        grand_total: 'تسعير حسب الأغراض',
-        driver_help_loading: 'من الباب للباب + تخليص جمركي',
-        cargo_desc: itemsDesc,
-        route_summary: `${saCity} (السعودية) ← ${lbCity} (لبنان)`,
-        pickup_map_url: '',
-        dropoff_map_url: '',
-        route_map_url: '',
-        piece_photos: []
-      };
-
-      lastPayload = { supaBody, tgBody, orderNo };
-      await sendLebanonPayload(lastPayload, true);
-    }
-  </script>
+  <footer>
+    <a href="index.html">الرئيسية</a> |
+    <a href="international.html">الشحن الدولي</a> |
+    <a href="used.html">الأثاث المستعمل</a> |
+    <a href="store.html">المتجر</a> |
+    <a href="privacy.html">سياسة الخصوصية</a>
+  </footer>
 </body>
 </html>
