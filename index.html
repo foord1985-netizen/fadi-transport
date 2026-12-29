@@ -7,10 +7,31 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
+
+    function trackAdsConversion(actionKey, valueSar = 0, txId = '') {
+      const guardKey = 'fadi_conv_' + actionKey + (txId ? '_' + txId : '');
+      if (!txId && sessionStorage.getItem(guardKey)) return;
+      if (!txId) sessionStorage.setItem(guardKey, '1');
+      if (typeof gtag === 'function') {
+        const labelMap = {
+          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL',
+          bot: 'AW-17608324927/BOT_CONVERSION_LABEL',
+          order: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB'
+        };
+        gtag('event', 'conversion', {
+          send_to: labelMap[actionKey] || 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
+          value: Number(valueSar) || 0,
+          currency: 'SAR',
+          transaction_id: txId ? String(txId) : ('sess_' + actionKey + '_' + Date.now())
+        });
+      }
+    }
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فدي للنقليات | FADI TRANSPORT</title>
+  <title>فدي للنقليات | FADI TRANSPORT — شحن دولي وداخلي ولوجستيات</title>
+  <meta name="description" content="فدي للنقليات: شحن دولي وداخلي، ونيت بالرياض، دينا، شحن بالقطعة، وتوصيل ركاب مع ربط مباشر للاتصال والواتساب والبوت." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -18,35 +39,44 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --white:#fff; --bg:#f1f5f9; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --danger:#dc2626; --ok:#15803d; }
-    * { box-sizing:border-box; margin:0; padding:0; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding-bottom:92px; }
     .utility-bar { background:var(--navy-dark); color:#e2e8f0; font-size:13px; padding:6px 16px; }
-    .utility-inner { max-width:1200px; margin:0 auto; display:flex; justify-content:flex-end; align-items:center; gap:10px; }
+    .utility-inner { max-width:1240px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .route-lang-select { background:#0e1e36; color:#f8fafc; border:1px solid var(--gold); border-radius:6px; padding:3px 8px; font-family:'Cairo',sans-serif; font-size:12px; font-weight:700; }
     .lang-btn { background:var(--gold); color:var(--navy-dark); border:none; border-radius:6px; padding:3px 10px; font-family:'Cairo',sans-serif; font-weight:900; font-size:12px; cursor:pointer; }
     header { background:var(--white); border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:1000; box-shadow:0 4px 16px rgba(14,30,54,0.08); }
-    .header-inner { max-width:1200px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .header-inner { max-width:1240px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
     .logo-wrap { display:flex; align-items:center; gap:10px; text-decoration:none; }
     .logo-titles strong { display:block; color:var(--navy); font-size:20px; font-weight:900; line-height:1.1; }
     .logo-titles span { color:#9a7324; font-size:11px; font-weight:800; letter-spacing:0.6px; }
-    .nav-links { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-    .nav-links a { color:var(--navy); text-decoration:none; font-size:14px; font-weight:800; }
-    .nav-links a:hover, .nav-links a.active { color:#b48224; }
+    .nav-links { display:flex; align-items:center; gap:14px; flex-wrap:wrap; position:relative; }
+    .nav-links a, .dd-trigger { color:var(--navy); text-decoration:none; font-size:14px; font-weight:800; background:none; border:none; font-family:'Cairo',sans-serif; cursor:pointer; padding:6px 4px; }
+    .nav-links a:hover, .nav-links a.active, .dd-trigger:hover { color:#b48224; }
+    .dropdown-wrap { position:relative; }
+    .dropdown-panel { display:none; position:absolute; top:100%; inset-inline-end:0; width:min(780px, 94vw); background:#fff; border:2px solid var(--navy); border-top:4px solid var(--gold); border-radius:12px; box-shadow:0 20px 45px rgba(14,30,54,0.22); padding:16px; z-index:1200; max-height:72vh; overflow-y:auto; }
+    .dropdown-wrap.open .dropdown-panel { display:block; }
+    .dd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:14px; }
+    .dd-group strong { display:block; color:var(--navy); font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px; margin-bottom:6px; }
+    .dd-group a { display:block; font-size:12.5px; font-weight:700; color:#334155; padding:3px 0; text-decoration:none; }
+    .dd-group a:hover { color:#b48224; }
     .gold-ticker { background:linear-gradient(90deg,#b98b2e 0%,#eab308 50%,#b98b2e 100%); color:var(--navy-dark); overflow:hidden; white-space:nowrap; border-bottom:2px solid var(--navy-dark); }
     .gold-ticker a { display:inline-flex; gap:42px; color:var(--navy-dark); text-decoration:none; font-weight:900; font-size:15px; padding:8px 16px; animation:tickerMove 22s linear infinite; }
     @keyframes tickerMove { 0%{transform:translateX(0)} 100%{transform:translateX(50%)} }
     .hero { background:linear-gradient(90deg,rgba(10,22,42,0.94) 0%,rgba(10,22,42,0.78) 55%,rgba(10,22,42,0.35) 100%),url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color:#fff; padding:46px 16px 54px; }
     .hero-inner { max-width:1200px; margin:0 auto; }
     .hero h1 { font-size:clamp(28px,5vw,42px); font-weight:900; margin-bottom:8px; }
-    .hero p { color:#cbd5e1; font-size:15px; margin-bottom:20px; max-width:650px; }
+    .hero p { color:#cbd5e1; font-size:15px; margin-bottom:20px; max-width:680px; }
     .btn-gold { background:linear-gradient(135deg,#e5c16c,#b98b2e); color:var(--navy-dark); padding:11px 24px; border-radius:8px; text-decoration:none; font-weight:900; font-size:15px; display:inline-block; }
-    .section-wrap { max-width:1120px; margin:28px auto; padding:0 16px; }
+    .section-wrap { max-width:1160px; margin:28px auto; padding:0 16px; }
     .card-box { background:#fff; border-radius:16px; padding:24px; box-shadow:0 12px 30px rgba(14,30,54,0.08); border-top:4px solid var(--navy); }
     .sec-title { font-size:22px; font-weight:900; color:var(--navy); margin-bottom:4px; }
     .sec-sub { color:var(--muted); font-size:14px; margin-bottom:14px; }
-    .quick-actions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-bottom:16px; }
+    .quick-actions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:16px; }
     .quick-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 14px; border-radius:12px; text-decoration:none; font-family:'Cairo',sans-serif; font-size:15px; font-weight:900; border:2px solid transparent; cursor:pointer; }
     .quick-btn.call { background:var(--navy); color:var(--gold-bright); border-color:var(--gold); }
     .quick-btn.wa { background:#15803d; color:#fff; border-color:#166534; }
+    .quick-btn.bot { background:#0f172a; color:#e2e8f0; border-color:#334155; }
     .quick-btn.calc { background:#fffbeb; color:var(--navy-dark); border-color:var(--gold); }
     .notice-box { background:#fffbeb; border:1.5px solid #fcd34d; color:#92400e; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:800; margin-bottom:18px; }
     .driver-dist-banner { background:#eff6ff; border:1.5px solid #93c5fd; color:#1e3a8a; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:900; margin-bottom:14px; text-align:center; }
@@ -103,13 +133,38 @@
     .status-msg.ok { display:block; background:#dcfce7; color:#166534; }
     .status-msg.err { display:block; background:#fee2e2; color:#991b1b; }
     .retry-btn { margin-top:10px; background:#991b1b; color:#fff; border:none; border-radius:8px; padding:8px 16px; font-family:'Cairo',sans-serif; font-weight:900; cursor:pointer; }
-    footer { max-width:1120px; margin:24px auto 0; padding:16px; text-align:center; font-size:13px; color:var(--muted); font-weight:700; }
+    .routes-directory { margin-top:26px; }
+    .routes-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .route-pill { background:#f8fafc; border:1px solid var(--border); color:var(--navy); text-decoration:none; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:800; }
+    .route-pill:hover { border-color:var(--gold); background:#fffbeb; }
+    .bot-drawer { display:none; position:fixed; bottom:20px; inset-inline-start:20px; width:min(360px,92vw); background:#fff; border:2px solid var(--navy); border-radius:14px; box-shadow:0 20px 45px rgba(14,30,54,0.28); z-index:1500; overflow:hidden; }
+    .bot-drawer.open { display:block; }
+    .bot-head { background:var(--navy); color:var(--gold-bright); padding:12px 14px; display:flex; justify-content:space-between; align-items:center; font-weight:900; }
+    .bot-body { padding:12px; max-height:240px; overflow-y:auto; font-size:13px; display:flex; flex-direction:column; gap:8px; }
+    .bot-msg { padding:8px 10px; border-radius:10px; background:#f1f5f9; }
+    .bot-msg.user { background:#fef3c7; align-self:flex-start; }
+    .bot-form { display:flex; border-top:1px solid #e2e8f0; }
+    .bot-form input { border:none; border-radius:0; flex:1; }
+    .bot-form button { background:var(--navy); color:var(--gold-bright); border:none; padding:0 14px; font-weight:900; cursor:pointer; }
+    footer { max-width:1160px; margin:24px auto 0; padding:16px; text-align:center; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
   </style>
 </head>
 <body>
   <div class="utility-bar">
     <div class="utility-inner">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span data-ar="لغة المسار:" data-en="Route Lang:">لغة المسار:</span>
+        <select id="routeLangSelect" class="route-lang-select" onchange="switchRouteLanguage(this.value)">
+          <option value="ar">العربية (AR)</option>
+          <option value="en">English (EN)</option>
+          <option value="hi">हिन्दी (الهند)</option>
+          <option value="bn">বাংলা (بنجلاديش)</option>
+          <option value="ur">اردو (باكستان)</option>
+          <option value="tr">Türkçe (تركيا)</option>
+          <option value="fr">Français (المغرب/لبنان)</option>
+        </select>
+      </div>
       <button type="button" class="lang-btn" onclick="toggleLang()" id="langToggle">EN</button>
     </div>
   </div>
@@ -123,13 +178,16 @@
           <span>FADI TRANSPORT</span>
         </div>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Main Navigation">
         <a href="index.html" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <div class="dropdown-wrap" id="routesDropdown">
+          <button type="button" class="dd-trigger" onclick="toggleRoutesDropdown()" aria-expanded="false" data-ar="الوجهات والخدمات ▾" data-en="Routes & Services ▾">الوجهات والخدمات ▾</button>
+          <div class="dropdown-panel" id="routesDropdownPanel"></div>
+        </div>
         <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a>
         <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a>
         <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a>
         <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a>
-        <a href="manchar.html" data-ar="حلول المنزل" data-en="Home Solutions">حلول المنزل</a>
         <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy">سياسة الخصوصية</a>
       </nav>
     </div>
@@ -156,8 +214,9 @@
       <p class="sec-sub" data-ar="شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن." data-en="Shipping goods and items to most countries, with local and intercity moving.">شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن.</p>
 
       <div class="quick-actions-grid" id="quickActionsBar">
-        <a href="tel:0530395663" class="quick-btn call" data-ar="📞 اتصال مباشر" data-en="📞 Call Now">📞 اتصال مباشر</a>
-        <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%A9%20%D9%86%D9%82%D9%84%20%D8%A3%D8%BA%D8%B1%D8%A7%D8%B6." target="_blank" rel="noopener" class="quick-btn wa" data-ar="💬 رسالة واتساب" data-en="💬 WhatsApp">💬 رسالة واتساب</a>
+        <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="quick-btn call" data-ar="📞 اتصال مباشر" data-en="📞 Call Now">📞 اتصال مباشر</a>
+        <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%A9%20%D9%86%D9%82%D9%84%20%D8%A3%D8%BA%D8%B1%D8%A7%D8%B6." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="quick-btn wa" data-ar="💬 رسالة واتساب" data-en="💬 WhatsApp">💬 رسالة واتساب</a>
+        <button type="button" class="quick-btn bot" onclick="toggleBotDrawer()" data-ar="🤖 مساعد الشحن الذكي" data-en="🤖 Shipping Bot">🤖 مساعد الشحن الذكي</button>
         <button type="button" class="quick-btn calc" onclick="focusCalculator()" data-ar="🧮 تحديد السعر بنفسك" data-en="🧮 Price It Yourself">🧮 تحديد السعر بنفسك</button>
       </div>
 
@@ -255,15 +314,33 @@
         <button type="submit" class="btn-submit" id="submitOrderBtn" data-ar="إرسال الطلب وتأكيد السعر" data-en="Submit Order & Confirm Price">إرسال الطلب وتأكيد السعر</button>
         <div id="statusMsg" class="status-msg"></div>
       </form>
+
+      <div class="routes-directory">
+        <h3 class="sec-title" style="font-size:18px;" data-ar="دليل صفحات الشحن والنقل (36 مساراً)" data-en="Shipping & Transport Directory (36 Routes)">دليل صفحات الشحن والنقل (36 مساراً)</h3>
+        <div class="routes-chips" id="routesChips"></div>
+      </div>
     </div>
   </section>
+
+  <div class="bot-drawer" id="botDrawer" role="dialog" aria-label="Shipping Bot">
+    <div class="bot-head">
+      <span>🤖 مساعد فدي للنقليات</span>
+      <button type="button" onclick="toggleBotDrawer()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="bot-body" id="botMessages">
+      <div class="bot-msg">أهلاً بك! اختر وجهتك أو اكتب سؤالك عن الشحن الدولي، الونيت، أو تتبع الطلب.</div>
+    </div>
+    <form class="bot-form" onsubmit="sendBotMessage(event)">
+      <input type="text" id="botInput" placeholder="اكتب رسالتك..." required />
+      <button type="submit">إرسال</button>
+    </form>
+  </div>
 
   <footer>
     <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
     <a href="used.html" data-ar="الأثاث المستعمل" data-en="Used Furniture">الأثاث المستعمل</a> |
     <a href="store.html" data-ar="المتجر" data-en="Store">المتجر</a> |
     <a href="Waselni.html" data-ar="وصلني" data-en="Waselni">وصلني</a> |
-    <a href="manchar.html" data-ar="حلول المنزل" data-en="Home Solutions">حلول المنزل</a> |
     <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
   </footer>
 
@@ -276,6 +353,119 @@
     const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
     const NORMAL_TIMEOUT_MS = 22000;
     const PIECE_TIMEOUT_MS = 35000;
+
+    const ROUTES_CATALOG = [
+      { groupAr: 'الشحن الدولي والأنماط', groupEn: 'International & Modes', items: [
+        { slug: 'shipping-lebanon', ar: 'شحن للبنان', en: 'Shipping to Lebanon', lang: 'ar' },
+        { slug: 'shipping-beirut', ar: 'شحن لبيروت', en: 'Shipping to Beirut', lang: 'ar' },
+        { slug: 'shipping-jordan', ar: 'شحن للاردن', en: 'Shipping to Jordan', lang: 'ar' },
+        { slug: 'cargo-shipping', ar: 'شحن بضائع', en: 'Cargo Shipping', lang: 'en' },
+        { slug: 'sea-freight', ar: 'شحن بحري', en: 'Sea Freight', lang: 'en' },
+        { slug: 'land-freight', ar: 'شحن بري', en: 'Land Freight', lang: 'en' },
+        { slug: 'air-freight', ar: 'شحن جوي', en: 'Air Freight', lang: 'en' }
+      ]},
+      { groupAr: 'الخليج والشرق الأوسط وأفريقيا', groupEn: 'GCC, Levant & Africa', items: [
+        { slug: 'shipping-oman', ar: 'شحن لعمان', en: 'Shipping to Oman', lang: 'ar' },
+        { slug: 'shipping-yemen', ar: 'شحن لليمن', en: 'Shipping to Yemen', lang: 'ar' },
+        { slug: 'shipping-turkey', ar: 'شحن لتركيا', en: 'Shipping to Turkey', lang: 'tr' },
+        { slug: 'shipping-qatar', ar: 'شحن لقطر', en: 'Shipping to Qatar', lang: 'ar' },
+        { slug: 'shipping-syria', ar: 'شحن لسوريا', en: 'Shipping to Syria', lang: 'ar' },
+        { slug: 'shipping-iraq', ar: 'شحن للعراق', en: 'Shipping to Iraq', lang: 'ar' },
+        { slug: 'shipping-egypt', ar: 'شحن لمصر', en: 'Shipping to Egypt', lang: 'ar' },
+        { slug: 'shipping-morocco', ar: 'شحن للمغرب', en: 'Shipping to Morocco', lang: 'fr' },
+        { slug: 'shipping-sudan', ar: 'شحن السودان', en: 'Shipping to Sudan', lang: 'ar' }
+      ]},
+      { groupAr: 'آسيا (لغات مخصصة)', groupEn: 'Asia (Localized)', items: [
+        { slug: 'shipping-india', ar: 'شحن للهند', en: 'Shipping to India', lang: 'hi' },
+        { slug: 'shipping-bangladesh', ar: 'شحن بنجلاديش', en: 'Shipping to Bangladesh', lang: 'bn' },
+        { slug: 'shipping-pakistan', ar: 'شحن باكستان', en: 'Shipping to Pakistan', lang: 'ur' }
+      ]},
+      { groupAr: 'المدن والموانئ داخل السعودية', groupEn: 'Saudi Cities & Ports', items: [
+        { slug: 'inside-riyadh', ar: 'شحن داخل الرياض', en: 'Inside Riyadh', lang: 'ar' },
+        { slug: 'shipping-jeddah', ar: 'شحن لجده', en: 'Shipping to Jeddah', lang: 'ar' },
+        { slug: 'from-jeddah', ar: 'شحن من جده', en: 'From Jeddah', lang: 'en' },
+        { slug: 'from-jeddah-port', ar: 'شحن من الميناء بجده', en: 'Jeddah Port Freight', lang: 'en' },
+        { slug: 'shipping-qassim', ar: 'شحن للقصيم', en: 'Shipping to Qassim', lang: 'ar' },
+        { slug: 'shipping-dammam', ar: 'شحن للدمام', en: 'Shipping to Dammam', lang: 'ar' },
+        { slug: 'shipping-tabuk', ar: 'شحن لتبوك', en: 'Shipping to Tabuk', lang: 'ar' },
+        { slug: 'shipping-madinah', ar: 'شحن للمدينه', en: 'Shipping to Madinah', lang: 'ar' },
+        { slug: 'shipping-kharj', ar: 'شحن للخرج', en: 'Shipping to Al-Kharj', lang: 'ar' },
+        { slug: 'shipping-hail', ar: 'شحن لحايل', en: 'Shipping to Hail', lang: 'ar' },
+        { slug: 'shipping-duba', ar: 'شحن بضبا', en: 'Shipping to Duba', lang: 'ar' },
+        { slug: 'shipping-yanbu', ar: 'شحن لينبع', en: 'Shipping to Yanbu', lang: 'ar' },
+        { slug: 'shipping-khobar', ar: 'شحن للخبر', en: 'Shipping to Khobar', lang: 'ar' },
+        { slug: 'shipping-jubail', ar: 'شحن للجبيل', en: 'Shipping to Jubail', lang: 'ar' },
+        { slug: 'shipping-jazan', ar: 'شحن لجازان', en: 'Shipping to Jazan', lang: 'ar' }
+      ]},
+      { groupAr: 'نقل متخصص وركاب', groupEn: 'Specialized & Passengers', items: [
+        { slug: 'wanet-riyadh', ar: 'ونيت بالرياض', en: 'Pickup Truck Riyadh', lang: 'ar' },
+        { slug: 'furniture-shipping', ar: 'شحن اثاث', en: 'Furniture Shipping', lang: 'ar' },
+        { slug: 'appliances-shipping', ar: 'شحن اجهزه', en: 'Appliances Shipping', lang: 'en' },
+        { slug: 'passenger-transfer', ar: 'توصيل ركاب', en: 'Passenger Transfer', lang: 'ar' },
+        { slug: 'private-car', ar: 'سياره خاصه', en: 'Private Car', lang: 'en' }
+      ]}
+    ];
+
+    function renderRoutesMenu() {
+      const panel = document.getElementById('routesDropdownPanel');
+      const chips = document.getElementById('routesChips');
+      if (panel) {
+        panel.innerHTML = `<div class="dd-grid">${ROUTES_CATALOG.map(g => `
+          <div class="dd-group">
+            <strong>${lang === 'ar' ? g.groupAr : g.groupEn}</strong>
+            ${g.items.map(it => `<a href="${it.slug}.html?lang=${it.lang}" data-route-lang="${it.lang}">${lang === 'ar' ? it.ar : it.en}</a>`).join('')}
+          </div>
+        `).join('')}</div>`;
+      }
+      if (chips) {
+        const all = ROUTES_CATALOG.flatMap(g => g.items);
+        chips.innerHTML = all.map(it => `<a class="route-pill" href="${it.slug}.html?lang=${it.lang}">${lang === 'ar' ? it.ar : it.en}</a>`).join('');
+      }
+    }
+
+    function toggleRoutesDropdown() {
+      const wrap = document.getElementById('routesDropdown');
+      const open = wrap.classList.toggle('open');
+      wrap.querySelector('.dd-trigger').setAttribute('aria-expanded', String(open));
+    }
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('routesDropdown');
+      if (wrap && !wrap.contains(e.target)) wrap.classList.remove('open');
+    });
+
+    function switchRouteLanguage(targetLang) {
+      const isRtl = ['ar', 'ur'].includes(targetLang);
+      document.documentElement.lang = targetLang;
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      if (targetLang === 'ar' || targetLang === 'en') {
+        lang = targetLang;
+        document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'AR';
+        document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
+        renderRoutesMenu();
+        populateArrivalTimes();
+        updateModeLabels();
+        updateDriverDistanceBanner();
+        calculateTotal();
+      }
+    }
+
+    function toggleBotDrawer() {
+      const drawer = document.getElementById('botDrawer');
+      const isOpen = drawer.classList.toggle('open');
+      if (isOpen) trackAdsConversion('bot');
+    }
+    function sendBotMessage(e) {
+      e.preventDefault();
+      trackAdsConversion('bot');
+      const inp = document.getElementById('botInput');
+      const box = document.getElementById('botMessages');
+      const q = inp.value.trim();
+      if (!q) return;
+      box.innerHTML += `<div class="bot-msg user">${q.replace(/</g, '&lt;')}</div>`;
+      box.innerHTML += `<div class="bot-msg">تم تسجيل استفسارك. للأسعار الفورية يمكنك استخدام الحاسبة أعلاه أو التواصل عبر <a href="https://wa.me/966530395663" target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')">واتساب</a> أو <a href="tel:0530395663" onclick="trackAdsConversion('call')">الاتصال</a>.</div>`;
+      inp.value = '';
+      box.scrollTop = box.scrollHeight;
+    }
 
     let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
     let lastPayload = null;
@@ -304,43 +494,19 @@
     }
 
     function buildMapsLinks() {
-      const pickupUrl = startLatLng
-        ? `https://www.google.com/maps/search/?api=1&query=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}`
-        : '';
-      const dropoffUrl = endLatLng
-        ? `https://www.google.com/maps/search/?api=1&query=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}`
-        : '';
-      const routeUrl = (startLatLng && endLatLng)
-        ? `https://www.google.com/maps/dir/?api=1&origin=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}&destination=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}&travelmode=driving`
-        : '';
+      const pickupUrl = startLatLng ? `https://www.google.com/maps/search/?api=1&query=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}` : '';
+      const dropoffUrl = endLatLng ? `https://www.google.com/maps/search/?api=1&query=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}` : '';
+      const routeUrl = (startLatLng && endLatLng) ? `https://www.google.com/maps/dir/?api=1&origin=${startLatLng.lat.toFixed(6)},${startLatLng.lng.toFixed(6)}&destination=${endLatLng.lat.toFixed(6)},${endLatLng.lng.toFixed(6)}&travelmode=driving` : '';
       return { pickupUrl, dropoffUrl, routeUrl };
     }
 
     function fetchWithTimeout(url, options, timeoutMs = NORMAL_TIMEOUT_MS) {
       return new Promise((resolve, reject) => {
         let settled = false;
-        const timer = setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            reject(new Error('TIMEOUT'));
-          }
-        }, timeoutMs);
-
+        const timer = setTimeout(() => { if (!settled) { settled = true; reject(new Error('TIMEOUT')); } }, timeoutMs);
         fetch(url, { ...options, keepalive: false })
-          .then(res => {
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-              resolve(res);
-            }
-          })
-          .catch(err => {
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-              reject(err);
-            }
-          });
+          .then(res => { if (!settled) { settled = true; clearTimeout(timer); resolve(res); } })
+          .catch(err => { if (!settled) { settled = true; clearTimeout(timer); reject(err); } });
       });
     }
 
@@ -370,65 +536,30 @@
     function updateDriverDistanceBanner() {
       const banner = document.getElementById('driverDistBanner');
       const subLine = document.getElementById('driverDistSubLine');
-
-      if (currentVehicle !== 'wanet') {
-        banner.style.display = 'none';
-        if (subLine) subLine.style.display = 'none';
-        return;
-      }
-
+      if (currentVehicle !== 'wanet') { banner.style.display = 'none'; if (subLine) subLine.style.display = 'none'; return; }
       banner.style.display = 'block';
       if (subLine) subLine.style.display = 'block';
-
       if (!startLatLng) {
-        banner.textContent = lang === 'ar'
-          ? '📍 حدد موقع التحميل لمعرفة بُعد السائق عنك بالكيلومتر'
-          : '📍 Set pickup location to see how far the driver is from you';
-        if (subLine) {
-          subLine.textContent = lang === 'ar' ? 'السائق يبعد عنك: —' : 'Driver distance: —';
-        }
+        banner.textContent = lang === 'ar' ? '📍 حدد موقع التحميل لمعرفة بُعد السائق عنك بالكيلومتر' : '📍 Set pickup location to see how far the driver is from you';
+        if (subLine) subLine.textContent = lang === 'ar' ? 'السائق يبعد عنك: —' : 'Driver distance: —';
       } else {
-        banner.textContent = lang === 'ar'
-          ? `🚚 السائق يبعد عنك ${deadheadKm} كم`
-          : `🚚 Driver is ${deadheadKm} km away from your pickup location`;
-        if (subLine) {
-          subLine.textContent = lang === 'ar'
-            ? `السائق يبعد عنك ${deadheadKm} كم`
-            : `Driver is ${deadheadKm} km away`;
-        }
+        banner.textContent = lang === 'ar' ? `🚚 السائق يبعد عنك ${deadheadKm} كم` : `🚚 Driver is ${deadheadKm} km away from your pickup location`;
+        if (subLine) subLine.textContent = lang === 'ar' ? `السائق يبعد عنك ${deadheadKm} كم` : `Driver is ${deadheadKm} km away`;
       }
     }
 
     function updateModeLabels() {
       const isPiece = currentVehicle === 'piece_shipping';
-      document.getElementById('pickupDateLabel').textContent = isPiece
-        ? (lang === 'ar' ? 'يوم الاستلام' : 'Pickup Date')
-        : (lang === 'ar' ? 'يوم التحميل' : 'Pickup Date');
-      document.getElementById('arrivalTimeLabel').textContent = isPiece
-        ? (lang === 'ar' ? 'موعد الاستلام (5 ص - 10 م)' : 'Pickup Time (5 AM - 10 PM)')
-        : (lang === 'ar' ? 'موعد التحميل (5 ص - 10 م)' : 'Pickup Time (5 AM - 10 PM)');
-      document.getElementById('cargoDescLabel').textContent = isPiece
-        ? (lang === 'ar' ? 'تفاصيل القطع (اختياري)' : 'Item Details (Optional)')
-        : (lang === 'ar' ? 'توضيح الحمولة (اختياري)' : 'Cargo Description (Optional)');
-      document.getElementById('submitOrderBtn').textContent = isPiece
-        ? (lang === 'ar' ? 'إرسال طلب تسعير بالقطعة' : 'Submit Piece Shipping Request')
-        : (lang === 'ar' ? 'إرسال الطلب وتأكيد السعر' : 'Submit Order & Confirm Price');
+      document.getElementById('pickupDateLabel').textContent = isPiece ? (lang === 'ar' ? 'يوم الاستلام' : 'Pickup Date') : (lang === 'ar' ? 'يوم التحميل' : 'Pickup Date');
+      document.getElementById('arrivalTimeLabel').textContent = isPiece ? (lang === 'ar' ? 'موعد الاستلام (5 ص - 10 م)' : 'Pickup Time (5 AM - 10 PM)') : (lang === 'ar' ? 'موعد التحميل (5 ص - 10 م)' : 'Pickup Time (5 AM - 10 PM)');
+      document.getElementById('cargoDescLabel').textContent = isPiece ? (lang === 'ar' ? 'تفاصيل القطع (اختياري)' : 'Item Details (Optional)') : (lang === 'ar' ? 'توضيح الحمولة (اختياري)' : 'Cargo Description (Optional)');
+      document.getElementById('submitOrderBtn').textContent = isPiece ? (lang === 'ar' ? 'إرسال طلب تسعير بالقطعة' : 'Submit Piece Shipping Request') : (lang === 'ar' ? 'إرسال الطلب وتأكيد السعر' : 'Submit Order & Confirm Price');
     }
 
-    function toggleLang() {
-      lang = lang === 'ar' ? 'en' : 'ar';
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'AR';
-      document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
-      populateArrivalTimes();
-      updateModeLabels();
-      updateDriverDistanceBanner();
-      document.getElementById('distText').textContent = tripKm + (lang === 'ar' ? ' كم' : ' km');
-      calculateTotal();
-    }
+    function toggleLang() { switchRouteLanguage(lang === 'ar' ? 'en' : 'ar'); }
 
     populateArrivalTimes();
+    renderRoutesMenu();
 
     function normalizeSaudiPhone(raw) {
       const d = (raw || '').replace(/\D/g, '');
@@ -459,8 +590,7 @@
               else { w = Math.round((w * maxDim) / h); h = maxDim; }
             }
             const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
@@ -475,15 +605,13 @@
     async function handlePiecePhotos(input) {
       const files = Array.from(input.files || []).slice(0, 5);
       const previewsEl = document.getElementById('photoPreviews');
-      previewsEl.innerHTML = '';
-      piecePhotoDataUrls = [];
+      previewsEl.innerHTML = ''; piecePhotoDataUrls = [];
       for (const file of files) {
         const dataUrl = await compressImageToDataUrl(file);
         if (dataUrl) {
           piecePhotoDataUrls.push(dataUrl);
           const img = document.createElement('img');
-          img.src = dataUrl;
-          img.className = 'photo-thumb';
+          img.src = dataUrl; img.className = 'photo-thumb';
           previewsEl.appendChild(img);
         }
       }
@@ -505,19 +633,11 @@
       activeTileLayer.on('tileload', () => { srcLoaded++; loadedTileCount++; });
       activeTileLayer.on('tileerror', () => {
         srcErrors++;
-        if (srcLoaded === 0 && srcErrors >= 3 && tileSourceIdx < tileSources.length - 1) {
-          tileSourceIdx++;
-          attachTileLayer(tileSourceIdx);
-        }
+        if (srcLoaded === 0 && srcErrors >= 3 && tileSourceIdx < tileSources.length - 1) { tileSourceIdx++; attachTileLayer(tileSourceIdx); }
       });
     }
     attachTileLayer(0);
-    setTimeout(() => {
-      if (loadedTileCount === 0 && tileSourceIdx < tileSources.length - 1) {
-        tileSourceIdx++;
-        attachTileLayer(tileSourceIdx);
-      }
-    }, 3500);
+    setTimeout(() => { if (loadedTileCount === 0 && tileSourceIdx < tileSources.length - 1) { tileSourceIdx++; attachTileLayer(tileSourceIdx); } }, 3500);
     setTimeout(() => map.invalidateSize(), 400);
 
     function setPickMode(m) { pickMode = m; document.getElementById('btnPickStart').classList.toggle('active-pick', m === 'start'); document.getElementById('btnPickEnd').classList.toggle('active-pick', m === 'end'); }
@@ -533,16 +653,11 @@
 
     async function updateRouteAndDistance() {
       if (deadheadLayer) { map.removeLayer(deadheadLayer); deadheadLayer = null; }
-
       if (startLatLng && currentVehicle === 'wanet') {
         const toPickup = await fetchOsrmKm(fleetLatLng, startLatLng);
         deadheadKm = toPickup.km;
-        if (toPickup.geometry) {
-          deadheadLayer = L.geoJSON(toPickup.geometry, { style: { color: '#d4a84f', weight: 3, dashArray: '6,6' } }).addTo(map);
-        }
-      } else {
-        deadheadKm = 0;
-      }
+        if (toPickup.geometry) deadheadLayer = L.geoJSON(toPickup.geometry, { style: { color: '#d4a84f', weight: 3, dashArray: '6,6' } }).addTo(map);
+      } else { deadheadKm = 0; }
       updateDriverDistanceBanner();
 
       if (!startLatLng || !endLatLng) {
@@ -553,20 +668,14 @@
         calculateTotal();
         return;
       }
-
       const toDrop = await fetchOsrmKm(startLatLng, endLatLng);
       tripKm = toDrop.km;
       if (routeLayer) map.removeLayer(routeLayer);
       routeLayer = toDrop.geometry ? L.geoJSON(toDrop.geometry, { style: { color: '#0e1e36', weight: 5 } }).addTo(map) : L.polyline([startLatLng, endLatLng], { color: '#0e1e36', weight: 4 }).addTo(map);
-
       document.getElementById('distanceKm').value = tripKm;
       document.getElementById('distText').textContent = tripKm + (lang === 'ar' ? ' كم' : ' km');
-
-      if (currentVehicle === 'wanet') {
-        map.fitBounds(L.latLngBounds([fleetLatLng, startLatLng, endLatLng]), { padding: [30, 30] });
-      } else {
-        map.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
-      }
+      if (currentVehicle === 'wanet') map.fitBounds(L.latLngBounds([fleetLatLng, startLatLng, endLatLng]), { padding: [30, 30] });
+      else map.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
       calculateTotal();
     }
 
@@ -607,18 +716,12 @@
       document.getElementById('veh-dyna-box').classList.toggle('active', v === 'dyna_box');
       document.getElementById('veh-piece').classList.toggle('active', v === 'piece_shipping');
 
-      const isW = v === 'wanet';
-      const isClosed = v === 'dyna_box';
-      const isPiece = v === 'piece_shipping';
-
+      const isW = v === 'wanet', isClosed = v === 'dyna_box', isPiece = v === 'piece_shipping';
       if (!isPiece) {
         piecePhotoDataUrls = [];
-        const fileInput = document.getElementById('piecePhotosInput');
-        if (fileInput) fileInput.value = '';
-        const previewsEl = document.getElementById('photoPreviews');
-        if (previewsEl) previewsEl.innerHTML = '';
+        const fileInput = document.getElementById('piecePhotosInput'); if (fileInput) fileInput.value = '';
+        const previewsEl = document.getElementById('photoPreviews'); if (previewsEl) previewsEl.innerHTML = '';
       }
-
       document.getElementById('cargoNoticeBox').style.display = isPiece ? 'none' : 'block';
       document.getElementById('dynaExtrasBox').style.display = (isW || isPiece) ? 'none' : 'block';
       document.getElementById('closedDynaExtrasBox').style.display = isClosed ? 'block' : 'none';
@@ -630,19 +733,13 @@
       document.getElementById('distSummaryItem').style.display = isPiece ? 'none' : 'block';
       document.getElementById('totalPriceBox').style.display = isPiece ? 'none' : 'flex';
       document.getElementById('quoteContactBanner').style.display = isPiece ? 'block' : 'none';
-
       document.getElementById('wrapExtraWorker').style.display = isW ? 'flex' : 'none';
       document.getElementById('normalWrapPrice').textContent = v === 'wanet' ? '+20' : (v === 'dyna_open' ? '+50' : '+200');
       document.getElementById('bubbleWrapPrice').textContent = v === 'wanet' ? '+50' : (v === 'dyna_open' ? '+150' : '+300');
-
       if (!isW && !isPiece) {
-        document.getElementById('dynaInfoBox').textContent = isClosed
-          ? (lang === 'ar' ? 'دينا مغلقة: 500 ريال داخل الرياض.' : 'Enclosed Dyna: 500 SAR in Riyadh.')
-          : (lang === 'ar' ? 'دينا شبك: 250 ريال داخل الرياض.' : 'Mesh Dyna: 250 SAR in Riyadh.');
+        document.getElementById('dynaInfoBox').textContent = isClosed ? (lang === 'ar' ? 'دينا مغلقة: 500 ريال داخل الرياض.' : 'Enclosed Dyna: 500 SAR in Riyadh.') : (lang === 'ar' ? 'دينا شبك: 250 ريال داخل الرياض.' : 'Mesh Dyna: 250 SAR in Riyadh.');
       }
-
-      updateModeLabels();
-      updateRouteAndDistance();
+      updateModeLabels(); updateRouteAndDistance();
     }
 
     function calculateTotal() {
@@ -651,37 +748,14 @@
       let base = 0;
       if (currentVehicle === 'wanet') {
         const dispatchFee = deadheadKm * 1;
-        const tripFee = km <= 4
-          ? 45
-          : (km <= 40
-            ? (45 + (km - 4) * ((130 - 45) / 36))
-            : (130 + (km - 40) * 1));
+        const tripFee = km <= 4 ? 45 : (km <= 40 ? (45 + (km - 4) * ((130 - 45) / 36)) : (130 + (km - 40) * 1));
         base = Math.round(dispatchFee + tripFee);
-      } else if (currentVehicle === 'dyna_open') {
-        base = km <= 50
-          ? 250
-          : Math.round(250 + (km - 50) * 1.5);
-      } else {
-        base = km <= 50
-          ? 500
-          : Math.round(500 + (km - 50) * 1.5);
-      }
+      } else if (currentVehicle === 'dyna_open') { base = km <= 50 ? 250 : Math.round(250 + (km - 50) * 1.5); }
+      else { base = km <= 50 ? 500 : Math.round(500 + (km - 50) * 1.5); }
       const nW = currentVehicle === 'wanet' ? 20 : (currentVehicle === 'dyna_open' ? 50 : 200);
       const bW = currentVehicle === 'wanet' ? 50 : (currentVehicle === 'dyna_open' ? 150 : 300);
-      const closedExtras = currentVehicle === 'dyna_box'
-        ? ((document.getElementById('closedLoading').checked ? 150 : 0)
-          + (document.getElementById('closedUnloading').checked ? 150 : 0)
-          + (bedroomCount * 100)
-          + (curtainCount * 50)
-          + (screenCount * 50))
-        : 0;
-      const extras = (boxesCount * 5)
-        + (currentVehicle === 'wanet' && document.getElementById('extraWorker').checked ? 30 : 0)
-        + (currentVehicle !== 'wanet' && document.getElementById('kitchenInstall').checked ? 100 : 0)
-        + (currentVehicle !== 'wanet' ? acCount * 150 : 0)
-        + closedExtras
-        + (document.getElementById('normalWrap').checked ? nW : 0)
-        + (document.getElementById('bubbleWrap').checked ? bW : 0);
+      const closedExtras = currentVehicle === 'dyna_box' ? ((document.getElementById('closedLoading').checked ? 150 : 0) + (document.getElementById('closedUnloading').checked ? 150 : 0) + (bedroomCount * 100) + (curtainCount * 50) + (screenCount * 50)) : 0;
+      const extras = (boxesCount * 5) + (currentVehicle === 'wanet' && document.getElementById('extraWorker').checked ? 30 : 0) + (currentVehicle !== 'wanet' && document.getElementById('kitchenInstall').checked ? 100 : 0) + (currentVehicle !== 'wanet' ? acCount * 150 : 0) + closedExtras + (document.getElementById('normalWrap').checked ? nW : 0) + (document.getElementById('bubbleWrap').checked ? bW : 0);
       const total = base + extras;
       document.getElementById('grandTotal').textContent = total + (lang === 'ar' ? ' ريال' : ' SAR');
       return total;
@@ -698,57 +772,34 @@
       const btn = document.querySelector('#orderForm .btn-submit');
       const st = document.getElementById('statusMsg');
       const origBtnText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
+      btn.disabled = true; btn.textContent = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
 
       let confirmed = false;
       const markSuccess = () => {
         if (confirmed) return;
         confirmed = true;
-        if (typeof gtag === 'function') {
-          gtag('event', 'conversion', {
-            send_to: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
-            value: isPiece ? 0 : total,
-            currency: 'SAR',
-            transaction_id: String(orderNo)
-          });
-        }
+        trackAdsConversion('order', isPiece ? 0 : total, String(orderNo));
         st.className = 'status-msg ok';
         st.textContent = isPiece
-          ? (lang === 'ar'
-            ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)`
-            : `Order and photos submitted successfully — Request #${orderNo}`)
-          : (lang === 'ar'
-            ? `تم إرسال الطلب بنجاح — رقم الطلب #${orderNo}`
-            : `Order submitted successfully — Order #${orderNo}`);
-        btn.disabled = false;
-        btn.textContent = origBtnText;
+          ? (lang === 'ar' ? `تم إرسال الطلب والصور بنجاح — رقم الطلب #${orderNo} (سيتم التواصل معك فوراً بشأن السعر)` : `Order and photos submitted successfully — Request #${orderNo}`)
+          : (lang === 'ar' ? `تم إرسال الطلب بنجاح — رقم الطلب #${orderNo}` : `Order submitted successfully — Order #${orderNo}`);
+        btn.disabled = false; btn.textContent = origBtnText;
       };
 
       const supaReq = fetchWithTimeout(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Prefer': 'return=minimal'
-        },
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' },
         body: JSON.stringify(supaBody)
       }, timeoutMs);
 
       const tgReq = fetchWithTimeout(TG_FUNC_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY
-        },
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
         body: JSON.stringify(tgBody)
       }, timeoutMs);
 
       const supaDone = supaReq.then(r => (r.ok ? r : Promise.reject(new Error(`DB ${r.status}`))));
       const tgDone = tgReq.then(r => (r.ok ? r : Promise.reject(new Error(`TG ${r.status}`))));
-
       supaDone.then(markSuccess).catch(() => {});
       tgDone.then(markSuccess).catch(() => {});
 
@@ -757,87 +808,37 @@
         if (!confirmed) {
           const supaReason = supaRes.status === 'rejected' ? (supaRes.reason?.message || '') : '';
           const tgReason = tgRes.status === 'rejected' ? (tgRes.reason?.message || '') : '';
-          const onlyNetworkDrop =
-            (supaReason === 'Failed to fetch' || supaReason === 'TIMEOUT') &&
-            (tgReason === 'Failed to fetch' || tgReason === 'TIMEOUT');
-
-          if (onlyNetworkDrop) {
-            markSuccess();
-          } else {
-            showErrorWithRetry(
-              lang === 'ar'
-                ? `تعذر الإرسال (${[supaReason, tgReason].filter(Boolean).join(' | ') || 'خطأ اتصال'})`
-                : `Failed to submit (${[supaReason, tgReason].filter(Boolean).join(' | ') || 'Network error'})`
-            );
-          }
+          const onlyNetworkDrop = (supaReason === 'Failed to fetch' || supaReason === 'TIMEOUT') && (tgReason === 'Failed to fetch' || tgReason === 'TIMEOUT');
+          if (onlyNetworkDrop) markSuccess();
+          else showErrorWithRetry(lang === 'ar' ? `تعذر الإرسال (${[supaReason, tgReason].filter(Boolean).join(' | ') || 'خطأ اتصال'})` : `Failed to submit (${[supaReason, tgReason].filter(Boolean).join(' | ') || 'Network error'})`);
         }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = origBtnText;
-      }
+      } finally { btn.disabled = false; btn.textContent = origBtnText; }
     }
 
     async function retryLastOrder() {
       if (!lastPayload) return;
       const st = document.getElementById('statusMsg');
-      st.className = 'status-msg ok';
-      st.textContent = lang === 'ar' ? 'جاري إعادة المحاولة...' : 'Retrying...';
+      st.className = 'status-msg ok'; st.textContent = lang === 'ar' ? 'جاري إعادة المحاولة...' : 'Retrying...';
       await sendOrderPayload(lastPayload);
     }
 
     async function submitOrder(e) {
       e.preventDefault();
       const st = document.getElementById('statusMsg');
+      const dateEl = document.getElementById('pickupDate'), nameEl = document.getElementById('clientName'), phoneEl = document.getElementById('clientPhone'), timeEl = document.getElementById('arrivalTime'), descEl = document.getElementById('cargoDesc');
+      const pickupDate = (dateEl.value || '').trim(), name = (nameEl.value || '').trim(), phone = normalizeSaudiPhone((phoneEl.value || '').trim()), time = (timeEl.value || '').trim(), desc = (descEl.value || '').trim();
+      const isPiece = currentVehicle === 'piece_shipping', photosToSend = isPiece ? piecePhotoDataUrls : [], timeoutMs = isPiece ? PIECE_TIMEOUT_MS : NORMAL_TIMEOUT_MS;
 
-      const dateEl = document.getElementById('pickupDate');
-      const nameEl = document.getElementById('clientName');
-      const phoneEl = document.getElementById('clientPhone');
-      const timeEl = document.getElementById('arrivalTime');
-      const descEl = document.getElementById('cargoDesc');
-
-      const pickupDate = (dateEl.value || '').trim();
-      const name = (nameEl.value || '').trim();
-      const phone = normalizeSaudiPhone((phoneEl.value || '').trim());
-      const time = (timeEl.value || '').trim();
-      const desc = (descEl.value || '').trim();
-      const isPiece = currentVehicle === 'piece_shipping';
-      const photosToSend = isPiece ? piecePhotoDataUrls : [];
-      const timeoutMs = isPiece ? PIECE_TIMEOUT_MS : NORMAL_TIMEOUT_MS;
-
-      const showErr = (msg, targetEl) => {
-        st.className = 'status-msg err';
-        st.textContent = msg;
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetEl.focus({ preventScroll: true });
-        }
-      };
-
-      if (isPiece && (!startLatLng || !endLatLng)) {
-        return showErr(lang === 'ar' ? 'حدد موقع الاستلام وموقع التسليم على الخريطة أولاً.' : 'Please set both pickup and drop-off locations on the map.');
-      }
+      const showErr = (msg, targetEl) => { st.className = 'status-msg err'; st.textContent = msg; if (targetEl) { targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); targetEl.focus({ preventScroll: true }); } };
+      if (isPiece && (!startLatLng || !endLatLng)) return showErr(lang === 'ar' ? 'حدد موقع الاستلام وموقع التسليم على الخريطة أولاً.' : 'Please set both pickup and drop-off locations on the map.');
       if (!pickupDate) return showErr(lang === 'ar' ? 'اختر التاريخ أولاً.' : 'Please select a date.', dateEl);
       if (!time) return showErr(lang === 'ar' ? 'اختر الموعد أولاً.' : 'Please select a time.', timeEl);
       if (!name) return showErr(lang === 'ar' ? 'اكتب الاسم.' : 'Please enter your name.', nameEl);
-      if (!phone) {
-        validateSaudiPhone();
-        return showErr(lang === 'ar' ? 'أدخل رقم تليفون سعودي صحيح (05XXXXXXXX).' : 'Enter a valid Saudi phone number (05XXXXXXXX).', phoneEl);
-      }
-      if (isPiece && photosToSend.length === 0) {
-        return showErr(lang === 'ar' ? 'أرفق صورة واحدة على الأقل للقطع.' : 'Please attach at least one photo of the items.', document.getElementById('piecePhotosInput'));
-      }
+      if (!phone) { validateSaudiPhone(); return showErr(lang === 'ar' ? 'أدخل رقم تليفون سعودي صحيح (05XXXXXXXX).' : 'Enter a valid Saudi phone number (05XXXXXXXX).', phoneEl); }
+      if (isPiece && photosToSend.length === 0) return showErr(lang === 'ar' ? 'أرفق صورة واحدة على الأقل للقطع.' : 'Please attach at least one photo of the items.', document.getElementById('piecePhotosInput'));
 
-      const orderNo = Number(getNextOrderNumber());
-      const total = calculateTotal();
-      const km = tripKm;
-      const { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
-
-      const vehicleLabel = currentVehicle === 'wanet'
-        ? 'ونيت'
-        : (currentVehicle === 'dyna_open'
-          ? 'دينا شبك'
-          : (currentVehicle === 'dyna_box' ? 'دينا مغلقة' : 'شحن بالقطعة (من الباب للباب)'));
-
+      const orderNo = Number(getNextOrderNumber()), total = calculateTotal(), km = tripKm, { pickupUrl, dropoffUrl, routeUrl } = buildMapsLinks();
+      const vehicleLabel = currentVehicle === 'wanet' ? 'ونيت' : (currentVehicle === 'dyna_open' ? 'دينا شبك' : (currentVehicle === 'dyna_box' ? 'دينا مغلقة' : 'شحن بالقطعة (من الباب للباب)'));
       const closedNotes = [];
       if (currentVehicle === 'dyna_box') {
         if (document.getElementById('closedLoading').checked) closedNotes.push('تحميل');
@@ -846,46 +847,15 @@
         if (curtainCount > 0) closedNotes.push(`ستارة: ${curtainCount}`);
         if (screenCount > 0) closedNotes.push(`شاشة: ${screenCount}`);
       }
-      const closedSuffix = closedNotes.length ? ` | خدمات: ${closedNotes.join('، ')}` : '';
-      const photoSuffix = isPiece ? ` | عدد صور القطع: ${photosToSend.length}` : '';
-
-      const msg = (currentVehicle === 'wanet'
-        ? `السائق يبعد عنك ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}`
-        : `من: ${startLabel} | إلى: ${endLabel}`) + closedSuffix + photoSuffix;
-
+      const msg = (currentVehicle === 'wanet' ? `السائق يبعد عنك ${deadheadKm} كم | مسافة النقل: ${tripKm} كم | من: ${startLabel} | إلى: ${endLabel}` : `من: ${startLabel} | إلى: ${endLabel}`) + (closedNotes.length ? ` | خدمات: ${closedNotes.join('، ')}` : '') + (isPiece ? ` | عدد صور القطع: ${photosToSend.length}` : '');
       const grandTotalText = isPiece ? 'سيتم التواصل للتسعير' : (total + ' ريال');
       const cargoText = desc || (isPiece ? `شحن بالقطعة (${photosToSend.length} صور)` : 'غير محدد');
 
-      const supaBody = {
-        order_number: orderNo,
-        kind: isPiece ? 'piece_shipping' : 'order',
-        vehicle_name: vehicleLabel,
-        client_name: name,
-        client_phone: phone,
-        distance_text: km + ' كم',
-        cargo_desc: cargoText,
-        grand_total: grandTotalText,
-        chat_message: `#${orderNo} | اليوم: ${pickupDate} ${time} | ${msg} | استلام: ${pickupUrl || '-'} | تسليم: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}`
+      lastPayload = {
+        supaBody: { order_number: orderNo, kind: isPiece ? 'piece_shipping' : 'order', vehicle_name: vehicleLabel, client_name: name, client_phone: phone, distance_text: km + ' كم', cargo_desc: cargoText, grand_total: grandTotalText, chat_message: `#${orderNo} | اليوم: ${pickupDate} ${time} | ${msg} | استلام: ${pickupUrl || '-'} | تسليم: ${dropoffUrl || '-'} | مسار: ${routeUrl || '-'}` },
+        tgBody: { order_number: orderNo, vehicle_name: vehicleLabel, client_name: name, client_phone: phone, pickup_date: pickupDate, arrival_time: time, distance_text: km + ' كم', grand_total: grandTotalText, cargo_desc: cargoText, route_summary: msg, pickup_map_url: pickupUrl, dropoff_map_url: dropoffUrl, route_map_url: routeUrl, piece_photos: photosToSend },
+        timeoutMs, isPiece, orderNo, total
       };
-
-      const tgBody = {
-        order_number: orderNo,
-        vehicle_name: vehicleLabel,
-        client_name: name,
-        client_phone: phone,
-        pickup_date: pickupDate,
-        arrival_time: time,
-        distance_text: km + ' كم',
-        grand_total: grandTotalText,
-        cargo_desc: cargoText,
-        route_summary: msg,
-        pickup_map_url: pickupUrl,
-        dropoff_map_url: dropoffUrl,
-        route_map_url: routeUrl,
-        piece_photos: photosToSend
-      };
-
-      lastPayload = { supaBody, tgBody, timeoutMs, isPiece, orderNo, total };
       await sendOrderPayload(lastPayload);
     }
 
