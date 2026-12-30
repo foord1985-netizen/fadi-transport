@@ -7,6 +7,25 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
+
+    function trackAdsConversion(actionKey, valueSar = 0, txId = '') {
+      const guardKey = 'fadi_intl_conv_' + actionKey + (txId ? '_' + txId : '');
+      if (!txId && sessionStorage.getItem(guardKey)) return;
+      if (!txId) sessionStorage.setItem(guardKey, '1');
+      if (typeof gtag === 'function') {
+        const labelMap = {
+          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL',
+          order: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB'
+        };
+        gtag('event', 'conversion', {
+          send_to: labelMap[actionKey] || 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
+          value: Number(valueSar) || 0,
+          currency: 'SAR',
+          transaction_id: txId ? String(txId) : ('sess_' + actionKey + '_' + Date.now())
+        });
+      }
+    }
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,6 +36,50 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "الشحن الدولي من السعودية إلى لبنان والأردن ودول الخليج",
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "فدي للنقليات",
+          "telephone": "+966530395663",
+          "priceRange": "SAR"
+        },
+        "areaServed": ["السعودية", "لبنان", "الأردن", "الإمارات", "قطر", "الكويت", "البحرين", "عمان"],
+        "description": "شحن بضائع، طرود، سيارات، وأثاث منزلي من السعودية إلى لبنان والأردن ودول الخليج مع خيارات الشحن الجزئي والكامل."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "هل يتوفر شحن جزئي للطرود الصغيرة إلى لبنان والأردن ودول الخليج؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "نعم، يمكن إرسال الطرود والشحنات الصغيرة بنظام الشحن الجزئي التجميعي دون الحاجة لحجز شاحنة كاملة." }
+          },
+          {
+            "@type": "Question",
+            "name": "ما الفرق بين حساب الوزن الفعلي والوزن الحجمي في شحن البضائع؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "الوزن الفعلي هو ما يظهر على الميزان، أما الوزن الحجمي فيُحسب من أبعاد الكرتون (الطول × العرض × الارتفاع) للشحنات الكبيرة والخفيفة، ويُعتمد الأعلى منهما في التسعير." }
+          },
+          {
+            "@type": "Question",
+            "name": "هل يشمل الشحن الدولي خدمة التغليف قبل السفر؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "يمكن طلب التغليف الكامل بالكراتين المتينة، البابلز، والاسترتش الصناعي لحماية الأثاث والأجهزة والبضائع القابلة للكسر طوال الرحلة." }
+          },
+          {
+            "@type": "Question",
+            "name": "كيف أحصل على سعر شحن دولي دقيق من السعودية؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "أرسل مدينة الانطلاق والوجهة، نوع المحتوى، وعدد القطع أو الأبعاد التقريبية عبر واتساب على الرقم 0530395663 لتحصل على تقدير مبني على بيانات شحنتك الفعلية." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --navy: #0e1e36;
@@ -31,12 +94,12 @@
       --danger: #dc2626;
       --ok: #15803d;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.68;
+      line-height: 1.72;
       padding-bottom: 84px;
     }
     header {
@@ -64,7 +127,6 @@
     .nav-links a { color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 800; }
     .nav-links a.active, .nav-links a:hover { color: #b48224; }
 
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, rgba(10,22,42,0.96) 0%, rgba(14,30,54,0.90) 60%, rgba(20,40,70,0.86) 100%);
       color: var(--white);
@@ -110,7 +172,6 @@
     .quick-btn.call { background: var(--gold); color: var(--navy); border-color: var(--gold-bright); }
     .quick-btn.wa { background: #15803d; color: #fff; border-color: #166534; }
 
-    /* Tabs */
     .wrap { max-width: 1080px; margin: 18px auto; padding: 0 16px; }
     .tabs-bar {
       display: grid;
@@ -139,7 +200,6 @@
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* Card & Forms */
     .card {
       background: var(--white);
       border-radius: 16px;
@@ -174,7 +234,6 @@
     .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
     .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
 
-    /* Maps for Freight */
     .maps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
     .map-panel { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; }
     .map-search-row { display: flex; gap: 8px; margin-bottom: 10px; }
@@ -204,7 +263,35 @@
     .other-cargo-wrap { display: none; margin-bottom: 14px; }
     .other-cargo-wrap.show { display: block; }
 
-    /* FAQ Accordion */
+    /* Article Guide Styles */
+    .guide-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(14,30,54,0.08);
+      border-top: 4px solid var(--gold);
+      margin-bottom: 20px;
+    }
+    .guide-card h2 {
+      font-size: 21px; font-weight: 900; color: var(--navy);
+      margin: 22px 0 10px; padding-inline-start: 12px; border-inline-start: 4px solid var(--gold);
+    }
+    .guide-card h2:first-child { margin-top: 0; }
+    .guide-card h3 { font-size: 17px; font-weight: 900; color: #1e3a8a; margin: 14px 0 6px; }
+    .guide-card p { font-size: 15px; color: #1e293b; margin-bottom: 11px; }
+    .guide-card ul, .guide-card ol { padding-inline-start: 20px; margin-bottom: 14px; color: #1e293b; }
+    .guide-card li { margin-bottom: 6px; font-size: 14.5px; }
+    .route-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+    .r-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; border-top: 3px solid var(--navy); }
+    .r-box h3 { margin-top: 0 !important; color: var(--navy) !important; }
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 12px 0 18px; }
+    .cmp-item { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 15px; }
+    .cmp-item strong { display: block; color: var(--navy); margin-bottom: 6px; }
+    .warn-list { background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 12px; padding: 16px 22px; margin: 12px 0 18px; }
+    .warn-list li { color: #7f1d1d; }
+    .prep-list { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px; padding: 16px 22px; margin: 12px 0 18px; }
+    .prep-list li { color: #78350f; font-weight: 700; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details.faq-item {
       background: #f8fafc; border: 1.5px solid var(--border);
@@ -256,6 +343,7 @@
       </a>
       <nav class="nav-links">
         <a href="index.html">الرئيسية</a>
+        <a href="carpenter-assembly.html">نجار فك وتركيب</a>
         <a href="Waselni.html">وصلني</a>
         <a href="international.html" class="active">الشحن الدولي</a>
         <a href="used.html">الأثاث المستعمل</a>
@@ -268,18 +356,17 @@
     <div class="hero-inner">
       <div class="emblem-box" id="heroEmblem"></div>
 
-      <h1 id="heroTitle">اشحن من الرياض وجميع مدن المملكة إلى جميع مدن لبنان وشحن السيارات</h1>
+      <h1 id="heroTitle">الشحن الدولي للبنان والأردن وشحن البضائع والخليج: دليل التخطيط والتخليص من السعودية</h1>
       <div class="hero-badge" id="heroBadge">أسرع شحن للبنان من الباب للباب</div>
-      <p id="heroSub">لشحن الأجهزة والأثاث وكافة أغراضك المراد شحنها للبنان — مع ترتيب إجراءات الشحن والتخليص الجمركي.</p>
+      <p id="heroSub">عند التخطيط لإرسال شحنة من المملكة العربية السعودية إلى لبنان أو الأردن أو دول الخليج العربي، نساعدك في اختيار المسار والمركبة المناسبة وتوضيح التكلفة بالريال السعودي (ر.س).</p>
       <div class="quick-actions-grid">
-        <a href="tel:0530395663" class="quick-btn call">📞 اتصال مباشر: 0530395663</a>
-        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D8%A5%D9%84%D9%89%20%D9%84%D8%A8%D9%86%D8%A7%D9%86." target="_blank" rel="noopener" class="quick-btn wa">💬 واتساب: 0530395663</a>
+        <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="quick-btn call">📞 اتصال مباشر: 0530395663</a>
+        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="quick-btn wa">💬 واتساب: 0530395663</a>
       </div>
     </div>
   </section>
 
   <div class="wrap">
-    <!-- التبويبات الأربعة -->
     <div class="tabs-bar">
       <button type="button" class="tab-btn active" onclick="openTab('tab-lebanon', this)">1. شحن إلى لبنان</button>
       <button type="button" class="tab-btn" onclick="openTab('tab-jordan', this)">2. الشحن للأردن</button>
@@ -287,301 +374,113 @@
       <button type="button" class="tab-btn" onclick="openTab('tab-freight', this)">4. شحن البضائع والشحن الدولي</button>
     </div>
 
-    <!-- ======================= 1. تبويب لبنان ======================= -->
+    <!-- 1. لبنان -->
     <div class="tab-pane active" id="tab-lebanon">
       <section class="card">
         <h2 class="sec-title">طلب شحن إلى لبنان (من الباب للباب)</h2>
         <p class="sec-sub">أدخل بياناتك واختر نوع الأغراض المراد نقلها إلى لبنان وسنتواصل معك فوراً بالتسعيرة.</p>
         <form onsubmit="submitCountryForm(event, 'lebanon', 'لبنان')" novalidate>
           <div class="grid-2">
-            <div>
-              <label>الاسم *</label>
-              <input type="text" name="clientName" placeholder="الاسم الكامل" required />
-            </div>
-            <div>
-              <label>رقم الهاتف (سعودي) *</label>
-              <input type="tel" name="clientPhone" placeholder="05XXXXXXXX" oninput="validateInlinePhone(this)" required />
-              <div class="phone-status"></div>
-            </div>
+            <div><label>الاسم *</label><input type="text" name="clientName" placeholder="الاسم الكامل" required /></div>
+            <div><label>رقم الهاتف (سعودي) *</label><input type="tel" name="clientPhone" placeholder="05XXXXXXXX" oninput="validateInlinePhone(this)" required /><div class="phone-status"></div></div>
           </div>
-
           <div class="grid-2">
-            <div>
-              <label>المدينة بالسعودية *</label>
-              <input type="text" name="saCity" list="saCitiesList" placeholder="مثال: الرياض، جدة، الطائف، القصيم، المدينة المنورة" required />
-            </div>
-            <div>
-              <label>المدينة بلبنان *</label>
-              <input type="text" name="destCity" list="lbCitiesList" placeholder="مثال: بيروت، طرابلس، صيدا، صور، زحلة..." required />
-            </div>
+            <div><label>المدينة بالسعودية *</label><input type="text" name="saCity" list="saCitiesList" placeholder="مثال: الرياض، جدة، الطائف، القصيم، المدينة المنورة" required /></div>
+            <div><label>المدينة بلبنان *</label><input type="text" name="destCity" list="lbCitiesList" placeholder="مثال: بيروت، طرابلس، صيدا، صور، زحلة..." required /></div>
           </div>
-
           <div class="grid-2">
             <div>
               <label>الأغراض المراد نقلها *</label>
               <select name="itemType" required>
                 <option value="">اختر الأغراض المراد نقلها</option>
-                <option value="سيارة">سيارة</option>
-                <option value="أثاث بيت كامل">أثاث بيت كامل</option>
-                <option value="أجهزة كهربائية">أجهزة كهربائية</option>
-                <option value="بضاعة">بضاعة</option>
-                <option value="كنب">كنب</option>
-                <option value="شاشة">شاشة</option>
-                <option value="كرتونة">كرتونة</option>
-                <option value="أغذية">أغذية</option>
-                <option value="طرد">طرد</option>
+                <option value="سيارة">سيارة</option><option value="أثاث بيت كامل">أثاث بيت كامل</option>
+                <option value="أجهزة كهربائية">أجهزة كهربائية</option><option value="بضاعة">بضاعة</option>
+                <option value="كنب">كنب</option><option value="شاشة">شاشة</option>
+                <option value="كرتونة">كرتونة</option><option value="أغذية">أغذية</option><option value="طرد">طرد</option>
               </select>
             </div>
-            <div>
-              <label>صور للأغراض (اختياري)</label>
-              <input type="file" name="photos" accept="image/*" multiple />
-            </div>
+            <div><label>صور للأغراض (اختياري)</label><input type="file" name="photos" accept="image/*" multiple /></div>
           </div>
-
-          <div style="margin-bottom: 16px;">
-            <label>ملاحظة تكميلية للأغراض</label>
-            <textarea name="notes" rows="3" placeholder="اكتب أي تفاصيل إضافية عن العدد أو الحجم أو موعد الشحن المطلوب..."></textarea>
-          </div>
-
+          <div style="margin-bottom: 16px;"><label>ملاحظة تكميلية للأغراض</label><textarea name="notes" rows="3" placeholder="اكتب أي تفاصيل إضافية عن العدد أو الحجم أو موعد الشحن المطلوب..."></textarea></div>
           <button type="submit" class="btn-submit">إرسال</button>
           <div class="status-msg"></div>
         </form>
       </section>
-
-      <section class="card">
-        <h2 class="sec-title">أسئلة وأجوبة حول شحن العفش والأثاث والأجهزة من السعودية إلى لبنان</h2>
-        <p class="sec-sub">اضغط على أي سؤال لعرض الإجابة الكاملة.</p>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>1. كيف فيني اشحن عفش بيتي من السعودية إلى لبنان؟</summary>
-            <div class="faq-answer">إذا عندك عفش بيت أو أغراض منزلية بالسعودية وبدك تبعتها على لبنان، فيك تطلب تنسيق خدمة شحن ونقل تشمل الأثاث والأجهزة الكهربائية والكراتين والشنط، حسب نوع الحمولة وشروط الشحن.</div>
-          </details>
-          <details class="faq-item">
-            <summary>2. من أي مدن بالسعودية فيكن تستلموا العفش للشحن إلى لبنان؟</summary>
-            <div class="faq-answer">مننسّق طلبات الشحن من عدة مدن سعودية، منها الرياض وجدة والطائف والقصيم والمدينة المنورة، مع تحديد موقع استلام العفش والاتفاق على تفاصيل النقل.</div>
-          </details>
-          <details class="faq-item">
-            <summary>3. هل فيني اشحن غرفة نوم كاملة من الرياض إلى لبنان؟</summary>
-            <div class="faq-answer">أكيد، فيك تطلب تسعيرة لشحن غرفة نوم كاملة، بما فيها التخت والخزانة والكومودينات والتسريحة، مع تحديد إذا القطع بحاجة لفك وتغليف قبل النقل.</div>
-          </details>
-          <details class="faq-item">
-            <summary>4. هل بتشحنوا البرادات والغسالات والأجهزة الكهربائية إلى لبنان؟</summary>
-            <div class="faq-answer">ممكن تنسيق شحن البرادات والغسالات والفريزرات والتلفزيونات والمكيفات وغيرها من الأجهزة المنزلية، بعد التأكد من قبولها وشروط نقلها ومتطلبات الجمارك.</div>
-          </details>
-          <details class="faq-item">
-            <summary>5. هل في خدمة شحن كراتين وأغراض شخصية من السعودية إلى لبنان؟</summary>
-            <div class="faq-answer">إيه، فيك تطلب شحن كراتين الملابس وأغراض البيت والمستلزمات الشخصية والشنط، وبتختلف التكلفة حسب الحجم والوزن وطريقة الشحن.</div>
-          </details>
-          <details class="faq-item">
-            <summary>6. هل فيني انقل عفش بيت كامل من جدة إلى بيروت؟</summary>
-            <div class="faq-answer">نعم، فيك تطلب تسعيرة لنقل أثاث بيت كامل من جدة إلى بيروت، وبيتم تحديد طريقة الشحن المناسبة بحسب كمية العفش وحجم الحمولة والخدمات المطلوبة.</div>
-          </details>
-          <details class="faq-item">
-            <summary>7. هل بتوصلوا شحنات العفش إلى طرابلس وصيدا وصور؟</summary>
-            <div class="faq-answer">مننسّق طلبات الشحن إلى طرابلس وصيدا وصور، بالإضافة إلى باقي المدن اللبنانية، بعد التأكد من توفر خدمة التوصيل للمنطقة المطلوبة.</div>
-          </details>
-          <details class="faq-item">
-            <summary>8. هل بتشحنوا عفش من الطائف إلى لبنان؟</summary>
-            <div class="faq-answer">إيه، فيك تطلب تنسيق شحن الأثاث والأجهزة المنزلية والكراتين من الطائف إلى لبنان، مع إرسال صور الأغراض لتحديد حجم الشحنة والتكلفة.</div>
-          </details>
-          <details class="faq-item">
-            <summary>9. هل في شحن عفش من القصيم إلى لبنان؟</summary>
-            <div class="faq-answer">منستقبل طلبات الشحن من بريدة وعنيزة ومختلف مناطق القصيم، وبتقدر تحدد إذا الشحنة عفش بيت كامل أو أجهزة كهربائية أو أغراض شخصية.</div>
-          </details>
-          <details class="faq-item">
-            <summary>10. هل فيني ابعت أغراض من المدينة المنورة إلى أهلي بلبنان؟</summary>
-            <div class="faq-answer">أكيد، فيك تستفسر عن شحن الأغراض المنزلية والكراتين والأجهزة من المدينة المنورة إلى العنوان المطلوب بلبنان.</div>
-          </details>
-          <details class="faq-item">
-            <summary>11. قديش تكلفة نقل العفش من السعودية إلى لبنان؟</summary>
-            <div class="faq-answer">السعر بيتحدد حسب مدينة الاستلام، والمنطقة بلبنان، وحجم العفش ووزنه، وعدد الأجهزة والكراتين، وطريقة الشحن. الأفضل تبعت صور الأغراض لتحصل على تسعيرة أقرب للواقع.</div>
-          </details>
-          <details class="faq-item">
-            <summary>12. هل سعر شحن العفش بيكون بالكيلو أو بحجم الحمولة؟</summary>
-            <div class="faq-answer">هالشي بيعتمد على شركة الشحن وطبيعة البضاعة. بعض الشحنات بتتسعّر حسب الوزن، وبعضها حسب الحجم أو المساحة اللي بتاخدها الحمولة.</div>
-          </details>
-          <details class="faq-item">
-            <summary>13. هل لازم فك غرف النوم والخزائن قبل الشحن؟</summary>
-            <div class="faq-answer">إذا الأثاث كبير وما بيناسب التحميل متل ما هو، ممكن يحتاج فك قبل الشحن. ويفضّل توضيب البراغي والقطع الصغيرة بأكياس منفصلة مع كتابة اسم كل قطعة.</div>
-          </details>
-          <details class="faq-item">
-            <summary>14. كيف بتحافظوا على الأثاث من الخدوش والكسر أثناء النقل؟</summary>
-            <div class="faq-answer">الأفضل استخدام النايلون المطاطي والبطانيات الواقية والكرتون المقوّى ومواد حماية الزوايا، مع تغليف الزجاج والمرايا والأجهزة بطريقة مناسبة.</div>
-          </details>
-          <details class="faq-item">
-            <summary>15. هل فيني اشحن كنبايات وصالونات وطاولات من السعودية إلى لبنان؟</summary>
-            <div class="faq-answer">إيه، ممكن تنسيق شحن الكنب والصالونات والطاولات والكراسي والسجاد وباقي قطع الأثاث، بحسب حجمها وشروط قبولها.</div>
-          </details>
-          <details class="faq-item">
-            <summary>16. هل بتشحنوا عفش إلى زحلة وبعلبك والنبطية؟</summary>
-            <div class="faq-answer">منستقبل استفسارات للشحن إلى زحلة وبعلبك والنبطية، وكمان إلى باقي مناطق البقاع والجنوب اللبناني، مع التحقق من إمكانية التوصيل للعنوان النهائي.</div>
-          </details>
-          <details class="faq-item">
-            <summary>17. هل في شحن إلى جونية وجبيل والبترون وزغرتا؟</summary>
-            <div class="faq-answer">فينا ننسّق طلبات الشحن إلى جونية وجبيل والبترون وزغرتا والكورة وبشري وعكار، حسب المنطقة وخيارات التوصيل المتاحة.</div>
-          </details>
-          <details class="faq-item">
-            <summary>18. شو المعلومات المطلوبة حتى آخد سعر شحن العفش إلى لبنان؟</summary>
-            <div class="faq-answer">
-              كل اللي بدنا ياه:
-              <ul>
-                <li>مدينة استلام العفش بالسعودية.</li>
-                <li>المدينة أو البلدة بلبنان.</li>
-                <li>صور الأثاث والأجهزة.</li>
-                <li>عدد الغرف أو حجم الحمولة.</li>
-                <li>هل بدك شحن كراتين فقط أو عفش كامل؟</li>
-                <li>موعد الشحن المطلوب.</li>
-              </ul>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>19. هل فيني اشحن أغراض من أكتر من مدينة سعودية إلى لبنان؟</summary>
-            <div class="faq-answer">ممكن الاستفسار عن تجميع الأغراض من أكتر من موقع، لكن هالشي بيتوقف على مسار النقل وتوفر خدمة الاستلام وتكلفتها.</div>
-          </details>
-          <details class="faq-item">
-            <summary>20. كيف فيني احجز شحن عفشي من السعودية إلى لبنان؟</summary>
-            <div class="faq-answer">ابعتلنا تفاصيل الأغراض وصورها، وحدد مدينة الاستلام والوجهة بلبنان، ومنساعدك بمعرفة خيارات الشحن والتكلفة والترتيبات المطلوبة قبل تأكيد الطلب.</div>
-          </details>
-        </div>
-      </section>
-
-      <section class="closing-card">
-        <h2>من السعودية إلى كل مناطق لبنان</h2>
-        <p>سواء كنت بالرياض أو جدة أو الطائف أو القصيم أو المدينة المنورة، وبدك تبعت عفش بيتك أو أجهزتك أو أغراضك الشخصية إلى بيروت أو طرابلس أو صيدا أو صور أو زحلة أو أي منطقة لبنانية، فيك تتواصل معنا وتطلب تسعيرة حسب تفاصيل شحنتك.</p>
-        <p style="font-weight:900; color:#fff;">عفشك وأغراض بيتك إلها طريق للبنان، ابعتلنا الصور وحدد المنطقة ومنساعدك بترتيب الشحن.</p>
-      </section>
     </div>
 
-    <!-- ======================= 2. تبويب الأردن ======================= -->
+    <!-- 2. الأردن -->
     <div class="tab-pane" id="tab-jordan">
       <section class="card">
         <h2 class="sec-title">خدمة الشحن إلى الأردن (من الباب للباب)</h2>
         <p class="sec-sub">شحن العفش والسيارات والأجهزة والكراتين والطرود من جميع مدن السعودية إلى عمّان وإربد والزرقاء والعقبة وكافة مدن الأردن.</p>
         <form onsubmit="submitCountryForm(event, 'jordan', 'الأردن')" novalidate>
           <div class="grid-2">
-            <div>
-              <label>الاسم *</label>
-              <input type="text" name="clientName" placeholder="الاسم الكامل" required />
-            </div>
-            <div>
-              <label>رقم الهاتف (سعودي) *</label>
-              <input type="tel" name="clientPhone" placeholder="05XXXXXXXX" oninput="validateInlinePhone(this)" required />
-              <div class="phone-status"></div>
-            </div>
+            <div><label>الاسم *</label><input type="text" name="clientName" placeholder="الاسم الكامل" required /></div>
+            <div><label>رقم الهاتف (سعودي) *</label><input type="tel" name="clientPhone" placeholder="05XXXXXXXX" oninput="validateInlinePhone(this)" required /><div class="phone-status"></div></div>
           </div>
-
           <div class="grid-2">
-            <div>
-              <label>المدينة بالسعودية *</label>
-              <input type="text" name="saCity" list="saCitiesList" placeholder="مثال: الرياض، جدة، الدمام..." required />
-            </div>
-            <div>
-              <label>المدينة بالأردن *</label>
-              <input type="text" name="destCity" list="joCitiesList" placeholder="مثال: عمّان، إربد، الزرقاء، العقبة..." required />
-            </div>
+            <div><label>المدينة بالسعودية *</label><input type="text" name="saCity" list="saCitiesList" placeholder="مثال: الرياض، جدة، الدمام..." required /></div>
+            <div><label>المدينة بالأردن *</label><input type="text" name="destCity" list="joCitiesList" placeholder="مثال: عمّان، إربد، الزرقاء، العقبة..." required /></div>
           </div>
-
           <div class="grid-2">
             <div>
               <label>الأغراض المراد نقلها *</label>
               <select name="itemType" required>
                 <option value="">اختر الأغراض المراد نقلها</option>
-                <option value="سيارة">سيارة</option>
-                <option value="أثاث بيت كامل">أثاث بيت كامل</option>
-                <option value="أجهزة كهربائية">أجهزة كهربائية</option>
-                <option value="بضاعة">بضاعة</option>
-                <option value="كنب">كنب</option>
-                <option value="شاشة">شاشة</option>
-                <option value="كرتونة">كرتونة</option>
-                <option value="أغذية">أغذية</option>
-                <option value="طرد">طرد</option>
+                <option value="سيارة">سيارة</option><option value="أثاث بيت كامل">أثاث بيت كامل</option>
+                <option value="أجهزة كهربائية">أجهزة كهربائية</option><option value="بضاعة">بضاعة</option>
+                <option value="كنب">كنب</option><option value="شاشة">شاشة</option>
+                <option value="كرتونة">كرتونة</option><option value="أغذية">أغذية</option><option value="طرد">طرد</option>
               </select>
             </div>
-            <div>
-              <label>صور للأغراض (اختياري)</label>
-              <input type="file" name="photos" accept="image/*" multiple />
-            </div>
+            <div><label>صور للأغراض (اختياري)</label><input type="file" name="photos" accept="image/*" multiple /></div>
           </div>
-
-          <div style="margin-bottom: 16px;">
-            <label>ملاحظة تكميلية للأغراض</label>
-            <textarea name="notes" rows="3" placeholder="اكتب أي تفاصيل إضافية عن الشحنة أو موعد الاستلام..."></textarea>
-          </div>
-
+          <div style="margin-bottom: 16px;"><label>ملاحظة تكميلية للأغراض</label><textarea name="notes" rows="3" placeholder="اكتب أي تفاصيل إضافية عن الشحنة أو موعد الاستلام..."></textarea></div>
           <button type="submit" class="btn-submit">إرسال</button>
           <div class="status-msg"></div>
         </form>
       </section>
     </div>
 
-    <!-- ======================= 3. تبويب الخليج ======================= -->
+    <!-- 3. الخليج -->
     <div class="tab-pane" id="tab-gulf">
       <section class="card">
         <h2 class="sec-title">الشحن إلى دول الخليج</h2>
         <p class="sec-sub">شحن الطرود والبضائع والأثاث والسيارات إلى الإمارات، قطر، الكويت، البحرين، وسلطنة عُمان.</p>
         <form onsubmit="submitCountryForm(event, 'gulf', 'الخليج')" novalidate>
           <div class="grid-2">
-            <div>
-              <label>الاسم *</label>
-              <input type="text" name="clientName" placeholder="الاسم الكامل" required />
-            </div>
-            <div>
-              <label>رقم الهاتف (سعودي) *</label>
-              <input type="tel" name="clientPhone" placeholder="05XXXXXXXX" oninput="validateInlinePhone(this)" required />
-              <div class="phone-status"></div>
-            </div>
+            <div><label>الاسم *</label><input type="text" name="clientName" placeholder="الاسم الكامل" required /></div>
+            <div><label>رقم الهاتف (سعودي) *</label><input type="tel" name="clientPhone" placeholder="05XXXXXXXX" oninput="validateInlinePhone(this)" required /><div class="phone-status"></div></div>
           </div>
-
           <div class="grid-2">
-            <div>
-              <label>المدينة بالسعودية *</label>
-              <input type="text" name="saCity" list="saCitiesList" placeholder="مثال: الرياض، جدة، الدمام..." required />
-            </div>
-            <div>
-              <label>الدولة والمدينة بالخليج *</label>
-              <input type="text" name="destCity" list="gulfCitiesList" placeholder="مثال: دبي، أبوظبي، الدوحة، الكويت، المنامة، مسقط" required />
-            </div>
+            <div><label>المدينة بالسعودية *</label><input type="text" name="saCity" list="saCitiesList" placeholder="مثال: الرياض، جدة، الدمام..." required /></div>
+            <div><label>الدولة والمدينة بالخليج *</label><input type="text" name="destCity" list="gulfCitiesList" placeholder="مثال: دبي، أبوظبي، الدوحة، الكويت، المنامة، مسقط" required /></div>
           </div>
-
           <div class="grid-2">
             <div>
               <label>الأغراض المراد نقلها *</label>
               <select name="itemType" required>
                 <option value="">اختر الأغراض المراد نقلها</option>
-                <option value="سيارة">سيارة</option>
-                <option value="أثاث بيت كامل">أثاث بيت كامل</option>
-                <option value="أجهزة كهربائية">أجهزة كهربائية</option>
-                <option value="بضاعة">بضاعة</option>
-                <option value="كنب">كنب</option>
-                <option value="شاشة">شاشة</option>
-                <option value="كرتونة">كرتونة</option>
-                <option value="أغذية">أغذية</option>
-                <option value="طرد">طرد</option>
+                <option value="سيارة">سيارة</option><option value="أثاث بيت كامل">أثاث بيت كامل</option>
+                <option value="أجهزة كهربائية">أجهزة كهربائية</option><option value="بضاعة">بضاعة</option>
+                <option value="كنب">كنب</option><option value="شاشة">شاشة</option>
+                <option value="كرتونة">كرتونة</option><option value="أغذية">أغذية</option><option value="طرد">طرد</option>
               </select>
             </div>
-            <div>
-              <label>صور للأغراض (اختياري)</label>
-              <input type="file" name="photos" accept="image/*" multiple />
-            </div>
+            <div><label>صور للأغراض (اختياري)</label><input type="file" name="photos" accept="image/*" multiple /></div>
           </div>
-
-          <div style="margin-bottom: 16px;">
-            <label>ملاحظة تكميلية للأغراض</label>
-            <textarea name="notes" rows="3" placeholder="اكتب الوزن التقريبي أو أي ملاحظات إضافية..."></textarea>
-          </div>
-
+          <div style="margin-bottom: 16px;"><label>ملاحظة تكميلية للأغراض</label><textarea name="notes" rows="3" placeholder="اكتب الوزن التقريبي أو أي ملاحظات إضافية..."></textarea></div>
           <button type="submit" class="btn-submit">إرسال</button>
           <div class="status-msg"></div>
         </form>
       </section>
     </div>
 
-    <!-- ======================= 4. تبويب شحن البضائع والشحن الدولي ======================= -->
+    <!-- 4. شحن البضائع -->
     <div class="tab-pane" id="tab-freight">
       <section class="card">
         <h2 class="sec-title">شحن البضائع والشحن الدولي (تريلات ودينات)</h2>
         <p class="sec-sub">حدد مدينة التحميل والتنزيل من الخريطة، واختر نوع الشاحنة والحمولة والعدد.</p>
-
         <form id="freightForm" onsubmit="submitFreightOrder(event)" novalidate>
           <div class="maps-grid">
             <div class="map-panel">
@@ -593,7 +492,6 @@
               <div id="pickupMap" class="map-box"></div>
               <div class="loc-summary" id="pickupSummary">📍 اضغط على الخريطة لتحديد مدينة التحميل</div>
             </div>
-
             <div class="map-panel">
               <label for="dropoffSearch">مدينة التنزيل (من الخريطة) *</label>
               <div class="map-search-row">
@@ -604,111 +502,182 @@
               <div class="loc-summary" id="dropoffSummary">📍 اضغط على الخريطة لتحديد مدينة التنزيل</div>
             </div>
           </div>
-
           <div class="route-info" id="routeInfo">المسافة التقريبية بين التحميل والتنزيل: لم تُحدّد بعد</div>
-
           <div class="grid-3">
-            <div>
-              <label for="fName">الاسم *</label>
-              <input type="text" id="fName" placeholder="الاسم الكامل أو اسم الشركة" required />
-            </div>
-            <div>
-              <label for="fPhone">رقم الهاتف (سعودي) *</label>
-              <input type="tel" id="fPhone" placeholder="05XXXXXXXX" oninput="validateInlinePhone(this)" required />
-              <div class="phone-status"></div>
-            </div>
-            <div>
-              <label for="pickupDate">تاريخ التحميل *</label>
-              <input type="date" id="pickupDate" required />
-            </div>
+            <div><label for="fName">الاسم *</label><input type="text" id="fName" placeholder="الاسم الكامل أو اسم الشركة" required /></div>
+            <div><label for="fPhone">رقم الهاتف (سعودي) *</label><input type="tel" id="fPhone" placeholder="05XXXXXXXX" oninput="validateInlinePhone(this)" required /><div class="phone-status"></div></div>
+            <div><label for="pickupDate">تاريخ التحميل *</label><input type="date" id="pickupDate" required /></div>
           </div>
-
           <div class="grid-2">
             <div>
               <label for="truckType">نوع الشاحنة المطلوبة *</label>
               <select id="truckType" required>
                 <option value="">اختر نوع الشاحنة</option>
-                <option value="ونيت">ونيت</option>
-                <option value="دينة شبك 4 متر">دينة شبك 4 متر</option>
-                <option value="دينة مغلقة 5 متر">دينة مغلقة 5 متر</option>
-                <option value="تريلا سطحة">تريلا سطحة</option>
-                <option value="تريلا جوانب ألماني">تريلا جوانب ألماني</option>
-                <option value="تريلا ستارة">تريلا ستارة</option>
-                <option value="تريلا جوانب عالية">تريلا جوانب عالية</option>
-                <option value="تريلا صندوق مغلق">تريلا صندوق مغلق</option>
+                <option value="ونيت">ونيت</option><option value="دينة شبك 4 متر">دينة شبك 4 متر</option>
+                <option value="دينة مغلقة 5 متر">دينة مغلقة 5 متر</option><option value="تريلا سطحة">تريلا سطحة</option>
+                <option value="تريلا جوانب ألماني">تريلا جوانب ألماني</option><option value="تريلا ستارة">تريلا ستارة</option>
+                <option value="تريلا جوانب عالية">تريلا جوانب عالية</option><option value="تريلا صندوق مغلق">تريلا صندوق مغلق</option>
               </select>
             </div>
-
             <div>
               <label for="cargoType">نوع الحمولة *</label>
               <select id="cargoType" onchange="toggleOtherCargo()" required>
                 <option value="">اختر نوع الحمولة</option>
-                <option value="أثاث">أثاث</option>
-                <option value="كونتينر">كونتينر</option>
-                <option value="حديد">حديد</option>
-                <option value="ماء">ماء</option>
-                <option value="مواد غذائية">مواد غذائية</option>
-                <option value="خشب">خشب</option>
-                <option value="أعلاف">أعلاف</option>
-                <option value="مواد بناء">مواد بناء</option>
-                <option value="سيراميك">سيراميك</option>
-                <option value="بلاستيك">بلاستيك</option>
-                <option value="مناديل سيارات">مناديل سيارات</option>
-                <option value="كرتون">كرتون</option>
-                <option value="سقالات حديد">سقالات حديد</option>
-                <option value="ورقيات">ورقيات</option>
-                <option value="منظفات">منظفات</option>
-                <option value="معدات ثقيلة">معدات ثقيلة</option>
-                <option value="طبلونات خرسانة">طبلونات خرسانة</option>
-                <option value="مواد كيميائية">مواد كيميائية</option>
-                <option value="بلوك">بلوك</option>
-                <option value="أسمدة كيماوية">أسمدة كيماوية</option>
-                <option value="عصائر">عصائر</option>
-                <option value="مواد تعبئة وتغليف">مواد تعبئة وتغليف</option>
-                <option value="خزانات">خزانات</option>
-                <option value="مكيفات">مكيفات</option>
+                <option value="أثاث">أثاث</option><option value="كونتينر">كونتينر</option><option value="حديد">حديد</option>
+                <option value="ماء">ماء</option><option value="مواد غذائية">مواد غذائية</option><option value="خشب">خشب</option>
+                <option value="أعلاف">أعلاف</option><option value="مواد بناء">مواد بناء</option><option value="سيراميك">سيراميك</option>
+                <option value="بلاستيك">بلاستيك</option><option value="مناديل سيارات">مناديل سيارات</option><option value="كرتون">كرتون</option>
+                <option value="سقالات حديد">سقالات حديد</option><option value="ورقيات">ورقيات</option><option value="منظفات">منظفات</option>
+                <option value="معدات ثقيلة">معدات ثقيلة</option><option value="طبلونات خرسانة">طبلونات خرسانة</option><option value="مواد كيميائية">مواد كيميائية</option>
+                <option value="بلوك">بلوك</option><option value="أسمدة كيماوية">أسمدة كيماوية</option><option value="عصائر">عصائر</option>
+                <option value="مواد تعبئة وتغليف">مواد تعبئة وتغليف</option><option value="خزانات">خزانات</option><option value="مكيفات">مكيفات</option>
                 <option value="أخرى">أخرى</option>
               </select>
             </div>
           </div>
-
-          <div class="other-cargo-wrap" id="otherCargoWrap">
-            <label for="otherCargoDesc">ما هي البضاعة؟ *</label>
-            <input type="text" id="otherCargoDesc" placeholder="اكتب نوع ووصف البضاعة..." />
-          </div>
-
+          <div class="other-cargo-wrap" id="otherCargoWrap"><label for="otherCargoDesc">ما هي البضاعة؟ *</label><input type="text" id="otherCargoDesc" placeholder="اكتب نوع ووصف البضاعة..." /></div>
           <div class="grid-3">
-            <div>
-              <label for="cargoWeight">وزن البضاعة *</label>
-              <input type="text" id="cargoWeight" placeholder="مثال: 5 طن أو 1200 كجم" required />
-            </div>
-            <div>
-              <label>عدد الشاحنات *</label>
-              <div class="counter-box">
-                <button type="button" class="counter-btn" onclick="changeTruckCount(-1)">−</button>
-                <span class="counter-val" id="truckCountVal">1</span>
-                <button type="button" class="counter-btn" onclick="changeTruckCount(1)">+</button>
-              </div>
-            </div>
-            <div>
-              <label for="offeredPrice">أدخل السعر (اختياري)</label>
-              <input type="number" id="offeredPrice" min="0" step="any" placeholder="بالريال السعودي (اختياري)" />
-            </div>
+            <div><label for="cargoWeight">وزن البضاعة *</label><input type="text" id="cargoWeight" placeholder="مثال: 5 طن أو 1200 كجم" required /></div>
+            <div><label>عدد الشاحنات *</label><div class="counter-box"><button type="button" class="counter-btn" onclick="changeTruckCount(-1)">−</button><span class="counter-val" id="truckCountVal">1</span><button type="button" class="counter-btn" onclick="changeTruckCount(1)">+</button></div></div>
+            <div><label for="offeredPrice">أدخل السعر (اختياري)</label><input type="number" id="offeredPrice" min="0" step="any" placeholder="بالريال السعودي (اختياري)" /></div>
           </div>
-
-          <div style="margin-bottom: 16px;">
-            <label for="fNotes">ملاحظة إضافية</label>
-            <textarea id="fNotes" rows="3" placeholder="أي تفاصيل إضافية عن التحميل، الأوراق الجمركية، أو مواعيد الدخول..."></textarea>
-          </div>
-
+          <div style="margin-bottom: 16px;"><label for="fNotes">ملاحظة إضافية</label><textarea id="fNotes" rows="3" placeholder="أي تفاصيل إضافية عن التحميل، الأوراق الجمركية، أو مواعيد الدخول..."></textarea></div>
           <button type="submit" class="btn-submit" id="freightSubmitBtn">إرسال طلب الشحن</button>
           <div id="freightStatus" class="status-msg"></div>
         </form>
       </section>
     </div>
+
+    <!-- الدليل والمقال الكامل -->
+    <article class="guide-card">
+      <p>عند التخطيط لإرسال شحنة من المملكة العربية السعودية إلى <strong>لبنان</strong> أو <strong>الأردن</strong> أو أي من <strong>دول الخليج العربي</strong>، فإن نجاح العملية لا يقتصر على حجز شاحنة أو وسيلة نقل؛ بل يبدأ من فهم طبيعة المسار، ونوع الحمولة، والاشتراطات الجمركية لكل منفذ. وسواء كان الهدف إرسال <strong>شحن بضائع</strong> تجارية للشركات والموردين، أو منقولات شخصية وعفش عائلي، فإن التنظيم المسبق يختصر الزمن، ويحمي الشحنة من التلف أو التوقيف المفاجئ في المنافذ، ويضمن وضوح التكلفة بالريال السعودي (ر.س) منذ اللحظة الأولى.</p>
+      <p>في هذا الدليل العملي نضع بين يديك خريطة تشغيلية واضحة تساعدك على مقارنة المسارات بين <strong>الشحن الدولي للبنان</strong> و<strong>الشحن للأردن</strong> و<strong>الشحن لدول الخليج</strong>، مع توضيح خطوات التجهيز والتغليف والمستندات المطلوبة لتفادي أي تأخير غير محسوب.</p>
+
+      <h2>لماذا تختلف متطلبات الشحن بين لبنان والأردن ودول الخليج؟</h2>
+      <div class="route-cards">
+        <div class="r-box">
+          <h3>1. الشحن الدولي إلى لبنان</h3>
+          <p>يُعد مسار لبنان من المسارات التي تحتاج إلى دقة عالية في تجهيز القوائم وتصنيف المحتويات، سواء تم عبر الشحن البري بالتنسيق مع وكلاء العبور أو عبر الشحن البحري والجوي للمسافات والكميات الكبيرة:</p>
+          <ul>
+            <li>يناسب شحن الأثاث والأجهزة المنزلية والمنقولات الشخصية، بالإضافة إلى الطرود والبضائع التجارية.</li>
+            <li>يتطلب فرزاً دقيقاً للمحتويات وتحديد ما إذا كانت الشحنة استخداماً شخصياً مستعملاً أم بضاعة جديدة خاضعة لفواتير تجارية.</li>
+            <li>يبرز التغليف الاحترافي كعامل أساسي في هذا المسار لحماية الزجاج والمرايا والأجهزة من الاهتزاز وتعدد نقاط المناولة.</li>
+          </ul>
+        </div>
+        <div class="r-box">
+          <h3>2. الشحن الدولي إلى الأردن</h3>
+          <p>يتميز <strong>الشحن إلى الأردن</strong> بقربه الجغرافي وسلاسة حركة النقل البري المباشر من المدن السعودية نحو عمّان وباقي المحافظات الأردنية:</p>
+          <ul>
+            <li>خيار عملي جداً لشحن البضائع، الطرود، المنقولات المنزلية، والدفعات التجارية الدورية.</li>
+            <li>تتيح المنافذ البرية سرعة نسبية مقارنة بالشحن البحري، بشرط مطابقة الفواتير وبيانات المستلم بدقة.</li>
+            <li>يتطلب توضيح الوزن والأبعاد مسبقاً لتحديد ما إذا كانت الشحنة تحتاج إلى شحن جزئي (تجميعي) أو حمولة كاملة (دينا أو شاحنة مخصصة).</li>
+          </ul>
+        </div>
+        <div class="r-box">
+          <h3>3. الشحن إلى دول الخليج العربي</h3>
+          <p>يشمل <strong>الشحن للخليج</strong> كلاً من الإمارات العربية المتحدة، قطر، الكويت، البحرين، وسلطنة عُمان، وهو من أكثر المسارات طلباً لشحن البضائع والتجارة الإلكترونية والطرود الشخصية:</p>
+          <ul>
+            <li>مثالي لنقل الطرود التجارية، البضائع المعبأة على طبليات (بالتات)، والأغراض العائلية عبر الشبكة البرية السريعة.</li>
+            <li>يتيح مرونة عالية في اختيار نوع الخدمة بين توصيل الطرود السريعة، الشحن الجزئي، أو حجز مركبة كاملة للشحنات العاجلة.</li>
+            <li>يعتمد نجاحه على جاهزية رقم الهوية أو السجل التجاري للمستلم ووضوح العنوان الوطني أو رقم التواصل الفعّال في دولة الوصول.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>مقارنة تشغيلية بين المسارات الثلاثة</h2>
+      <div class="cmp-grid">
+        <div class="cmp-item"><strong>الشحن إلى لبنان</strong>يركّز على إحكام التغليف المتعدد الطبقات، فرز المنقولات الشخصية عن البضائع الجديدة، والتنسيق الدقيق لخطوط العبور أو الشحن البحري والجوي. أهم خطوة قبل التحميل: إعداد قائمة محتويات تفصيلية ومطابقة بيانات المرسل والمستلم.</div>
+        <div class="cmp-item"><strong>الشحن إلى الأردن</strong>يركّز على كفاءة النقل البري المباشر وتحديد حجم الحمولة (جزئي أم كامل) وتجهيز البيان الجمركي للمنفذ البري. أهم خطوة قبل التحميل: التأكد من جاهزية فواتير البضائع التجارية أو إثباتات المنقولات الشخصية.</div>
+        <div class="cmp-item"><strong>الشحن إلى دول الخليج</strong>يركّز على سرعة الاستلام والتسليم وتوفير خيارات مرنة للطرود والشحنات التجارية. أهم خطوة قبل التحميل: توضيح نوع البضاعة والأبعاد الدقيقة والمدينة المستهدفة في دولة الخليج.</div>
+      </div>
+
+      <h2>شحن البضائع: كيف تختار بين الشحن الجزئي والكامل؟</h2>
+      <ol>
+        <li><strong>الشحن الجزئي (التجميعي):</strong> هو الخيار الأوفر عندما لا تملأ بضاعتك شاحنة كاملة، حيث تدفع بالريال السعودي (ر.س) مقابل الحيز الذي تشغله طرودك أو وزنها الفعلي والحجمي فقط.</li>
+        <li><strong>الشحن الكامل (شاحنة مخصصة):</strong> يناسب الشركات والمصانع والعائلات التي تمتلك كمية كبيرة من البضائع أو الأثاث، ويمتاز بأنه أسرع لأن الشاحنة تتحرك مباشرة من نقطة التحميل إلى الوجهة دون توقف لتجميع طلبات أخرى.</li>
+        <li><strong>الشحن الجوي السريع:</strong> يُستخدم للطرود العاجلة، العينات التجارية، والقطع الخفيفة التي لا تحتمل انتظار زمن النقل البري أو البحري.</li>
+      </ol>
+
+      <h2>المستندات والتجهيزات الأساسية قبل تحرك الشحنة</h2>
+      <ul>
+        <li><strong>بيانات المرسل والمستلم كاملة:</strong> الاسم الرباعي أو اسم الشركة، رقم جوال فعّال في دولة الإرسال والاستلام، والعنوان التفصيلي.</li>
+        <li><strong>قائمة المحتويات (Packing List):</strong> وصف واضح لكل كرتون أو قطعة بدلاً من كتابة أوصاف عامة غير محددة.</li>
+        <li><strong>الفواتير التجارية وشهادات المنشأ:</strong> ضرورية للشحنات التجارية الجديدة لتسهيل إجراءات التخليص الجمركي في المنفذ.</li>
+        <li><strong>إثباتات الشحن الشخصي:</strong> صورة الهوية أو الإقامة للعملاء الأفراد عند إرسال الأمتعة والمنقولات المنزلية المستعملة.</li>
+        <li><strong>تغليف مطابق لمسافات السفر الطويلة:</strong> استخدام كراتين متينة مزدوجة الطبقات، نايلون الفقاعات (البابلز)، الاسترتش الصناعي، وحمايات الزوايا للقطع الحساسة.</li>
+      </ul>
+
+      <h2>أخطاء شائعة ترفع تكلفة الشحن الدولي أو تؤخره</h2>
+      <ul class="warn-list">
+        <li><strong>إهمال حساب الوزن الحجمي:</strong> في كثير من الشحنات الخفيفة ذات الحجم الكبير (مثل الكراتين الكبيرة المملوءة بملابس أو مفروشات أو أثاث مفكك)، يُحسب السعر على المساحة المشغولة وليس الوزن على الميزان فقط.</li>
+        <li><strong>خلط المواد الممنوعة أو الحساسة مع البضائع العادية:</strong> وضع سوائل قابلة للاشتعال، بطاريات، أو مواد خاضعة لتقييدات خاصة دون إفصاح مسبق يعرّض الشحنة كاملة للتفتيش المطوّل أو الإرجاع.</li>
+        <li><strong>الاعتماد على كراتين مستهلكة وضعيفة:</strong> الكراتين الرقيقة تنهار عند تكديس الطرود داخل الشاحنة لمسافات دولية، مما يهدد سلامة المحتوى الداخلي.</li>
+        <li><strong>تأخير تزويد الناقل ببيانات المستلم في الوجهة:</strong> يؤدي إلى توقف الشحنة في مستودعات الوجهة وتراكم رسوم الأرضيات أو التأخير في الجدولة النهائية.</li>
+      </ul>
+
+      <h2>كيف تحصل على تقدير تكلفة دقيق بالريال السعودي؟</h2>
+      <p>تعتمد تسعيرة <strong>الشحن الدولي للبنان والأردن ودول الخليج</strong> على معادلة عملية واضحة بالريال السعودي (ر.س) تشمل المسافة، حجم أو وزن الشحنة، نوع التغليف المطلوب، وما إذا كانت الخدمة شاملة التخليص والتوصيل للباب أم لميناء/مستودع الوصول.</p>
+      <ul class="prep-list">
+        <li>مدينة التحميل داخل المملكة (الرياض أو غيرها) ومدينة الوصول الدقيقة.</li>
+        <li>نوع الشحنة: بضائع تجارية، طرود، أجهزة كهربائية، أم أثاث منزلي.</li>
+        <li>عدد الكراتين أو القطع مع الأبعاد والوزن التقريبي أو صور واضحة للشحنة.</li>
+        <li>الموعد المفضل للتحميل، وهل تحتاج إلى خدمة التغليف والفك والتحميل أم الشحنة جاهزة.</li>
+      </ul>
+
+      <h2>الخاتمة والتواصل</h2>
+      <p>التخطيط السليم لشحنتك الدولية يحمي تجارتك وممتلكاتك ويمنحك راحة بال كاملة حتى وصولها إلى وجهتها. سواء كنت تبحث عن <strong>الشحن الدولي للبنان</strong>، أو <strong>الشحن للأردن</strong>، أو <strong>شحن البضائع</strong>، أو <strong>الشحن إلى دول الخليج</strong> عبر مسارات منظمة وآمنة، يمكنك التواصل مباشرة عبر الاتصال أو واتساب على الرقم <strong>0530395663</strong> ومشاركة تفاصيل شحنتك لتحصل على توجيه عملي وتقدير أولي واضح بالريال السعودي (ر.س).</p>
+    </article>
+
+    <!-- الأسئلة الشائعة العامة + لبنان -->
+    <section class="card">
+      <h2 class="sec-title">الأسئلة الشائعة حول الشحن الدولي للبنان والأردن والخليج</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>س: هل يتوفر شحن جزئي للطرود الصغيرة إلى لبنان والأردن ودول الخليج؟</summary>
+          <div class="faq-answer">ج: نعم، يمكن إرسال الطرود والشحنات الصغيرة بنظام الشحن الجزئي التجميعي دون الحاجة لحجز شاحنة كاملة.</div>
+        </details>
+        <details class="faq-item">
+          <summary>س: ما الفرق بين حساب الوزن الفعلي والوزن الحجمي في شحن البضائع؟</summary>
+          <div class="faq-answer">ج: الوزن الفعلي هو ما يظهر على الميزان، أما الوزن الحجمي فيُحسب من أبعاد الكرتون (الطول × العرض × الارتفاع) للشحنات الكبيرة والخفيفة، ويُعتمد الأعلى منهما في التسعير.</div>
+        </details>
+        <details class="faq-item">
+          <summary>س: هل يشمل الشحن الدولي خدمة التغليف قبل السفر؟</summary>
+          <div class="faq-answer">ج: يمكن طلب التغليف الكامل بالكراتين المتينة، البابلز، والاسترتش الصناعي لحماية الأثاث والأجهزة والبضائع القابلة للكسر طوال الرحلة.</div>
+        </details>
+        <details class="faq-item">
+          <summary>س: كيف أحصل على سعر شحن دولي دقيق من السعودية؟</summary>
+          <div class="faq-answer">ج: أرسل مدينة الانطلاق والوجهة، نوع المحتوى، وعدد القطع أو الأبعاد التقريبية عبر واتساب على الرقم 0530395663 لتحصل على تقدير مبني على بيانات شحنتك الفعلية.</div>
+        </details>
+        <details class="faq-item">
+          <summary>1. كيف فيني اشحن عفش بيتي من السعودية إلى لبنان؟</summary>
+          <div class="faq-answer">إذا عندك عفش بيت أو أغراض منزلية بالسعودية وبدك تبعتها على لبنان، فيك تطلب تنسيق خدمة شحن ونقل تشمل الأثاث والأجهزة الكهربائية والكراتين والشنط، حسب نوع الحمولة وشروط الشحن.</div>
+        </details>
+        <details class="faq-item">
+          <summary>2. من أي مدن بالسعودية فيكن تستلموا العفش للشحن إلى لبنان؟</summary>
+          <div class="faq-answer">مننسّق طلبات الشحن من عدة مدن سعودية، منها الرياض وجدة والطائف والقصيم والمدينة المنورة، مع تحديد موقع استلام العفش والاتفاق على تفاصيل النقل.</div>
+        </details>
+        <details class="faq-item">
+          <summary>18. شو المعلومات المطلوبة حتى آخد سعر شحن العفش إلى لبنان؟</summary>
+          <div class="faq-answer">
+            <ul>
+              <li>مدينة استلام العفش بالسعودية.</li>
+              <li>المدينة أو البلدة بلبنان.</li>
+              <li>صور الأثاث والأجهزة.</li>
+              <li>عدد الغرف أو حجم الحمولة.</li>
+              <li>هل بدك شحن كراتين فقط أو عفش كامل؟</li>
+              <li>موعد الشحن المطلوب.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing-card">
+      <h2>من السعودية إلى لبنان والأردن والخليج</h2>
+      <p>سواء كنت بالرياض أو جدة أو الطائف أو القصيم أو المدينة المنورة، وبدك تبعت عفش بيتك أو بضاعتك أو أغراضك الشخصية، تواصل مباشرة على <strong>0530395663</strong> لتحصل على تقدير واضح بالريال السعودي (ر.س).</p>
+    </section>
   </div>
 
-  <!-- قوائم مساعدة للمدن -->
   <datalist id="saCitiesList">
     <option value="الرياض"></option><option value="جدة"></option><option value="الطائف"></option>
     <option value="القصيم - بريدة"></option><option value="القصيم - عنيزة"></option>
@@ -717,22 +686,18 @@
   <datalist id="lbCitiesList">
     <option value="بيروت"></option><option value="طرابلس"></option><option value="صيدا"></option><option value="صور"></option>
     <option value="زحلة"></option><option value="بعلبك"></option><option value="النبطية"></option><option value="جونية"></option>
-    <option value="جبيل"></option><option value="البترون"></option><option value="زغرتا"></option><option value="الكورة"></option>
-    <option value="بشري"></option><option value="عكار"></option>
   </datalist>
   <datalist id="joCitiesList">
     <option value="عمّان"></option><option value="إربد"></option><option value="الزرقاء"></option><option value="العقبة"></option>
-    <option value="السلط"></option><option value="مأدبا"></option><option value="الكرك"></option><option value="معان"></option>
   </datalist>
   <datalist id="gulfCitiesList">
-    <option value="الإمارات - دبي"></option><option value="الإمارات - أبوظبي"></option><option value="الإمارات - الشارقة"></option>
-    <option value="قطر - الدوحة"></option><option value="الكويت"></option><option value="البحرين - المنامة"></option><option value="عُمان - مسقط"></option>
+    <option value="الإمارات - دبي"></option><option value="الإمارات - أبوظبي"></option><option value="قطر - الدوحة"></option>
+    <option value="الكويت"></option><option value="البحرين - المنامة"></option><option value="عُمان - مسقط"></option>
   </datalist>
 
-  <!-- الشريط الثابت -->
   <div class="sticky">
-    <a href="tel:0530395663" style="background: var(--gold); color: var(--navy);">📞 اتصال: 0530395663</a>
-    <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A." target="_blank" rel="noopener" style="background: #15803d; color: #fff;">💬 واتساب: 0530395663</a>
+    <a href="tel:0530395663" onclick="trackAdsConversion('call')" style="background: var(--gold); color: var(--navy);">📞 اتصال: 0530395663</a>
+    <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" style="background: #15803d; color: #fff;">💬 واتساب: 0530395663</a>
   </div>
 
   <script>
@@ -742,78 +707,21 @@
     const ORDER_SEQ_KEY = 'fadi_intl_seq_v2';
 
     const EMBLEMS = {
-      'tab-lebanon': `
-        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="علم لبنان">
-          <rect width="300" height="50" y="0" fill="#ee161f"/>
-          <rect width="300" height="100" y="50" fill="#ffffff"/>
-          <rect width="300" height="50" y="150" fill="#ee161f"/>
-          <path d="M150 58 L143 72 L147 72 L136 86 L142 86 L128 102 L137 102 L122 120 L135 120 L118 134 L144 134 L144 142 L156 142 L156 134 L182 134 L165 120 L178 120 L163 102 L172 102 L158 86 L164 86 L153 72 L157 72 Z" fill="#00a651"/>
-        </svg>`,
-      'tab-jordan': `
-        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="علم الأردن">
-          <rect width="300" height="66.7" y="0" fill="#111111"/>
-          <rect width="300" height="66.7" y="66.7" fill="#ffffff"/>
-          <rect width="300" height="66.7" y="133.3" fill="#007a3d"/>
-          <polygon points="0,0 140,100 0,200" fill="#ce1126"/>
-          <circle cx="46" cy="100" r="14" fill="#ffffff"/>
-          <circle cx="46" cy="100" r="6" fill="#ce1126"/>
-        </svg>`,
-      'tab-gulf': `
-        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار مجلس التعاون الخليجي">
-          <defs>
-            <linearGradient id="gccBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0b1d33"/>
-              <stop offset="100%" stop-color="#17355c"/>
-            </linearGradient>
-          </defs>
-          <rect width="300" height="200" fill="url(#gccBg)"/>
-          <circle cx="150" cy="86" r="54" fill="none" stroke="#d4a84f" stroke-width="5"/>
-          <circle cx="150" cy="86" r="46" fill="none" stroke="rgba(234,179,8,0.35)" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <path d="M126 58 L156 54 L177 72 L182 96 L168 118 L149 125 L134 112 L141 93 L131 74 Z" fill="#eab308"/>
-          <rect x="24" y="152" width="252" height="34" rx="8" fill="rgba(212,168,79,0.16)" stroke="#d4a84f" stroke-width="1.5"/>
-          <text x="150" y="175" text-anchor="middle" fill="#eab308" font-size="18" font-weight="900" font-family="Cairo,sans-serif">مجلس التعاون الخليجي</text>
-        </svg>`,
-      'tab-freight': `
-        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="الكرة الأرضية للشحن الدولي">
-          <rect width="300" height="200" fill="#09172b"/>
-          <circle cx="150" cy="100" r="68" fill="#132c4d" stroke="#eab308" stroke-width="4"/>
-          <ellipse cx="150" cy="100" rx="34" ry="68" fill="none" stroke="#d4a84f" stroke-width="3"/>
-          <line x1="82" y1="100" x2="218" y2="100" stroke="#d4a84f" stroke-width="3"/>
-          <path d="M95 72 Q150 92 205 72" fill="none" stroke="#d4a84f" stroke-width="2.5"/>
-          <path d="M95 128 Q150 108 205 128" fill="none" stroke="#d4a84f" stroke-width="2.5"/>
-          <ellipse cx="150" cy="100" rx="108" ry="26" transform="rotate(-18 150 100)" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="8 6"/>
-        </svg>`
+      'tab-lebanon': `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="50" y="0" fill="#ee161f"/><rect width="300" height="100" y="50" fill="#ffffff"/><rect width="300" height="50" y="150" fill="#ee161f"/><path d="M150 58 L143 72 L147 72 L136 86 L142 86 L128 102 L137 102 L122 120 L135 120 L118 134 L144 134 L144 142 L156 142 L156 134 L182 134 L165 120 L178 120 L163 102 L172 102 L158 86 L164 86 L153 72 L157 72 Z" fill="#00a651"/></svg>`,
+      'tab-jordan': `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="66.7" y="0" fill="#111111"/><rect width="300" height="66.7" y="66.7" fill="#ffffff"/><rect width="300" height="66.7" y="133.3" fill="#007a3d"/><polygon points="0,0 140,100 0,200" fill="#ce1126"/><circle cx="46" cy="100" r="14" fill="#ffffff"/><circle cx="46" cy="100" r="6" fill="#ce1126"/></svg>`,
+      'tab-gulf': `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#0b1d33"/><circle cx="150" cy="86" r="54" fill="none" stroke="#d4a84f" stroke-width="5"/><path d="M126 58 L156 54 L177 72 L182 96 L168 118 L149 125 L134 112 L141 93 L131 74 Z" fill="#eab308"/><text x="150" y="175" text-anchor="middle" fill="#eab308" font-size="18" font-weight="900" font-family="Cairo,sans-serif">مجلس التعاون الخليجي</text></svg>`,
+      'tab-freight': `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#09172b"/><circle cx="150" cy="100" r="68" fill="#132c4d" stroke="#eab308" stroke-width="4"/><ellipse cx="150" cy="100" rx="34" ry="68" fill="none" stroke="#d4a84f" stroke-width="3"/><line x1="82" y1="100" x2="218" y2="100" stroke="#d4a84f" stroke-width="3"/></svg>`
     };
 
     const HERO_META = {
-      'tab-lebanon': {
-        title: 'اشحن من الرياض وجميع مدن المملكة إلى جميع مدن لبنان وشحن السيارات',
-        badge: 'أسرع شحن للبنان من الباب للباب',
-        sub: 'لشحن الأجهزة والأثاث وكافة أغراضك المراد شحنها للبنان — مع ترتيب إجراءات الشحن والتخليص الجمركي.'
-      },
-      'tab-jordan': {
-        title: 'خدمة الشحن إلى الأردن من الباب للباب',
-        badge: 'شحن العفش والسيارات والأجهزة إلى الأردن',
-        sub: 'من الرياض وجدة والدمام وكافة مدن المملكة إلى عمّان، إربد، الزرقاء، العقبة، وجميع المحافظات.'
-      },
-      'tab-gulf': {
-        title: 'الشحن إلى دول مجلس التعاون الخليجي',
-        badge: 'الإمارات • قطر • الكويت • البحرين • عُمان',
-        sub: 'شحن الطرود والبضائع والأثاث والسيارات بين السعودية ودول الخليج بسرعة وموثوقية.'
-      },
-      'tab-freight': {
-        title: 'شحن البضائع والشحن الدولي بالخرائط',
-        badge: 'ونيت • دينات • تريلات لكافة الحمولات',
-        sub: 'اختر مدينة التحميل والتنزيل من الخريطة، وحدد نوع الشاحنة والحمولة والعدد لتسعير فوري.'
-      }
+      'tab-lebanon': { title: 'الشحن الدولي للبنان والأردن وشحن البضائع والخليج: دليل التخطيط والتخليص من السعودية', badge: 'أسرع شحن للبنان من الباب للباب', sub: 'شحن الأثاث والأجهزة والسيارات والطرود من السعودية إلى لبنان مع ترتيب إجراءات الشحن والتخليص.' },
+      'tab-jordan': { title: 'خدمة الشحن إلى الأردن من الباب للباب', badge: 'شحن العفش والسيارات والأجهزة إلى الأردن', sub: 'من الرياض وجدة والدمام وكافة مدن المملكة إلى عمّان، إربد، الزرقاء، العقبة، وجميع المحافظات.' },
+      'tab-gulf': { title: 'الشحن إلى دول مجلس التعاون الخليجي', badge: 'الإمارات • قطر • الكويت • البحرين • عُمان', sub: 'شحن الطرود والبضائع والأثاث والسيارات بين السعودية ودول الخليج بسرعة وموثوقية.' },
+      'tab-freight': { title: 'شحن البضائع والشحن الدولي بالخرائط', badge: 'ونيت • دينات • تريلات لكافة الحمولات', sub: 'اختر مدينة التحميل والتنزيل من الخريطة، وحدد نوع الشاحنة والحمولة والعدد لتسعير فوري.' }
     };
 
-    let truckCount = 1;
-    let freightMapsReady = false;
-    const mapState = {
-      pickup:  { map: null, marker: null, latlng: null, label: '' },
-      dropoff: { map: null, marker: null, latlng: null, label: '' }
-    };
+    let truckCount = 1, freightMapsReady = false;
+    const mapState = { pickup: { map: null, marker: null, latlng: null, label: '' }, dropoff: { map: null, marker: null, latlng: null, label: '' } };
 
     function applyHero(paneId) {
       document.getElementById('heroEmblem').innerHTML = EMBLEMS[paneId] || EMBLEMS['tab-lebanon'];
@@ -836,28 +744,22 @@
       document.getElementById(paneId).classList.add('active');
       btn.classList.add('active');
       applyHero(paneId);
-
       if (paneId === 'tab-freight') {
         if (!freightMapsReady) {
           initSingleMap('pickup', 'pickupMap', [24.7136, 46.6753], 6);
           initSingleMap('dropoff', 'dropoffMap', [25.2048, 55.2708], 5);
           freightMapsReady = true;
         }
-        setTimeout(() => {
-          mapState.pickup.map && mapState.pickup.map.invalidateSize();
-          mapState.dropoff.map && mapState.dropoff.map.invalidateSize();
-        }, 250);
+        setTimeout(() => { mapState.pickup.map && mapState.pickup.map.invalidateSize(); mapState.dropoff.map && mapState.dropoff.map.invalidateSize(); }, 250);
       }
     }
 
     applyHero('tab-lebanon');
-
     (function initDate() {
       const el = document.getElementById('pickupDate');
       const now = new Date();
       const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-      el.min = today;
-      el.value = today;
+      el.min = today; el.value = today;
     })();
 
     function normalizePhone(raw) {
@@ -878,214 +780,54 @@
       return !!n;
     }
 
-    function changeTruckCount(delta) {
-      truckCount = Math.max(1, truckCount + delta);
-      document.getElementById('truckCountVal').textContent = truckCount;
-    }
+    function changeTruckCount(delta) { truckCount = Math.max(1, truckCount + delta); document.getElementById('truckCountVal').textContent = truckCount; }
+    function toggleOtherCargo() { const val = document.getElementById('cargoType').value; const wrap = document.getElementById('otherCargoWrap'); if (val === 'أخرى') wrap.classList.add('show'); else { wrap.classList.remove('show'); document.getElementById('otherCargoDesc').value = ''; } }
+    function calcDistanceKm(a, b) { const R = 6371, r = d => (d * Math.PI) / 180, dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng); const s = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2; return Math.round(2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s))); }
+    function updateRouteInfo() { const p = mapState.pickup.latlng, d = mapState.dropoff.latlng; document.getElementById('routeInfo').textContent = (p && d) ? `المسافة التقريبية بين التحميل والتنزيل: حوالي ${calcDistanceKm(p, d)} كم (خط مستقيم)` : 'المسافة التقريبية بين التحميل والتنزيل: حدّد المدينتين على الخريطتين'; }
+    function initSingleMap(key, elementId, center, zoom) { const m = L.map(elementId).setView(center, zoom); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(m); mapState[key].map = m; m.on('click', e => setMapPoint(key, e.latlng, '')); setTimeout(() => m.invalidateSize(), 350); }
+    function setMapPoint(key, ll, label) { const st = mapState[key]; st.latlng = ll; st.label = label || `${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)}`; if (st.marker) st.map.removeLayer(st.marker); st.marker = L.marker(ll, { draggable: true }).addTo(st.map); const prefix = key === 'pickup' ? 'مدينة التحميل' : 'مدينة التنزيل'; document.getElementById(key + 'Summary').textContent = `📍 ${prefix}: ${st.label}`; st.marker.on('dragend', e => { const pos = e.target.getLatLng(); st.latlng = pos; st.label = `${pos.lat.toFixed(4)}, ${pos.lng.toFixed(4)}`; document.getElementById(key + 'Summary').textContent = `📍 ${prefix}: ${st.label}`; updateRouteInfo(); }); updateRouteInfo(); }
+    async function searchCity(key) { const q = document.getElementById(key === 'pickup' ? 'pickupSearch' : 'dropoffSearch').value.trim(); if (!q) return; const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=ar&limit=1&q=${encodeURIComponent(q)}`).then(r => r.json()).catch(() => []); if (res && res.length) { const ll = L.latLng(parseFloat(res[0].lat), parseFloat(res[0].lon)); mapState[key].map.setView(ll, 9); setMapPoint(key, ll, res[0].display_name.split(',').slice(0, 2).join(' - ')); } else { alert('لم يتم العثور على المدينة، يمكنك النقر مباشرة على الخريطة لتحديدها.'); } }
 
-    function toggleOtherCargo() {
-      const val = document.getElementById('cargoType').value;
-      const wrap = document.getElementById('otherCargoWrap');
-      if (val === 'أخرى') wrap.classList.add('show');
-      else { wrap.classList.remove('show'); document.getElementById('otherCargoDesc').value = ''; }
-    }
-
-    function calcDistanceKm(a, b) {
-      const R = 6371;
-      const toRad = d => (d * Math.PI) / 180;
-      const dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
-      const s = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
-      return Math.round(2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s)));
-    }
-
-    function updateRouteInfo() {
-      const p = mapState.pickup.latlng, d = mapState.dropoff.latlng;
-      document.getElementById('routeInfo').textContent = (p && d)
-        ? `المسافة التقريبية بين التحميل والتنزيل: حوالي ${calcDistanceKm(p, d)} كم (خط مستقيم)`
-        : 'المسافة التقريبية بين التحميل والتنزيل: حدّد المدينتين على الخريطتين';
-    }
-
-    function initSingleMap(key, elementId, center, zoom) {
-      const m = L.map(elementId).setView(center, zoom);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(m);
-      mapState[key].map = m;
-      m.on('click', e => setMapPoint(key, e.latlng, ''));
-      setTimeout(() => m.invalidateSize(), 350);
-    }
-
-    function setMapPoint(key, ll, label) {
-      const st = mapState[key];
-      st.latlng = ll;
-      st.label = label || `${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)}`;
-      if (st.marker) st.map.removeLayer(st.marker);
-      st.marker = L.marker(ll, { draggable: true }).addTo(st.map);
-      const prefix = key === 'pickup' ? 'مدينة التحميل' : 'مدينة التنزيل';
-      document.getElementById(key + 'Summary').textContent = `📍 ${prefix}: ${st.label}`;
-      st.marker.on('dragend', e => {
-        const pos = e.target.getLatLng();
-        st.latlng = pos;
-        st.label = `${pos.lat.toFixed(4)}, ${pos.lng.toFixed(4)}`;
-        document.getElementById(key + 'Summary').textContent = `📍 ${prefix}: ${st.label}`;
-        updateRouteInfo();
-      });
-      updateRouteInfo();
-    }
-
-    async function searchCity(key) {
-      const q = document.getElementById(key === 'pickup' ? 'pickupSearch' : 'dropoffSearch').value.trim();
-      if (!q) return;
-      const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=ar&limit=1&q=${encodeURIComponent(q)}`;
-      const res = await fetch(url).then(r => r.json()).catch(() => []);
-      if (res && res.length) {
-        const ll = L.latLng(parseFloat(res[0].lat), parseFloat(res[0].lon));
-        mapState[key].map.setView(ll, 9);
-        setMapPoint(key, ll, res[0].display_name.split(',').slice(0, 2).join(' - '));
-      } else {
-        alert('لم يتم العثور على المدينة، يمكنك النقر مباشرة على الخريطة لتحديدها.');
-      }
-    }
-
-    async function sendOrder(supaBody, tgBody, btn, statusEl, resetFn, okText) {
-      btn.disabled = true;
-      const oldTxt = btn.textContent;
-      btn.textContent = 'جاري الإرسال...';
+    async function sendOrder(supaBody, tgBody, btn, statusEl, resetFn, okText, orderNo) {
+      btn.disabled = true; const oldTxt = btn.textContent; btn.textContent = 'جاري الإرسال...';
       let ok = false;
-      const onOk = () => {
-        if (ok) return;
-        ok = true;
-        statusEl.className = 'status-msg ok';
-        statusEl.textContent = okText;
-        resetFn();
-      };
-      const dbReq = fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' },
-        body: JSON.stringify(supaBody)
-      }).then(r => (r.ok ? r : Promise.reject()));
-      const tgReq = fetch(TG_FUNC_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
-        body: JSON.stringify(tgBody)
-      }).then(r => (r.ok ? r : Promise.reject()));
-      dbReq.then(onOk).catch(() => {});
-      tgReq.then(onOk).catch(() => {});
+      const onOk = () => { if (ok) return; ok = true; trackAdsConversion('order', 0, String(orderNo)); statusEl.className = 'status-msg ok'; statusEl.textContent = okText; resetFn(); };
+      const dbReq = fetch(`${SUPABASE_URL}/rest/v1/fadi_orders`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' }, body: JSON.stringify(supaBody) }).then(r => (r.ok ? r : Promise.reject()));
+      const tgReq = fetch(TG_FUNC_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }, body: JSON.stringify(tgBody) }).then(r => (r.ok ? r : Promise.reject()));
+      dbReq.then(onOk).catch(() => {}); tgReq.then(onOk).catch(() => {});
       await Promise.allSettled([dbReq, tgReq]);
-      if (!ok) {
-        statusEl.className = 'status-msg err';
-        statusEl.textContent = 'تعذر إرسال الطلب، يرجى المحاولة مرة أخرى أو التواصل عبر واتساب 0530395663.';
-      }
-      btn.disabled = false;
-      btn.textContent = oldTxt;
+      if (!ok) { statusEl.className = 'status-msg err'; statusEl.textContent = 'تعذر إرسال الطلب، يرجى المحاولة مرة أخرى أو التواصل عبر واتساب 0530395663.'; }
+      btn.disabled = false; btn.textContent = oldTxt;
     }
 
     async function submitCountryForm(e, kindKey, countryLabel) {
-      e.preventDefault();
-      const form = e.target;
-      const st = form.querySelector('.status-msg');
-      const btn = form.querySelector('.btn-submit');
+      e.preventDefault(); const form = e.target, st = form.querySelector('.status-msg'), btn = form.querySelector('.btn-submit');
       const err = msg => { st.className = 'status-msg err'; st.textContent = msg; };
-
-      const name = form.clientName.value.trim();
-      const phone = normalizePhone(form.clientPhone.value.trim());
-      const saCity = form.saCity.value.trim();
-      const destCity = form.destCity.value.trim();
-      const itemType = form.itemType.value.trim();
-      const notes = form.notes.value.trim();
-      const photosCount = form.photos && form.photos.files ? form.photos.files.length : 0;
-
-      if (!name) return err('اكتب الاسم.');
-      if (!phone) { validateInlinePhone(form.clientPhone); return err('أدخل رقم هاتف سعودي صحيح (05XXXXXXXX).'); }
-      if (!saCity) return err('اكتب المدينة بالسعودية.');
-      if (!destCity) return err(`اكتب المدينة في ${countryLabel}.`);
-      if (!itemType) return err('اختر الأغراض المراد نقلها.');
-
-      const orderNo = getNextOrderNumber();
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const desc = `الأغراض: ${itemType}${photosCount ? ` | صور مرفقة: ${photosCount}` : ''}${notes ? ` | ملاحظة: ${notes}` : ''}`;
-
-      const supaBody = {
-        order_number: orderNo, kind: kindKey,
-        vehicle_name: `شحن إلى ${countryLabel} (${itemType})`,
-        client_name: name, client_phone: phone,
-        distance_text: `${saCity} ← ${destCity}`,
-        cargo_desc: desc, grand_total: 'تسعير حسب الأغراض',
-        chat_message: `#${orderNo} | ${countryLabel} | من: ${saCity} إلى: ${destCity} | ${desc}`
-      };
-      const tgBody = {
-        order_number: orderNo, vehicle_name: `شحن إلى ${countryLabel} (${itemType})`,
-        client_name: name, client_phone: phone, pickup_date: todayStr, arrival_time: 'حسب التنسيق',
-        distance_text: `${saCity} ← ${destCity}`, grand_total: 'تسعير حسب الأغراض',
-        driver_help_loading: 'من الباب للباب', cargo_desc: desc,
-        route_summary: `${saCity} ← ${destCity} (${countryLabel})`,
-        pickup_map_url: '', dropoff_map_url: '', route_map_url: '', piece_photos: []
-      };
-
-      await sendOrder(supaBody, tgBody, btn, st, () => {
-        form.reset();
-        const ps = form.querySelector('.phone-status');
-        if (ps) ps.textContent = '';
-      }, `تم إرسال طلب الشحن إلى ${countryLabel} بنجاح — رقم التأكيد #${orderNo}`);
+      const name = form.clientName.value.trim(), phone = normalizePhone(form.clientPhone.value.trim()), saCity = form.saCity.value.trim(), destCity = form.destCity.value.trim(), itemType = form.itemType.value.trim(), notes = form.notes.value.trim();
+      if (!name) return err('اكتب الاسم.'); if (!phone) { validateInlinePhone(form.clientPhone); return err('أدخل رقم هاتف سعودي صحيح (05XXXXXXXX).'); }
+      if (!saCity) return err('اكتب المدينة بالسعودية.'); if (!destCity) return err(`اكتب المدينة في ${countryLabel}.`); if (!itemType) return err('اختر الأغراض المراد نقلها.');
+      const orderNo = getNextOrderNumber(), todayStr = new Date().toISOString().slice(0, 10);
+      const desc = `الأغراض: ${itemType}${notes ? ` | ملاحظة: ${notes}` : ''}`;
+      const supaBody = { order_number: orderNo, kind: kindKey, vehicle_name: `شحن إلى ${countryLabel} (${itemType})`, client_name: name, client_phone: phone, distance_text: `${saCity} ← ${destCity}`, cargo_desc: desc, grand_total: 'تسعير حسب الأغراض', chat_message: `#${orderNo} | ${countryLabel} | من: ${saCity} إلى: ${destCity} | ${desc}` };
+      const tgBody = { order_number: orderNo, vehicle_name: `شحن إلى ${countryLabel} (${itemType})`, client_name: name, client_phone: phone, pickup_date: todayStr, arrival_time: 'حسب التنسيق', distance_text: `${saCity} ← ${destCity}`, grand_total: 'تسعير حسب الأغراض', driver_help_loading: 'من الباب للباب', cargo_desc: desc, route_summary: `${saCity} ← ${destCity} (${countryLabel})` };
+      await sendOrder(supaBody, tgBody, btn, st, () => { form.reset(); const ps = form.querySelector('.phone-status'); if (ps) ps.textContent = ''; }, `تم إرسال طلب الشحن إلى ${countryLabel} بنجاح — رقم التأكيد #${orderNo}`, orderNo);
     }
 
     async function submitFreightOrder(e) {
-      e.preventDefault();
-      const st = document.getElementById('freightStatus');
-      const btn = document.getElementById('freightSubmitBtn');
+      e.preventDefault(); const st = document.getElementById('freightStatus'), btn = document.getElementById('freightSubmitBtn');
       const err = msg => { st.className = 'status-msg err'; st.textContent = msg; };
-
       const p = mapState.pickup.latlng, d = mapState.dropoff.latlng;
-      if (!p) return err('حدد مدينة التحميل على الخريطة.');
-      if (!d) return err('حدد مدينة التنزيل على الخريطة.');
-
-      const name = document.getElementById('fName').value.trim();
-      const phoneInput = document.getElementById('fPhone');
-      const phone = normalizePhone(phoneInput.value.trim());
-      const pickupDate = document.getElementById('pickupDate').value.trim();
-      const truckType = document.getElementById('truckType').value.trim();
-      const cargoType = document.getElementById('cargoType').value.trim();
-      const otherDesc = document.getElementById('otherCargoDesc').value.trim();
-      const cargoWeight = document.getElementById('cargoWeight').value.trim();
-      const offeredPrice = document.getElementById('offeredPrice').value.trim();
-      const notes = document.getElementById('fNotes').value.trim();
-
-      if (!name) return err('اكتب الاسم.');
-      if (!phone) { validateInlinePhone(phoneInput); return err('أدخل رقم هاتف سعودي صحيح (05XXXXXXXX).'); }
-      if (!pickupDate) return err('اختر تاريخ التحميل.');
-      if (!truckType) return err('اختر نوع الشاحنة المطلوبة.');
-      if (!cargoType) return err('اختر نوع الحمولة.');
+      if (!p) return err('حدد مدينة التحميل على الخريطة.'); if (!d) return err('حدد مدينة التنزيل على الخريطة.');
+      const name = document.getElementById('fName').value.trim(), phoneInput = document.getElementById('fPhone'), phone = normalizePhone(phoneInput.value.trim()), pickupDate = document.getElementById('pickupDate').value.trim(), truckType = document.getElementById('truckType').value.trim(), cargoType = document.getElementById('cargoType').value.trim(), otherDesc = document.getElementById('otherCargoDesc').value.trim(), cargoWeight = document.getElementById('cargoWeight').value.trim(), offeredPrice = document.getElementById('offeredPrice').value.trim(), notes = document.getElementById('fNotes').value.trim();
+      if (!name) return err('اكتب الاسم.'); if (!phone) { validateInlinePhone(phoneInput); return err('أدخل رقم هاتف سعودي صحيح (05XXXXXXXX).'); }
+      if (!pickupDate || !truckType || !cargoType || !cargoWeight) return err('أكمل الحقول المطلوبة.');
       if (cargoType === 'أخرى' && !otherDesc) return err('اكتب ماهي البضاعة في خانة أخرى.');
-      if (!cargoWeight) return err('أدخل وزن البضاعة.');
-
-      const finalCargo = cargoType === 'أخرى' ? `أخرى: ${otherDesc}` : cargoType;
-      const km = calcDistanceKm(p, d);
-      const orderNo = getNextOrderNumber();
-      const priceText = offeredPrice ? `${offeredPrice} ريال (مقترح)` : 'غير محدد (اختياري)';
+      const finalCargo = cargoType === 'أخرى' ? `أخرى: ${otherDesc}` : cargoType, km = calcDistanceKm(p, d), orderNo = getNextOrderNumber();
+      const priceText = offeredPrice ? `${offeredPrice} ر.س (مقترح)` : 'غير محدد (اختياري)';
       const desc = `الحمولة: ${finalCargo} | الوزن: ${cargoWeight} | العدد: ${truckCount} | السعر: ${priceText}${notes ? ` | ملاحظة: ${notes}` : ''}`;
-
-      const supaBody = {
-        order_number: orderNo, kind: 'international',
-        vehicle_name: `${truckType} × ${truckCount}`,
-        client_name: name, client_phone: phone, distance_text: `${km} كم`,
-        cargo_desc: desc, grand_total: priceText,
-        chat_message: `#${orderNo} | تحميل: ${pickupDate} | من: ${mapState.pickup.label} إلى: ${mapState.dropoff.label} | ${desc}`
-      };
-      const tgBody = {
-        order_number: orderNo, vehicle_name: `${truckType} × ${truckCount}`,
-        client_name: name, client_phone: phone, pickup_date: pickupDate, arrival_time: 'حسب التنسيق',
-        distance_text: `${km} كم`, grand_total: priceText,
-        driver_help_loading: `عدد الشاحنات: ${truckCount}`, cargo_desc: desc,
-        route_summary: `${mapState.pickup.label} ← ${mapState.dropoff.label}`,
-        pickup_map_url: `https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(6)},${p.lng.toFixed(6)}`,
-        dropoff_map_url: `https://www.google.com/maps/search/?api=1&query=${d.lat.toFixed(6)},${d.lng.toFixed(6)}`,
-        route_map_url: '', piece_photos: []
-      };
-
-      await sendOrder(supaBody, tgBody, btn, st, () => {
-        document.getElementById('freightForm').reset();
-        truckCount = 1;
-        document.getElementById('truckCountVal').textContent = '1';
-        toggleOtherCargo();
-      }, `تم إرسال طلب شحن البضائع بنجاح — رقم التأكيد #${orderNo}`);
+      const supaBody = { order_number: orderNo, kind: 'international', vehicle_name: `${truckType} × ${truckCount}`, client_name: name, client_phone: phone, distance_text: `${km} كم`, cargo_desc: desc, grand_total: priceText, chat_message: `#${orderNo} | تحميل: ${pickupDate} | من: ${mapState.pickup.label} إلى: ${mapState.dropoff.label} | ${desc}` };
+      const tgBody = { order_number: orderNo, vehicle_name: `${truckType} × ${truckCount}`, client_name: name, client_phone: phone, pickup_date: pickupDate, arrival_time: 'حسب التنسيق', distance_text: `${km} كم`, grand_total: priceText, driver_help_loading: `عدد الشاحنات: ${truckCount}`, cargo_desc: desc, route_summary: `${mapState.pickup.label} ← ${mapState.dropoff.label}` };
+      await sendOrder(supaBody, tgBody, btn, st, () => { document.getElementById('freightForm').reset(); truckCount = 1; document.getElementById('truckCountVal').textContent = '1'; toggleOtherCargo(); }, `تم إرسال طلب شحن البضائع بنجاح — رقم التأكيد #${orderNo}`, orderNo);
     }
   </script>
 </body>
