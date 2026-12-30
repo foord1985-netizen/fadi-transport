@@ -10,12 +10,41 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تركيب وتغليف فدي للنقليات | نجار فك وتركيب ومستلزمات التغليف</title>
+  <title>المتجر | كراتين نقل عفش ومواد تغليف بالرياض - فدي للنقليات</title>
+  <meta name="description" content="كراتين نقل عفش للبيع بالرياض، كراتين لتعبئة المطبخ، رول استرتش، مواد تغليف، وخدمة فك وتركيب وتغليف الأثاث. توصيل 25 ريال. تواصل 0530395663." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "كم كرتوناً أحتاج لتعبئة شقة متوسطة بالرياض؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "تحتاج الشقة المكونة من غرفتين أو ثلاث غرف عادةً بين 25 إلى 40 كرتوناً متنوع المقاسات، بالإضافة إلى رول استرتش، رول فقاعات، وشريط لاصق." }
+      },
+      {
+        "@type": "Question",
+        "name": "هل تتوفر كراتين مخصصة وقوية لتعبئة المطبخ والأواني الثقيلة؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "نعم، تتوفر كراتين مقواة مزدوجة الطبقة تتحمل وزن الأواني والقدور والأجهزة المنزلية الصغيرة بأمان." }
+      },
+      {
+        "@type": "Question",
+        "name": "هل يوجد توصيل للكراتين ورول الاسترتش إلى المنازل في الرياض؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "نعم، تتوفر خدمة توصيل مواد التغليف والكراتين ورول الاسترتش إلى مختلف أحياء الرياض بعد تأكيد الطلب عبر واتساب على الرقم 0530395663." }
+      },
+      {
+        "@type": "Question",
+        "name": "كيف يتم تحديد سعر الكراتين ومواد التغليف؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "تُحدَّد الأسعار بالريال السعودي (ر.س) حسب مقاس الكرتون، سمك الطبقة، وعدد القطع أو الرولات المطلوبة في الباقة." }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --navy: #0e1e36;
@@ -30,12 +59,12 @@
       --danger: #dc2626;
       --ok: #15803d;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.72;
       padding-bottom: 70px;
     }
     header {
@@ -70,7 +99,7 @@
       padding: 36px 16px;
     }
     .hero-inner { max-width: 1120px; margin: 0 auto; }
-    .hero h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 900; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 36px); font-weight: 900; margin-bottom: 6px; line-height: 1.25; }
     .hero p { color: #e2e8f0; font-size: 15px; font-weight: 700; }
 
     .wrap { max-width: 1080px; margin: 22px auto; padding: 0 16px; }
@@ -84,84 +113,6 @@
     }
     .sec-title { font-size: 21px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-
-    .services-banner {
-      background: linear-gradient(135deg, #0e1e36 0%, #172e52 100%);
-      color: var(--white);
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-    .services-banner-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .services-banner h3 {
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--gold-bright);
-    }
-    .service-badge {
-      background: rgba(234, 179, 8, 0.16);
-      border: 1px solid var(--gold);
-      color: #fef08a;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .services-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .services-list li {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(212, 168, 79, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-    .services-cta-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn-cta-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--gold-bright);
-      color: var(--navy-dark);
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 10px 16px;
-      border-radius: 10px;
-    }
-    .btn-cta-wa {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 10px 16px;
-      border-radius: 10px;
-    }
 
     .quick-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
     .quick-btn {
@@ -242,7 +193,23 @@
       margin-bottom: 18px;
     }
     .packing-box h3 { font-size: 18px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
-    .packing-box p { font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 12px; }
+    .packing-box p { font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 10px; }
+    .packing-tags {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .packing-tags li {
+      background: #fff;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
     .packing-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .packing-check {
       display: inline-flex; align-items: center; gap: 8px;
@@ -302,6 +269,27 @@
     .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
     .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
     .retry-btn { margin-top: 10px; background: #991b1b; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-family: 'Cairo', sans-serif; font-weight: 900; cursor: pointer; }
+
+    .article-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(14,30,54,0.08);
+      border-top: 4px solid var(--gold);
+    }
+    .article-box h2 { font-size: 21px; font-weight: 900; color: var(--navy); margin: 22px 0 10px; padding-inline-start: 12px; border-inline-start: 4px solid var(--gold); }
+    .article-box h2:first-child { margin-top: 0; }
+    .article-box h3 { font-size: 17px; font-weight: 900; color: #1e3a8a; margin: 14px 0 6px; }
+    .article-box p { font-size: 15px; color: #1e293b; margin-bottom: 11px; }
+    .article-box ul, .article-box ol { padding-inline-start: 20px; margin-bottom: 14px; color: #1e293b; }
+    .article-box li { margin-bottom: 6px; font-size: 14.5px; }
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 12px 0 18px; }
+    .cmp-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px; }
+    .cmp-box strong { display: block; color: var(--navy); margin-bottom: 5px; }
+    .faq-list { display: grid; gap: 10px; margin-top: 10px; }
+    .faq-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; }
+    .faq-q { font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+    .faq-a { color: #334155; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -312,7 +300,7 @@
         <svg width="46" height="32" viewBox="0 0 80 56" fill="none"><path d="M8 34C22 16 44 10 72 12C54 18 42 26 32 38L8 34Z" fill="#d4a84f"/><path d="M18 42C32 28 50 22 74 22C58 29 46 37 38 47L18 42Z" fill="#0e1e36"/></svg>
         <div class="logo-titles">
           <strong>فدي للنقليات</strong>
-          <span>PACKING &amp; ASSEMBLY</span>
+          <span>PACKING &amp; STORE</span>
         </div>
       </a>
       <nav class="nav-links">
@@ -320,7 +308,7 @@
         <a href="Waselni.html">وصلني</a>
         <a href="international.html">الشحن الدولي</a>
         <a href="used.html">الأثاث المستعمل</a>
-        <a href="store.html" class="active">تركيب وتغليف</a>
+        <a href="store.html" class="active">المتجر</a>
         <a href="manchar.html">حلول المنزل</a>
       </nav>
     </div>
@@ -328,37 +316,18 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <h1>تركيب وتغليف — نجار فك وتركيب (وليس تفصيل)</h1>
-      <p>فك وتركيب غرف النوم والمطابخ والمكيفات ومكاتب الشركات وإيكيا وأبيات، مع مستلزمات التغليف والكراتين — توصيل في نفس اليوم داخل الرياض بـ 35 ريال.</p>
+      <h1>كراتين نقل عفش للبيع بالرياض: دليلك الشامل لاختيار كراتين لتعبئة المطبخ ورول استرتش ومواد التغليف</h1>
+      <p>مستلزمات التغليف والكراتين مع توصيل في نفس اليوم داخل الرياض بـ 25 ريال — تواصل 0530395663.</p>
     </div>
   </section>
 
   <div class="wrap">
     <div class="card">
-      <div class="services-banner">
-        <div class="services-banner-top">
-          <h3>🔧 خدمة فك وتركيب غرف النوم والمطابخ والمكيفات</h3>
-          <span class="service-badge">نجار فك وتركيب وليس تفصيل</span>
-        </div>
-        <ul class="services-list">
-          <li>نقل غرفة النوم من غرفة إلى غرفة ثانية بدقة وحفاظ على المفصلات.</li>
-          <li>فك وتركيب الغرفة إذا كانت تحتاج صيانة وبويات وإعادة تركيبها بعد الانتهاء.</li>
-          <li>فك الأثاث وتغليفه بالكامل استعداداً للنقل أو التخزين.</li>
-          <li>فك وتركيب المطابخ والمكيفات بأيدي فنية متخصصة.</li>
-          <li>تفكيك وتركيب المكاتب للشركات والمؤسسات.</li>
-          <li>تركيب أثاث إيكيا وأبيات الجاهز باحترافية.</li>
-        </ul>
-        <div class="services-cta-row">
-          <a href="tel:0530395663" class="btn-cta-gold">📞 تواصل معنا الآن — 0530395663</a>
-          <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%81%D9%83%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20(%D8%BA%D8%B1%D9%81%20نوم%20%2F%20مطابخ%20%2F%20مكيفات%20%2F%20مكاتب%20%2F%20إيكيا%20%2F%20أبيات)." target="_blank" rel="noopener" class="btn-cta-wa">💬 واتساب مباشر للتركيب</a>
-        </div>
-      </div>
-
       <h2 class="sec-title">المنتجات والأسعار</h2>
       <p class="sec-sub">اختر الكمية المطلوبة من العداد أسفل كل منتج.</p>
 
       <div class="quick-actions-grid">
-        <a href="tel:0530395663" class="quick-btn call">📞 اتصال مباشر</a>
+        <a href="tel:0530395663" class="quick-btn call">📞 اتصال مباشر: 0530395663</a>
         <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%AA%D8%BA%D9%84%D9%8A%D9%81." target="_blank" rel="noopener" class="quick-btn wa">💬 رسالة واتساب</a>
       </div>
 
@@ -383,13 +352,13 @@
 
         <div class="product-card">
           <div class="product-img-wrap">
-            <img src="kitchen-cartons.jpg.jpeg" alt="10 كراتين شبه جديدة 40*40*60" onerror="this.src='https://placehold.co/500x350/0e1e36/eab308?text=Kitchen+Cartons'" />
+            <img src="kitchen-cartons.jpg.jpeg" alt="10 كراتين متينة ونظيفة 37*37*58" onerror="this.src='https://placehold.co/500x350/0e1e36/eab308?text=Cartons+37x37x58'" />
           </div>
           <div class="product-body">
             <div>
-              <div class="product-title">10 كراتين شبه جديدة (40×40×60)</div>
+              <div class="product-title">10 كراتين متينة ونظيفة (37×37×58)</div>
               <div class="product-desc">شديدة لتحمل أغراض المطبخ والأدوات المنزلية.</div>
-              <div class="product-price">70 ريال</div>
+              <div class="product-price">65 ريال</div>
             </div>
             <div class="counter-box">
               <button type="button" class="counter-btn" onclick="changeQty('kitchen', -1)">−</button>
@@ -455,19 +424,25 @@
       </div>
 
       <div class="packing-box">
-        <h3>خدمة تغليف وفك وتركيب المنزل</h3>
-        <p>لو بتخزن الأثاث في منزلك أو محتاج خدمة تغليف وتعبئة أغراض المطبخ وتغليف TV والأجهزة والأثاث وتفكيكه وتركيب الغرف والمطابخ والمكيفات بطريقة احترافية تواصل معانا بأفضل الأسعار.</p>
+        <h3>🔧 طلب خدمة فك أو تركيب أو تغليف الأثاث</h3>
+        <p>فريق فني متخصص لخدمة الفك والتركيب والتغليف داخل الرياض حسب احتياجك:</p>
+        <ul class="packing-tags">
+          <li>حماية الأثاث أثناء تجديد البيت من البويات</li>
+          <li>تغليف أدوات وأغراض وأجهزة المطبخ للنقل</li>
+          <li>تركيب غرف النوم</li>
+          <li>تركيب المكاتب</li>
+        </ul>
         <div class="packing-actions">
           <label class="packing-check">
             <input type="checkbox" id="homePackingRequest" onchange="updateTotal()" />
-            <span>أرغب في طلب خدمة تغليف وفك وتركيب المنزل (يتم التسعير والتواصل فوراً)</span>
+            <span>أرغب في طلب خدمة فك أو تركيب أو تغليف الأثاث (يتم التسعير والتواصل فوراً)</span>
           </label>
-          <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D9%81%D9%83%D9%8A%D9%83%20%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%A8." target="_blank" rel="noopener" class="packing-wa">💬 تواصل لخدمة التغليف والتركيب</a>
+          <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%81%D9%83%20%D8%A3%D9%88%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%A3%D9%88%20%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB." target="_blank" rel="noopener" class="packing-wa">💬 تواصل لخدمة الفك والتركيب والتغليف</a>
         </div>
       </div>
 
       <form id="storeForm" onsubmit="submitStoreOrder(event)" novalidate>
-        <div class="same-day-banner">🚚 التوصيل في نفس اليوم — 35 ريال إضافية على إجمالي المنتجات</div>
+        <div class="same-day-banner">🚚 التوصيل في نفس اليوم — 25 ريال إضافية على إجمالي المنتجات</div>
 
         <div class="grid-2">
           <div>
@@ -501,13 +476,85 @@
         <div class="total-box">
           <strong>إجمالي المبلغ</strong>
           <span class="total-number" id="grandTotal">0 ريال</span>
-          <div class="total-note" id="priceBreakdown">المنتجات: 0 ريال + التوصيل في نفس اليوم: 35 ريال</div>
+          <div class="total-note" id="priceBreakdown">المنتجات: 0 ريال + التوصيل في نفس اليوم: 25 ريال</div>
         </div>
 
         <button type="submit" class="btn-submit" id="submitBtn">إرسال الطلب</button>
         <div id="statusMsg" class="status-msg"></div>
       </form>
     </div>
+
+    <article class="article-box">
+      <p>تُعد مرحلة التجهيز والتعبئة حجر الأساس في نجاح أي عملية انتقال سكني أو تجاري؛ فحتى أفضل شاحنة نقل لن تحمي مقتنياتك إذا كانت الكراتين ضعيفة أو غير مناسبة لطبيعة الأغراض بداخلها. لذلك يبحث الكثير من السكان والشركات يومياً عن <strong>كراتين نقل عفش للبيع</strong> بمقاسات متينة، و<strong>كراتين لتعبئة المطبخ</strong> تتحمل الأوزان الثقيلة والأواني القابلة للكسر، إلى جانب معرفة أفضل <strong>اماكن بيع الكراتين بالرياض</strong> وتوفير <strong>رول استرتش للبيع</strong> وبقية <strong>مواد التغليف</strong> الأساسية في طلب واحد وبتوصيل سريع.</p>
+      <p>في هذا الدليل العملي نوضح لك أنواع الكراتين المناسبة لكل غرفة، وكيفية حساب الكمية التي تحتاجها بدقة دون هدر، وأهم مواصفات مواد التغليف الاحترافية المتوفرة في الرياض بالريال السعودي (ر.س).</p>
+
+      <h2>لماذا لا تصلح الكراتين العادية المستهلكة لنقل العفش وتعبئة المطبخ؟</h2>
+      <ul>
+        <li>ضعف طبقة الكرتون المموج يجعل القاعدة تنفتح فجأة عند حمل الأواني أو الكتب الثقيلة.</li>
+        <li>تعرض الكراتين القديمة للرطوبة أو بقايا الأطعمة قد ينقل الروائح أو الحشرات إلى الملابس والمفروشات.</li>
+        <li>اختلاف المقاسات بشكل عشوائي يمنع رصّ الكراتين فوق بعضها بانتظام داخل سيارة النقل، مما يزيد احتمالية سقوطها وتلف محتوياتها.</li>
+        <li>الكراتين الجديدة المخصصة للنقل تأتي بسمك مدروس وتحمل ضغط التكديس وتحافظ على سلامة القطع طوال الطريق.</li>
+      </ul>
+
+      <h2>أنواع الكراتين ومواد التغليف الأساسية لكل احتياج</h2>
+      <h3>1. كراتين نقل عفش للبيع (مقاسات متنوعة)</h3>
+      <ul>
+        <li>الكراتين المتوسطة (مثل مقاس 60×40×40 سم): تُعد المقاس الذهبي الأكثر طلباً لأنها تجمع بين السعة الممتازة وسهولة الحمل دون أن تصبح ثقيلة جداً على العمال.</li>
+        <li>الكراتين الكبيرة: تناسب الأغراض خفيفة الوزن ذات الحجم الكبير مثل البطانيات، المخدات، والملابس الشتوية.</li>
+      </ul>
+      <h3>2. كراتين لتعبئة المطبخ والأواني الحساسة</h3>
+      <ul>
+        <li>كراتين مقواة مزدوجة الطبقة (دبل وول) تتحمل الوزن دون انبعاج الجوانب.</li>
+        <li>ضرورة دعم قاعدة الكرتون بشريط لاصق عريض على شكل علامة (+) قبل وضع أي إناء بداخله.</li>
+        <li>وضع الصحون بشكل عمودي (رأسياً) بدلاً من رصّها فوق بعضها أفقياً لتقليل الضغط على القطع السفلية.</li>
+      </ul>
+      <h3>3. رول استرتش للبيع (الاسترتش الصناعي الشفاف)</h3>
+      <ul>
+        <li>يلف حول الكنب، المراتب، الدواليب، والأجهزة الكهربائية لحمايتها من الغبار والخدوش والرطوبة.</li>
+        <li>يُستخدم لتثبيت الأدراج والأبواب أثناء النقل دون ترك آثار غراء على الخشب كما يفعل الشريط اللاصق المباشر.</li>
+        <li>يحزم القطع المفككة وأعمدة الستائر معاً في حزمة واحدة متماسكة.</li>
+      </ul>
+      <h3>4. رول فقاعات الهواء (بابلز) والشريط اللاصق</h3>
+      <ul>
+        <li>رول الفقاعات (Bubble Wrap): لتغليف الشاشات، المرايا، التحف، والأكواب الزجاجية قبل وضعها داخل الكرتون.</li>
+        <li>شريط لاصق عريض وقوي (تيب): لإحكام إغلاق الكراتين ومنع انفتاحها أثناء المناولة.</li>
+      </ul>
+
+      <h2>مقارنة سريعة بين مواد التغليف ومتى تستخدم كلاً منها</h2>
+      <div class="cmp-grid">
+        <div class="cmp-box"><strong>الكراتين المقواة (دبل وول)</strong>الاستخدام المثالي هو تعبئة المطبخ، الأواني، الكتب، والأجهزة الصغيرة. لا تملأ الكرتون الثقيل حتى الحافة واترك مساحة لطبقة حماية علوية.</div>
+        <div class="cmp-box"><strong>رول الاسترتش الصناعي</strong>الاستخدام المثالي هو تغليف الأثاث الكبير، المراتب، الكنب، وحماية الخشب من الغبار والخدوش. لفّ عدة طبقات مشدودة حول الزوايا.</div>
+        <div class="cmp-box"><strong>رول الفقاعات (البابلز)</strong>الاستخدام المثالي هو حماية الزجاج، الشاشات، والتحف القابلة للكسر. اجعل جهة الفقاعات للداخل ملامسة للقطعة.</div>
+        <div class="cmp-box"><strong>الشريط اللاصق العريض</strong>الاستخدام المثالي هو إغلاق قواعد الكراتين وتثبيت طبقات التغليف بشريط عالي الالتصاق يتحمل حرارة الرياض.</div>
+      </div>
+
+      <h2>كيف تشتري من اماكن بيع الكراتين بالرياض بأقل وقت وتكلفة؟</h2>
+      <ol>
+        <li>حدّد عدد الغرف في منزلك أو مكتبك لتقدير عدد الكراتين المناسب (شقة من غرفتين وصالة تحتاج غالباً بين 20 إلى 35 كرتوناً).</li>
+        <li>اطلب <strong>رول استرتش للبيع</strong> بوزن وطول مناسب يغطي الأثاث الكبير والمراتب دون أن ينفد في منتصف العمل.</li>
+        <li>أضف رول فقاعات وشريط لاصق كافٍ في نفس الطلب لتوفير رسوم التوصيل وإنجاز التعبئة في يوم واحد.</li>
+        <li>تأكد من وضوح السعر الإجمالي بالريال السعودي (ر.س) شامل التوصيل إلى موقعك في الرياض.</li>
+      </ol>
+
+      <h2>خطوات عملية لتعبئة المطبخ والعفش باحترافية</h2>
+      <ul>
+        <li>ابدأ بالأغراض غير المستخدمة يومياً قبل موعد النقل بعدة أيام لتفادي التوتر في اللحظة الأخيرة.</li>
+        <li>اكتب على كل كرتون من الخارج اسم الغرفة ومحتواه باختصار، واكتب عبارة (قابل للكسر) على كراتين الزجاج.</li>
+        <li>ضع الأغراض الثقيلة في أسفل الكرتون والأغراض الخفيفة في الأعلى للحفاظ على التوازن.</li>
+        <li>احتفظ بكرتون خاص لاحتياجات اليوم الأول لسهولة الوصول إليه فور الوصول.</li>
+      </ul>
+
+      <h2>الخاتمة والتواصل</h2>
+      <p>توفير <strong>كراتين نقل عفش للبيع</strong> بمواصفات قوية مع <strong>كراتين لتعبئة المطبخ</strong> و<strong>رول استرتش للبيع</strong> وبقية <strong>مواد التغليف</strong> هو الاستثمار الأذكى لحماية أثاثك وأوانيك من أي تلف. تواصل مباشرة عبر الاتصال أو واتساب على الرقم <strong>0530395663</strong> وأرسل الكمية المطلوبة أو حجم شقتك لنجهز لك الطلب فوراً.</p>
+
+      <h2>الأسئلة الشائعة</h2>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-q">س: كم كرتوناً أحتاج لتعبئة شقة متوسطة بالرياض؟</div><div class="faq-a">ج: تحتاج الشقة المكونة من غرفتين أو ثلاث غرف عادةً بين 25 إلى 40 كرتوناً متنوع المقاسات، بالإضافة إلى رول استرتش، رول فقاعات، وشريط لاصق.</div></div>
+        <div class="faq-item"><div class="faq-q">س: هل تتوفر كراتين مخصصة وقوية لتعبئة المطبخ والأواني الثقيلة؟</div><div class="faq-a">ج: نعم، تتوفر كراتين مقواة مزدوجة الطبقة تتحمل وزن الأواني والقدور والأجهزة المنزلية الصغيرة بأمان.</div></div>
+        <div class="faq-item"><div class="faq-q">س: هل يوجد توصيل للكراتين ورول الاسترتش إلى المنازل في الرياض؟</div><div class="faq-a">ج: نعم، تتوفر خدمة توصيل مواد التغليف والكراتين ورول الاسترتش إلى مختلف أحياء الرياض بعد تأكيد الطلب عبر واتساب على الرقم 0530395663.</div></div>
+        <div class="faq-item"><div class="faq-q">س: كيف يتم تحديد سعر الكراتين ومواد التغليف؟</div><div class="faq-a">ج: تُحدَّد الأسعار بالريال السعودي (ر.س) حسب مقاس الكرتون، سمك الطبقة، وعدد القطع أو الرولات المطلوبة في الباقة.</div></div>
+      </div>
+    </article>
   </div>
 
   <script>
@@ -515,11 +562,11 @@
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmb2thd2piY2l0cXVyaGlkcXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODc2ODgsImV4cCI6MjExMzI2MzY4OH0.fA7ubyDjQ4QjRt5_HK-3tN6eAj-Mx2WOeVWXta4HeEY';
     const TG_FUNC_ENDPOINT = `${SUPABASE_URL}/functions/v1/notify-telegram`;
     const ORDER_SEQ_KEY = 'fadi_store_seq_v1';
-    const DELIVERY_FEE = 35;
+    const DELIVERY_FEE = 25;
 
     const PRODUCTS = {
       stretch: { name: 'رول تغليف', price: 58 },
-      kitchen: { name: '10 كراتين شبه جديدة 40×40×60', price: 70 },
+      kitchen: { name: '10 كراتين متينة ونظيفة 37×37×58', price: 65 },
       egg:     { name: '10 كراتين بيض فاضية نظيفة 38×83×58', price: 40 },
       bubble:  { name: 'لفة فقاعات 50×10 متر', price: 35 },
       tape:    { name: '5 لفات شريط لاصق', price: 25 }
@@ -601,10 +648,11 @@
       const grandTotal = itemsSubtotal + DELIVERY_FEE;
 
       document.getElementById('grandTotal').textContent = `${grandTotal} ريال`;
-      const summaryParts = [];
-      summaryParts.push(`المنتجات: ${itemsSubtotal} ريال`);
-      summaryParts.push(`توصيل نفس اليوم: ${DELIVERY_FEE} ريال`);
-      if (packingChecked) summaryParts.push('مطلوب خدمة تغليف وفك وتركيب المنزل');
+      const summaryParts = [
+        `المنتجات: ${itemsSubtotal} ريال`,
+        `توصيل نفس اليوم: ${DELIVERY_FEE} ريال`
+      ];
+      if (packingChecked) summaryParts.push('مطلوب خدمة فك أو تركيب أو تغليف الأثاث');
       if (parts.length) summaryParts.push(parts.join(' | '));
       document.getElementById('priceBreakdown').textContent = summaryParts.join(' • ');
 
@@ -714,7 +762,7 @@
       const phone = normalizePhone(document.getElementById('clientPhone').value.trim());
       const deliveryTime = document.getElementById('deliveryTime').value.trim();
 
-      if (itemsSubtotal === 0 && !packingChecked) return err('اختر منتجاً واحداً على الأقل أو فعّل طلب خدمة تغليف وفك وتركيب المنزل.');
+      if (itemsSubtotal === 0 && !packingChecked) return err('اختر منتجاً واحداً على الأقل أو فعّل طلب خدمة فك أو تركيب أو تغليف الأثاث.');
       if (!name) return err('اكتب الاسم.');
       if (!phone) { validatePhone(); return err('أدخل رقم جوال سعودي صحيح (05XXXXXXXX).'); }
       if (!deliveryTime) return err('اختر موعد التوصيل.');
@@ -724,7 +772,7 @@
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${selectedLatLng.lat.toFixed(6)},${selectedLatLng.lng.toFixed(6)}`;
       const cargoDesc = [
         parts.length ? parts.join(' | ') : 'بدون منتجات محددة',
-        packingChecked ? 'مطلوب: خدمة تغليف وفك وتركيب المنزل' : '',
+        packingChecked ? 'مطلوب: خدمة فك أو تركيب أو تغليف الأثاث (بويات / مطبخ / غرف نوم / مكاتب)' : '',
         `توصيل نفس اليوم: ${DELIVERY_FEE} ريال`,
         'الدفع عند الاستلام'
       ].filter(Boolean).join(' • ');
@@ -734,7 +782,7 @@
       const supaBody = {
         order_number: orderNo,
         kind: 'store',
-        vehicle_name: 'فدي للنقليات - تركيب وتغليف',
+        vehicle_name: 'فدي للنقليات - المتجر',
         client_name: name,
         client_phone: phone,
         distance_text: 'توصيل في نفس اليوم',
@@ -745,16 +793,16 @@
 
       const tgBody = {
         order_number: orderNo,
-        vehicle_name: 'فدي للنقليات - تركيب وتغليف',
+        vehicle_name: 'فدي للنقليات - المتجر',
         client_name: name,
         client_phone: phone,
         pickup_date: todayStr,
         arrival_time: deliveryTime,
         distance_text: 'توصيل في نفس اليوم',
         grand_total: `${grandTotal} ريال`,
-        driver_help_loading: packingChecked ? 'مطلوب خدمة تغليف وفك وتركيب المنزل' : 'توصيل فقط',
+        driver_help_loading: packingChecked ? 'مطلوب خدمة فك أو تركيب أو تغليف الأثاث' : 'توصيل فقط',
         cargo_desc: cargoDesc,
-        route_summary: 'تركيب وتغليف فدي - توصيل في نفس اليوم (35 ريال)',
+        route_summary: 'متجر فدي - توصيل في نفس اليوم (25 ريال)',
         pickup_map_url: mapUrl,
         dropoff_map_url: '',
         route_map_url: '',
