@@ -29,7 +29,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نجار فك وتركيب بالرياض | فني تركيب غرف نوم ومكاتب بدقة - فدي للنقليات</title>
+  <title>نجار فك وتركيب بالرياض | Carpenter & Furniture Assembly — فدي للنقليات</title>
   <meta name="description" content="نجار فك وتركيب متخصص بالرياض: فني تركيب غرف نوم أيكيا وهوم بوكس، تركيب مكاتب وشركات، وتغليف وقائي قبل الدهان والصيانة. تواصل 0530395663." />
   <link rel="canonical" href="https://fadi-transport.vercel.app/carpenter-assembly.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,16 +41,16 @@
     "@graph": [
       {
         "@type": "Service",
-        "name": "نجار فك وتركيب غرف نوم ومكاتب",
+        "name": "نجار فك وتركيب غرف نوم ومكاتب | Carpenter & Furniture Assembly",
         "provider": {
           "@type": "LocalBusiness",
-          "name": "فدي للنقليات",
+          "name": "فدي للنقليات | Fadi Transport",
           "telephone": "+966530395663",
           "priceRange": "SAR"
         },
         "areaServed": {
           "@type": "City",
-          "name": "الرياض"
+          "name": "الرياض | Riyadh"
         },
         "description": "خدمات نجار فك وتركيب غرف نوم مودرن وكلاسيك وأيكيا، وتركيب مكاتب الشركات وطاولات الاجتماعات وتغليف القطع قبل الصيانة والدهان بالرياض."
       },
@@ -87,9 +87,16 @@
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     html, body { max-width:100%; overflow-x:clip; }
     body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.75; padding-bottom:64px; }
+
+    .lang-en { display:none; }
+    html[lang="en"] .lang-ar { display:none; }
+    html[lang="en"] .lang-en { display:block; }
+    html[lang="en"] span.lang-en, html[lang="en"] a.lang-en { display:inline-flex; }
+
     .utility-bar { background:var(--navy-dark); color:#e2e8f0; font-size:13px; padding:6px 16px; }
     .utility-inner { max-width:1240px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    .lang-btn { background:var(--gold); color:var(--navy-dark); border:none; border-radius:6px; padding:3px 10px; font-family:'Cairo',sans-serif; font-weight:900; font-size:12px; cursor:pointer; }
+    .utility-right { display:flex; align-items:center; gap:12px; }
+    .lang-btn { background:var(--gold); color:var(--navy-dark); border:none; border-radius:6px; padding:3px 12px; font-family:'Cairo',sans-serif; font-weight:900; font-size:12px; cursor:pointer; }
     header { background:var(--white); border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:1000; box-shadow:0 4px 16px rgba(14,30,54,0.08); }
     .header-inner { max-width:1240px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
     .header-inner::-webkit-scrollbar { display:none; }
@@ -136,6 +143,7 @@
     .guide-content h2:first-child { margin-top:0; }
     .guide-content h3 { font-size:17.5px; font-weight:900; color:#1e3a8a; margin:16px 0 8px; }
     .guide-content p { font-size:15px; color:#1e293b; margin-bottom:12px; }
+    .guide-content p a, .guide-content li a { color:#1d4ed8; font-weight:800; text-decoration:underline; }
     .guide-content ul, .guide-content ol { margin:8px 0 16px 18px; padding-inline-start:18px; color:#1e293b; }
     .guide-content li { margin-bottom:7px; font-size:14.5px; }
 
@@ -160,6 +168,12 @@
 
     .prep-box { background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:16px; margin:12px 0 18px; }
     .prep-box li { color:#78350f; font-weight:700; }
+
+    .internal-links-box { background:#f1f5f9; border:1.5px solid #cbd5e1; border-radius:12px; padding:16px 18px; margin:20px 0; }
+    .internal-links-box strong { display:block; color:var(--navy); margin-bottom:8px; font-size:15px; }
+    .internal-links-list { display:flex; flex-wrap:wrap; gap:10px; }
+    .internal-links-list a { background:#fff; border:1px solid #cbd5e1; padding:6px 12px; border-radius:8px; text-decoration:none; color:var(--navy); font-weight:800; font-size:13.5px; }
+    .internal-links-list a:hover { border-color:var(--gold); color:#b48224; }
 
     .faq-list { display:grid; gap:10px; margin-top:12px; }
     .faq-item { background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:13px 15px; }
@@ -188,8 +202,12 @@
 <body>
   <div class="utility-bar">
     <div class="utility-inner">
-      <span>الرياض والمملكة العربية السعودية | خدمة نجارة وفك وتركيب احترافية</span>
-      <a href="tel:0530395663" onclick="trackAdsConversion('call')" style="color:#eab308;text-decoration:none;font-weight:900;">📞 0530395663</a>
+      <span class="lang-ar">الرياض والمملكة العربية السعودية | خدمة نجارة وفك وتركيب احترافية</span>
+      <span class="lang-en">Riyadh, Saudi Arabia | Professional Furniture Assembly &amp; Carpentry</span>
+      <div class="utility-right">
+        <a href="tel:0530395663" onclick="trackAdsConversion('call')" style="color:#eab308;text-decoration:none;font-weight:900;">📞 0530395663</a>
+        <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
+      </div>
     </div>
   </div>
 
@@ -198,28 +216,38 @@
       <a href="index.html" class="logo-wrap">
         <svg width="50" height="36" viewBox="0 0 80 56" fill="none"><path d="M8 34C22 16 44 10 72 12C54 18 42 26 32 38L8 34Z" fill="#d4a84f"/><path d="M18 42C32 28 50 22 74 22C58 29 46 37 38 47L18 42Z" fill="#0e1e36"/></svg>
         <div class="logo-titles">
-          <strong>فدي للنقليات</strong>
+          <strong class="lang-ar">فدي للنقليات</strong>
+          <strong class="lang-en">FADI TRANSPORT</strong>
           <span>FADI TRANSPORT</span>
         </div>
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="index.html">الرئيسية</a>
+        <a href="index.html" class="lang-ar">الرئيسية</a>
+        <a href="index.html" class="lang-en">Home</a>
         <div class="dropdown-wrap" id="routesDropdown">
-          <button type="button" class="dd-trigger" onclick="toggleRoutesDropdown()" aria-expanded="false">الوجهات والخدمات ▾</button>
+          <button type="button" class="dd-trigger" onclick="toggleRoutesDropdown()" aria-expanded="false" id="ddTriggerBtn">الوجهات والخدمات ▾</button>
           <div class="dropdown-panel" id="routesDropdownPanel"></div>
         </div>
-        <a href="international.html">الشحن الدولي</a>
-        <a href="used.html">الأثاث المستعمل</a>
-        <a href="store.html">المتجر</a>
-        <a href="Waselni.html">وصلني</a>
-        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="international.html" class="lang-ar">الشحن الدولي</a>
+        <a href="international.html" class="lang-en">International</a>
+        <a href="used.html" class="lang-ar">الأثاث المستعمل</a>
+        <a href="used.html" class="lang-en">Used Furniture</a>
+        <a href="store.html" class="lang-ar">المتجر</a>
+        <a href="store.html" class="lang-en">Store</a>
+        <a href="Waselni.html" class="lang-ar">وصلني</a>
+        <a href="Waselni.html" class="lang-en">Waselni</a>
+        <a href="privacy.html" class="lang-ar">سياسة الخصوصية</a>
+        <a href="privacy.html" class="lang-en">Privacy</a>
       </nav>
     </div>
     <div class="gold-ticker">
       <a href="#quick-carpenter-form">
-        <span>🪚 نجار فك وتركيب غرف نوم ومكاتب بالرياض</span>
-        <span>🛡️ فك وتغليف وحماية الغرف قبل الصيانة والدهان</span>
-        <span>📞 تواصل مباشر وواتساب: 0530395663</span>
+        <span class="lang-ar">🪚 نجار فك وتركيب غرف نوم ومكاتب بالرياض</span>
+        <span class="lang-ar">🛡️ فك وتغليف وحماية الغرف قبل الصيانة والدهان</span>
+        <span class="lang-ar">📞 تواصل مباشر وواتساب: 0530395663</span>
+        <span class="lang-en">🪚 Bedroom &amp; Office Furniture Assembly in Riyadh</span>
+        <span class="lang-en">🛡️ Protective Wrapping Before Painting &amp; Renovation</span>
+        <span class="lang-en">📞 Direct Call &amp; WhatsApp: 0530395663</span>
       </a>
     </div>
   </header>
@@ -227,59 +255,65 @@
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <span class="hero-badge">فني تركيب غرف نوم ومكاتب بالرياض</span>
-        <h1>نجار فك وتركيب: دليل اختيار فني تركيب غرف نوم ومكاتب بدقة واحترافية</h1>
-        <p>عند شراء غرفة نوم جديدة، أو الانتقال إلى مكتب عمل جديد، أو إعادة ترتيب مساحة داخل المنزل أو الشركة، يظهر الفارق الحقيقي بين التجميع العشوائي والعمل الهندسي المنظم. الاستعانة بخدمات <strong>نجار فك وتركيب</strong> متخصص توفر الوقت وتحمي الخشب والمفصلات والزجاج من الخدوش أو التلف الناتج عن الأدوات غير المناسبة.</p>
+        <span class="hero-badge lang-ar">فني تركيب غرف نوم ومكاتب بالرياض</span>
+        <span class="hero-badge lang-en">Professional Carpenter &amp; Installer in Riyadh</span>
+        <h1 class="lang-ar">نجار فك وتركيب: دليل اختيار فني تركيب غرف نوم ومكاتب بدقة واحترافية</h1>
+        <h1 class="lang-en">Carpenter &amp; Furniture Assembly in Riyadh: Bedrooms &amp; Offices</h1>
+        <p class="lang-ar">عند شراء غرفة نوم جديدة، أو الانتقال إلى مكتب عمل جديد، أو إعادة ترتيب مساحة داخل المنزل أو الشركة، يظهر الفارق الحقيقي بين التجميع العشوائي والعمل الهندسي المنظم. الاستعانة بخدمات <strong>نجار فك وتركيب</strong> متخصص توفر الوقت وتحمي الخشب والمفصلات والزجاج من الخدوش أو التلف الناتج عن الأدوات غير المناسبة.</p>
+        <p class="lang-en">Whether you purchased a new IKEA bedroom set, relocating an office, or rearranging rooms in Riyadh, hiring a specialized <strong>furniture assembly carpenter</strong> saves time and protects wood panels, hinges, sliding tracks, and glass surfaces from damage.</p>
         <div class="hero-actions">
-          <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn-gold">📞 اتصال مباشر: 0530395663</a>
-          <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%86%D8%AC%D8%A7%D8%B1%20%D9%81%D9%83%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%BA%D8%B1%D9%81%20%D9%86%D9%88%D9%85%20%D8%A3%D9%88%20%D9%85%D9%83%D8%A7%D8%AA%D8%A8." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="btn-wa">💬 اطلب تسعيرة واتساب</a>
+          <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn-gold">📞 <span class="lang-ar">اتصال مباشر: 0530395663</span><span class="lang-en">Call Now: 0530395663</span></a>
+          <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%86%D8%AC%D8%A7%D8%B1%20%D9%81%D9%83%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%BA%D8%B1%D9%81%20%D9%86%D9%88%D9%85%20%D8%A3%D9%88%20%D9%85%D9%83%D8%A7%D8%AA%D8%A8." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="btn-wa">💬 <span class="lang-ar">اطلب تسعيرة واتساب</span><span class="lang-en">WhatsApp Quote</span></a>
         </div>
       </div>
       <figure class="hero-visual">
         <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="نجار فك وتركيب غرف نوم ودواليب ومكاتب بدقة عالية في الرياض" loading="eager" />
-        <figcaption>معايرة دقيقة للمفصلات والأبواب السحاب وهياكل الغرف والمكاتب</figcaption>
+        <figcaption class="lang-ar">معايرة دقيقة للمفصلات والأبواب السحاب وهياكل الغرف والمكاتب</figcaption>
+        <figcaption class="lang-en">Precision alignment for hinges, sliding doors, bedrooms &amp; office desks</figcaption>
       </figure>
     </div>
   </section>
 
   <main class="section-wrap">
     <section class="card-box" id="quick-carpenter-form">
-      <h2 style="font-size:20px;font-weight:900;color:var(--navy);margin-bottom:4px;">اطلب فني فك وتركيب بالرياض الآن</h2>
-      <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">حدّد نوع الخدمة وعدد القطع ليتم التواصل معك فوراً بالتقدير المناسب بالريال السعودي (ر.س).</p>
+      <h2 style="font-size:20px;font-weight:900;color:var(--navy);margin-bottom:4px;" class="lang-ar">اطلب فني فك وتركيب بالرياض الآن</h2>
+      <h2 style="font-size:20px;font-weight:900;color:var(--navy);margin-bottom:4px;" class="lang-en">Book a Furniture Assembly Carpenter in Riyadh</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;" class="lang-ar">حدّد نوع الخدمة وعدد القطع ليتم التواصل معك فوراً بالتقدير المناسب بالريال السعودي (ر.س).</p>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;" class="lang-en">Select your service type and item count for an immediate estimate in Saudi Riyals (SAR).</p>
       <form id="carpenterForm" novalidate onsubmit="submitCarpenterOrder(event)">
         <div class="grid-3">
           <div>
-            <label for="serviceType">نوع الخدمة المطلوبة</label>
+            <label for="serviceType" id="lblServiceType">نوع الخدمة المطلوبة</label>
             <select id="serviceType" required>
-              <option value="فك وتركيب غرفة نوم">فك وتركيب غرفة نوم</option>
-              <option value="تركيب غرفة نوم جديدة / أيكيا">تركيب غرفة نوم جديدة / أيكيا</option>
-              <option value="فك وتركيب مكاتب وشركات">فك وتركيب مكاتب وشركات</option>
-              <option value="فك وتغليف للتحضير للدهان أو الصيانة">فك وتغليف للتحضير للدهان أو الصيانة</option>
-              <option value="فك فقط أو صيانة مفصلات وسكك">فك فقط أو صيانة مفصلات وسكك</option>
+              <option value="فك وتركيب غرفة نوم">فك وتركيب غرفة نوم / Bedroom Assembly</option>
+              <option value="تركيب غرفة نوم جديدة / أيكيا">تركيب غرفة جديدة أو أيكيا / New or IKEA Set</option>
+              <option value="فك وتركيب مكاتب وشركات">فك وتركيب مكاتب وشركات / Office Desks</option>
+              <option value="فك وتغليف للتحضير للدهان أو الصيانة">فك وتغليف للدهان والصيانة / Wrap for Painting</option>
+              <option value="فك فقط أو صيانة مفصلات وسكك">فك فقط أو صيانة مفصلات / Hinge &amp; Rail Repair</option>
             </select>
           </div>
           <div>
-            <label for="districtName">الحي في الرياض</label>
+            <label for="districtName" id="lblDistrict">الحي في الرياض</label>
             <input type="text" id="districtName" placeholder="مثال: الياسمين، النرجس، العريجاء..." required />
           </div>
           <div>
-            <label for="workDate">يوم التنفيذ المناسب</label>
+            <label for="workDate" id="lblDate">يوم التنفيذ المناسب</label>
             <input type="date" id="workDate" required />
           </div>
         </div>
         <div class="grid-2">
           <div>
-            <label for="clientName">الاسم</label>
+            <label for="clientName" id="lblName">الاسم</label>
             <input type="text" id="clientName" placeholder="اكتب اسمك" required />
           </div>
           <div>
-            <label for="clientPhone">رقم الجوال (سعودي)</label>
+            <label for="clientPhone" id="lblPhone">رقم الجوال (سعودي)</label>
             <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" oninput="validateSaudiPhone()" required />
             <div class="phone-status" id="phoneStatus"></div>
           </div>
         </div>
         <div style="margin-bottom:12px;">
-          <label for="itemsDetails">تفاصيل القطع (عدد الدواليب، الأبواب السحاب، المكاتب...)</label>
+          <label for="itemsDetails" id="lblDetails">تفاصيل القطع (عدد الدواليب، الأبواب السحاب، المكاتب...)</label>
           <textarea id="itemsDetails" rows="2" placeholder="مثال: غرفة نوم رئيسية دولاب 6 أبواب سحاب + سرير + تسريحة"></textarea>
         </div>
         <button type="submit" class="btn-submit" id="submitBtn">إرسال طلب فني الفك والتركيب</button>
@@ -287,7 +321,7 @@
       </form>
     </section>
 
-    <article class="guide-content">
+    <article class="guide-content lang-ar">
       <p>سواء كنت تبحث عن <strong>فني تركيب غرف نوم</strong> للمنازل أو <strong>فني تركيب مكاتب</strong> للشركات والمقرات الإدارية، فإن وضوح خطوات التنفيذ قبل بدء العمل هو الضمان الأول لنتيجة ثابتة تدوم طويلاً.</p>
 
       <h2>لماذا تحتاج غرف النوم والمكاتب إلى فني فك وتركيب متخصص؟</h2>
@@ -301,7 +335,7 @@
             <li>فك الدواليب الكبيرة سواء كانت بأبواب مفصلية أو أبواب سحاب (جرار) مع ترقيم القطع.</li>
             <li>تركيب الأسرة، التسريحات، الكومودينات، ووحدات التخزين مع وزن القواعد لتفادي الأصوات المزعجة.</li>
             <li>ضبط وزنية مفصلات الأبواب وسكك الأدراج لضمان الإغلاق السلس والمتساوي.</li>
-            <li>تجهيز الغرف للتحريك الداخلي بين غرف المنزل أو تجهيزها قبل أعمال الصيانة والدهان.</li>
+            <li>تجهيز الغرف للتحريك الداخلي أو الحماية قبل الصيانة والدهان عبر <a href="furniture-protection-wrap.html">خدمة تغليف الأثاث</a>.</li>
           </ul>
         </div>
         <div class="s-card">
@@ -343,19 +377,19 @@
         </div>
       </div>
 
-      <h2>كيف تتم عملية الفك والتركيب باحترافية؟ (خطوات التنفيذ)</h2>
+      <h2>كيف تتم عملية الفك والتركيب باحترافية؟</h2>
       <ol>
         <li><strong>المعاينة وفرز القطع:</strong> فحص حالة الخشب والمفصلات قبل الفك، وتصوير طريقة التجميع في القطع المعقدة.</li>
-        <li><strong>الترقيم وحفظ الإكسسوارات:</strong> وضع المسامير والمفصلات والزوايا الخاصة بكل دولاب أو مكتب في أكياس مستقلة ومكتوب عليها اسم القطعة.</li>
+        <li><strong>الترقيم وحفظ الإكسسوارات:</strong> وضع المسامير والمفصلات الخاصة بكل دولاب أو مكتب في أكياس مستقلة.</li>
         <li><strong>الفك الآمن بالأدوات المناسبة:</strong> استخدام مفكات كهربائية بمعايرة عزم مناسبة لحماية رؤوس البراغي وجسم الخشب.</li>
-        <li><strong>التغليف الوقائي عند الحاجة:</strong> تغليف الزوايا الحادة، المرايا، والأسطح الزجاجية لحمايتها أثناء التحريك أو التخزين أو التحضير للدهان.</li>
-        <li><strong>التركيب والوزن النهائي:</strong> تجميع الهيكل الأساسي، ثم ضبط استقامة الأبواب والأدراج بميزان الماء واختبار الثبات قبل التسليم.</li>
+        <li><strong>التغليف الوقائي عند الحاجة:</strong> حماية الزوايا والمرايا والزجاج بمواد متوفرة عبر <a href="store.html">متجر الكراتين والتغليف</a>.</li>
+        <li><strong>التركيب والوزن النهائي:</strong> تجميع الهيكل ثم ضبط استقامة الأبواب والأدراج بميزان الماء قبل التسليم.</li>
       </ol>
 
       <h2>أخطاء شائعة تقلل من عمر الغرف والمكاتب</h2>
       <div class="warn-box">
         <ul style="margin-bottom:0;">
-          <li><strong>سحب الدواليب أو المكاتب وهي مركبة بالكامل:</strong> يؤدي ذلك إلى فك الغراء الداخلي وانحراف الزوايا السفلية.</li>
+          <li><strong>سحب الدواليب أو المكاتب وهي مركبة بالكامل:</strong> يؤدي إلى فك الغراء الداخلي وانحراف الزوايا السفلية.</li>
           <li><strong>خلط مسامير القطع ببعضها أثناء الفك:</strong> استخدام برغي أطول من المطلوب قد يخترق الواجهة الخارجية للخشب.</li>
           <li><strong>إهمال معايرة الأبواب السحاب:</strong> ترك الباب مائلاً يتسبب في خروج العجلات من المجرى وتلف السكة السفلية.</li>
           <li><strong>شد البراغي بقوة مفرطة في ألواح MDF:</strong> يسبب تفتت الفتحة الداخلية وفقدان التماسك مستقبلاً.</li>
@@ -363,18 +397,29 @@
       </div>
 
       <h2>قائمة تجهيز سريعة قبل وصول الفني</h2>
-      <p>لتسريع الإنجاز والحصول على أدق تسعير بالريال السعودي (ر.س)، يُفضّل تجهيز البيانات التالية:</p>
       <div class="prep-box">
         <ul style="margin-bottom:0;">
           <li>تحديد نوع الخدمة: فك فقط، تركيب فقط، أم فك وإعادة تركيب.</li>
           <li>توضيح نوع القطع وعددها: مثلاً غرفة نوم رئيسية بدولاب 6 أبواب، أو 4 مكاتب موظفين وطاولة اجتماعات.</li>
-          <li>ذكر نوع الأثاث إن كان جاهزاً بكرتونه أو مستخدماً يحتاج إلى صيانة مفصلات أو سكك أدراج.</li>
+          <li>ذكر نوع الأثاث إن كان جاهزاً بكرتونه أو مستخدماً يحتاج صيانة مفصلات أو سكك أدراج.</li>
           <li>تحديد الحي أو الموقع داخل الرياض والموعد المناسب للتنفيذ.</li>
         </ul>
       </div>
 
+      <div class="internal-links-box">
+        <strong>روابط داخلية مرتبطة بخدمات فدي للنقليات:</strong>
+        <div class="internal-links-list">
+          <a href="furniture-protection-wrap.html">تغليف وحماية الأثاث</a>
+          <a href="store.html">متجر الكراتين والتغليف</a>
+          <a href="wanet-riyadh.html">ونيت توصيل بالرياض</a>
+          <a href="inside-riyadh.html">شحن داخل الرياض</a>
+          <a href="used.html">الأثاث المستعمل</a>
+          <a href="land-freight.html">الشحن البري</a>
+        </div>
+      </div>
+
       <h2>الخاتمة والتواصل</h2>
-      <p>اختيار <strong>نجار فك وتركيب</strong> يجمع بين الخبرة في المنازل والمكاتب يوفر عليك تكلفة الإصلاحات المتكررة ويحافظ على مظهر أثاثك وقيمته. إذا كنت بحاجة إلى <strong>فني تركيب غرف نوم</strong> أو <strong>فني تركيب مكاتب</strong> أو تجهيز الغرف مع التغليف والصيانة، تواصل مباشرة عبر الاتصال أو واتساب على الرقم <strong>0530395663</strong> وأرسل تفاصيل القطع أو صورها لتحصل على تقدير واضح وموعد تنفيذ سريع.</p>
+      <p>اختيار <strong>نجار فك وتركيب</strong> يجمع بين الخبرة في المنازل والمكاتب يوفر عليك تكلفة الإصلاحات المتكررة ويحافظ على مظهر أثاثك وقيمته. تواصل مباشرة عبر الاتصال أو واتساب على الرقم <strong>0530395663</strong> وأرسل تفاصيل القطع أو صورها لتحصل على تقدير واضح وموعد تنفيذ سريع بالريال السعودي (ر.س).</p>
 
       <h2>الأسئلة الشائعة</h2>
       <div class="faq-list">
@@ -395,14 +440,94 @@
         </div>
       </div>
     </article>
+
+    <article class="guide-content lang-en">
+      <p>Whether you need a <strong>bedroom furniture installer</strong> at home or an <strong>office desk assembly technician</strong> for a commercial workspace in Riyadh, following an organized disassembly and reassembly process guarantees lasting stability.</p>
+
+      <h2>Why Hire a Specialized Furniture Assembly Carpenter?</h2>
+      <p>Modern furniture relies on precision joints, concealed sliding tracks, and hydraulic hinges. Assembling or dismantling these pieces without proper torque-controlled tools often leads to misaligned doors, stuck drawers, or stripped MDF screw holes.</p>
+
+      <div class="service-cards">
+        <div class="s-card">
+          <h3>1. Bedroom Assembly Services</h3>
+          <p>Modern, classic, and flat-pack sets including IKEA and Home Box:</p>
+          <ul>
+            <li>Disassembly and assembly of hinged and sliding-door wardrobes with full labeling.</li>
+            <li>Bed frames, dressers, nightstands, and storage units leveled to prevent creaking.</li>
+            <li>Calibration of door hinges and drawer rails for smooth, even closing.</li>
+            <li>Protective wrapping before painting or home renovation via <a href="furniture-protection-wrap.html">our wrapping service</a>.</li>
+          </ul>
+        </div>
+        <div class="s-card">
+          <h3>2. Office &amp; Corporate Desk Assembly</h3>
+          <p>Fast, accurate setup tailored to corporate workspaces:</p>
+          <ul>
+            <li>Executive desks, employee workstations, and conference tables.</li>
+            <li>Office chairs, mobile pedestals, and filing cabinets.</li>
+            <li>Built-in cable management and wire routing organization.</li>
+            <li>Reconfiguration of workstations during office relocations or layout changes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Quick Preparation Checklist Before Arrival</h2>
+      <div class="prep-box">
+        <ul style="margin-bottom:0;">
+          <li>Specify whether you need disassembly only, assembly only, or both.</li>
+          <li>List item counts (e.g., 6-door sliding wardrobe, or 4 office desks + meeting table).</li>
+          <li>Mention if items are new in boxes or used and need hinge/rail adjustment.</li>
+          <li>Share your Riyadh district and preferred execution date.</li>
+        </ul>
+      </div>
+
+      <div class="internal-links-box">
+        <strong>Related Services at Fadi Transport:</strong>
+        <div class="internal-links-list">
+          <a href="furniture-protection-wrap.html">Furniture Protection Wrap</a>
+          <a href="store.html">Boxes &amp; Packing Store</a>
+          <a href="wanet-riyadh.html">Pickup Truck (Wanet) Riyadh</a>
+          <a href="inside-riyadh.html">Moving Inside Riyadh</a>
+          <a href="used.html">Used Furniture</a>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-q">Q: Do you assemble IKEA and flat-pack bedrooms?</div><div class="faq-a">Yes, we handle modern flat-pack systems using specialized tools to protect boards and hinges.</div></div>
+        <div class="faq-item"><div class="faq-q">Q: Can you wrap furniture inside the house during painting?</div><div class="faq-a">Yes, pieces can be dismantled and wrapped on-site or moved between rooms to avoid dust and scratches.</div></div>
+        <div class="faq-item"><div class="faq-q">Q: How is pricing calculated?</div><div class="faq-a">Pricing is provided in Saudi Riyals (SAR) based on item count, wardrobe/desk size, and scope of work.</div></div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Book Your Carpenter in Riyadh Today</strong>
+          <span>Direct Call or WhatsApp: 0530395663</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn-gold">📞 Call Now</a>
+          <a href="https://wa.me/966530395663?text=Hello%2C%20I%20need%20a%20furniture%20assembly%20carpenter%20in%20Riyadh." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="btn-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </article>
   </main>
 
   <footer>
-    <a href="index.html">الرئيسية</a> |
-    <a href="furniture-protection-wrap.html">تغليف لحماية الأثاث</a> |
-    <a href="store.html">المتجر</a> |
-    <a href="international.html">الشحن الدولي</a> |
-    <a href="privacy.html">سياسة الخصوصية</a>
+    <span class="lang-ar">
+      <a href="index.html">الرئيسية</a> |
+      <a href="furniture-protection-wrap.html">تغليف لحماية الأثاث</a> |
+      <a href="wanet-riyadh.html">ونيت الرياض</a> |
+      <a href="store.html">المتجر</a> |
+      <a href="international.html">الشحن الدولي</a> |
+      <a href="privacy.html">سياسة الخصوصية</a>
+    </span>
+    <span class="lang-en">
+      <a href="index.html">Home</a> |
+      <a href="furniture-protection-wrap.html">Furniture Wrap</a> |
+      <a href="wanet-riyadh.html">Wanet Riyadh</a> |
+      <a href="store.html">Store</a> |
+      <a href="international.html">International</a> |
+      <a href="privacy.html">Privacy Policy</a>
+    </span>
   </footer>
 
   <script>
@@ -412,40 +537,66 @@
     const ORDER_SEQ_KEY = 'fadi_order_seq_v1';
 
     const ROUTES_CATALOG = [
-      { groupAr: 'خدمات فنية ونقل متخصص', items: [
-        { href: 'carpenter-assembly.html', ar: 'نجار فك وتركيب' },
-        { href: 'furniture-protection-wrap.html', ar: 'تغليف لحماية الأثاث' },
-        { href: 'curtain-trailer-riyadh.html', ar: 'تريلا ستارة بالرياض' },
-        { href: 'flatbed-trailer-riyadh.html', ar: 'تريلا سطحة بالرياض' },
-        { href: 'refrigerated-transport-riyadh.html', ar: 'نقل مبرد بالرياض' },
-        { href: 'wanet-riyadh.html?lang=ar', ar: 'ونيت بالرياض' }
+      { groupAr: 'خدمات فنية ونقل متخصص', groupEn: 'Specialized Services', items: [
+        { href: 'carpenter-assembly.html', ar: 'نجار فك وتركيب', en: 'Carpenter & Assembly' },
+        { href: 'furniture-protection-wrap.html', ar: 'تغليف لحماية الأثاث', en: 'Furniture Protection Wrap' },
+        { href: 'curtain-trailer-riyadh.html', ar: 'تريلا ستارة بالرياض', en: 'Curtain Trailer Riyadh' },
+        { href: 'flatbed-trailer-riyadh.html', ar: 'تريلا سطحة بالرياض', en: 'Flatbed Trailer Riyadh' },
+        { href: 'refrigerated-transport-riyadh.html', ar: 'نقل مبرد بالرياض', en: 'Refrigerated Transport' },
+        { href: 'wanet-riyadh.html', ar: 'ونيت بالرياض', en: 'Wanet Pickup Riyadh' }
       ]},
-      { groupAr: 'مسارات المدن السعودية', items: [
-        { href: 'inside-riyadh.html?lang=ar', ar: 'شحن داخل الرياض' },
-        { href: 'shipping-riyadh-to-qassim.html', ar: 'شحن من الرياض للقصيم' },
-        { href: 'shipping-riyadh-to-dammam.html', ar: 'شحن من الرياض للدمام' },
-        { href: 'shipping-riyadh-to-jeddah.html', ar: 'شحن من الرياض لجده' }
+      { groupAr: 'مسارات المدن السعودية', groupEn: 'Saudi City Routes', items: [
+        { href: 'inside-riyadh.html', ar: 'شحن داخل الرياض', en: 'Inside Riyadh' },
+        { href: 'shipping-riyadh-to-qassim.html', ar: 'شحن من الرياض للقصيم', en: 'Riyadh to Qassim' },
+        { href: 'shipping-riyadh-to-dammam.html', ar: 'شحن من الرياض للدمام', en: 'Riyadh to Dammam' },
+        { href: 'shipping-riyadh-to-jeddah.html', ar: 'شحن من الرياض لجده', en: 'Riyadh to Jeddah' }
       ]},
-      { groupAr: 'الشحن الدولي', items: [
-        { href: 'shipping-to-lebanon-furniture-cars-appliances.html', ar: 'شحن للبنان' },
-        { href: 'shipping-jordan.html?lang=ar', ar: 'شحن للاردن' },
-        { href: 'shipping-qatar.html?lang=ar', ar: 'شحن لقطر' },
-        { href: 'shipping-egypt.html?lang=ar', ar: 'شحن لمصر' }
+      { groupAr: 'الشحن الدولي', groupEn: 'International Shipping', items: [
+        { href: 'shipping-to-lebanon-furniture-cars-appliances.html', ar: 'شحن للبنان', en: 'Shipping to Lebanon' },
+        { href: 'shipping-jordan.html', ar: 'شحن للاردن', en: 'Shipping to Jordan' },
+        { href: 'shipping-oman.html', ar: 'شحن لعُمان', en: 'Shipping to Oman' },
+        { href: 'shipping-qatar.html', ar: 'شحن لقطر', en: 'Shipping to Qatar' },
+        { href: 'shipping-egypt.html', ar: 'شحن لمصر', en: 'Shipping to Egypt' }
       ]}
     ];
+
+    function applyLang(lang) {
+      const isEn = lang === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'ar';
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      document.getElementById('langToggle').textContent = isEn ? 'عربي' : 'EN';
+      document.getElementById('ddTriggerBtn').textContent = isEn ? 'Routes & Services ▾' : 'الوجهات والخدمات ▾';
+      document.getElementById('lblServiceType').textContent = isEn ? 'Service Type' : 'نوع الخدمة المطلوبة';
+      document.getElementById('lblDistrict').textContent = isEn ? 'District in Riyadh' : 'الحي في الرياض';
+      document.getElementById('districtName').placeholder = isEn ? 'e.g., Al Yasmin, Al Narjis...' : 'مثال: الياسمين، النرجس، العريجاء...';
+      document.getElementById('lblDate').textContent = isEn ? 'Preferred Date' : 'يوم التنفيذ المناسب';
+      document.getElementById('lblName').textContent = isEn ? 'Full Name' : 'الاسم';
+      document.getElementById('clientName').placeholder = isEn ? 'Your name' : 'اكتب اسمك';
+      document.getElementById('lblPhone').textContent = isEn ? 'Saudi Mobile Number' : 'رقم الجوال (سعودي)';
+      document.getElementById('lblDetails').textContent = isEn ? 'Item Details (wardrobes, sliding doors, desks...)' : 'تفاصيل القطع (عدد الدواليب، الأبواب السحاب، المكاتب...)';
+      document.getElementById('itemsDetails').placeholder = isEn ? 'e.g., Master bedroom with 6-door sliding wardrobe' : 'مثال: غرفة نوم رئيسية دولاب 6 أبواب سحاب + سرير + تسريحة';
+      document.getElementById('submitBtn').textContent = isEn ? 'Submit Assembly Request' : 'إرسال طلب فني الفك والتركيب';
+      try { localStorage.setItem('fadi_lang', lang); } catch(e) {}
+      renderRoutesMenu();
+    }
+
+    function toggleLang() {
+      applyLang(document.documentElement.lang === 'en' ? 'ar' : 'en');
+    }
 
     function renderRoutesMenu() {
       const panel = document.getElementById('routesDropdownPanel');
       if (!panel) return;
+      const isEn = document.documentElement.lang === 'en';
       panel.innerHTML = `
         <div class="dd-head">
-          <span>الوجهات والخدمات</span>
+          <span>${isEn ? 'Routes & Services' : 'الوجهات والخدمات'}</span>
           <button type="button" class="dd-close" onclick="closeRoutesDropdown()">✕</button>
         </div>
         <div class="dd-grid">${ROUTES_CATALOG.map(g => `
           <div class="dd-group">
-            <strong>${g.groupAr}</strong>
-            ${g.items.map(it => `<a href="${it.href}">${it.ar}</a>`).join('')}
+            <strong>${isEn ? g.groupEn : g.groupAr}</strong>
+            ${g.items.map(it => `<a href="${it.href}">${isEn ? it.en : it.ar}</a>`).join('')}
           </div>
         `).join('')}</div>`;
     }
@@ -489,10 +640,11 @@
     function validateSaudiPhone() {
       const v = document.getElementById('clientPhone').value.trim();
       const s = document.getElementById('phoneStatus');
+      const isEn = document.documentElement.lang === 'en';
       if (!v) { s.textContent = ''; return false; }
       const n = normalizeSaudiPhone(v);
       s.className = 'phone-status ' + (n ? 'valid' : 'invalid');
-      s.textContent = n ? ('✓ ' + n) : '✗ رقم غير صحيح';
+      s.textContent = n ? ('✓ ' + n) : (isEn ? '✗ Invalid Saudi number' : '✗ رقم غير صحيح');
       return !!n;
     }
 
@@ -507,6 +659,7 @@
       e.preventDefault();
       const st = document.getElementById('statusMsg');
       const btn = document.getElementById('submitBtn');
+      const isEn = document.documentElement.lang === 'en';
       const serviceType = document.getElementById('serviceType').value;
       const district = document.getElementById('districtName').value.trim();
       const workDate = document.getElementById('workDate').value.trim();
@@ -514,12 +667,12 @@
       const phone = normalizeSaudiPhone(document.getElementById('clientPhone').value.trim());
       const details = document.getElementById('itemsDetails').value.trim();
 
-      if (!district) { st.className = 'status-msg err'; st.textContent = 'اكتب الحي في الرياض.'; return; }
-      if (!name) { st.className = 'status-msg err'; st.textContent = 'اكتب الاسم.'; return; }
-      if (!phone) { validateSaudiPhone(); st.className = 'status-msg err'; st.textContent = 'أدخل رقم جوال سعودي صحيح (05XXXXXXXX).'; return; }
+      if (!district) { st.className = 'status-msg err'; st.textContent = isEn ? 'Please enter your Riyadh district.' : 'اكتب الحي في الرياض.'; return; }
+      if (!name) { st.className = 'status-msg err'; st.textContent = isEn ? 'Please enter your name.' : 'اكتب الاسم.'; return; }
+      if (!phone) { validateSaudiPhone(); st.className = 'status-msg err'; st.textContent = isEn ? 'Enter a valid Saudi mobile number (05XXXXXXXX).' : 'أدخل رقم جوال سعودي صحيح (05XXXXXXXX).'; return; }
 
       const orderNo = Number(getNextOrderNumber());
-      btn.disabled = true; btn.textContent = 'جاري إرسال الطلب...';
+      btn.disabled = true; btn.textContent = isEn ? 'Sending request...' : 'جاري إرسال الطلب...';
 
       const summary = `نجار فك وتركيب | الخدمة: ${serviceType} | الحي: ${district} | اليوم: ${workDate}`;
       const supaBody = {
@@ -561,17 +714,25 @@
         ]);
         trackAdsConversion('order', 0, String(orderNo));
         st.className = 'status-msg ok';
-        st.textContent = `تم استلام طلبك بنجاح — رقم الطلب #${orderNo}. سيتواصل معك الفني فوراً عبر الرقم 0530395663.`;
+        st.textContent = isEn
+          ? `Request received — Order #${orderNo}. We will contact you shortly on 0530395663.`
+          : `تم استلام طلبك بنجاح — رقم الطلب #${orderNo}. سيتواصل معك الفني فوراً عبر الرقم 0530395663.`;
       } catch (err) {
         st.className = 'status-msg err';
-        st.textContent = 'حدث خطأ أثناء الإرسال، يمكنك الاتصال أو المراسلة مباشرة على 0530395663.';
+        st.textContent = isEn
+          ? 'Error sending request. Please call or WhatsApp 0530395663 directly.'
+          : 'حدث خطأ أثناء الإرسال، يمكنك الاتصال أو المراسلة مباشرة على 0530395663.';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'إرسال طلب فني الفك والتركيب';
+        btn.textContent = isEn ? 'Submit Assembly Request' : 'إرسال طلب فني الفك والتركيب';
       }
     }
 
-    renderRoutesMenu();
+    (function initLang() {
+      let saved = 'ar';
+      try { saved = localStorage.getItem('fadi_lang') || 'ar'; } catch(e) {}
+      applyLang(saved);
+    })();
   </script>
 </body>
 </html>
