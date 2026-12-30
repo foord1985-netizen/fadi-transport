@@ -10,7 +10,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر فدي للنقليات | مستلزمات التغليف والكراتين</title>
+  <title>تركيب وتغليف فدي للنقليات | نجار فك وتركيب ومستلزمات التغليف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -84,6 +84,84 @@
     }
     .sec-title { font-size: 21px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
     .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+
+    .services-banner {
+      background: linear-gradient(135deg, #0e1e36 0%, #172e52 100%);
+      color: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .services-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .services-banner h3 {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+    .service-badge {
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid var(--gold);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .services-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .services-list li {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 168, 79, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .services-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-cta-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gold-bright);
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .btn-cta-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
 
     .quick-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
     .quick-btn {
@@ -233,8 +311,8 @@
       <a href="index.html" class="logo-wrap">
         <svg width="46" height="32" viewBox="0 0 80 56" fill="none"><path d="M8 34C22 16 44 10 72 12C54 18 42 26 32 38L8 34Z" fill="#d4a84f"/><path d="M18 42C32 28 50 22 74 22C58 29 46 37 38 47L18 42Z" fill="#0e1e36"/></svg>
         <div class="logo-titles">
-          <strong>متجر فدي للنقليات</strong>
-          <span>PACKING STORE</span>
+          <strong>فدي للنقليات</strong>
+          <span>PACKING &amp; ASSEMBLY</span>
         </div>
       </a>
       <nav class="nav-links">
@@ -242,7 +320,7 @@
         <a href="Waselni.html">وصلني</a>
         <a href="international.html">الشحن الدولي</a>
         <a href="used.html">الأثاث المستعمل</a>
-        <a href="store.html" class="active">المتجر</a>
+        <a href="store.html" class="active">تركيب وتغليف</a>
         <a href="manchar.html">حلول المنزل</a>
       </nav>
     </div>
@@ -250,13 +328,32 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <h1>متجر مستلزمات التغليف والكراتين</h1>
-      <p>رولات تغليف، كراتين قوية للمطبخ والأغراض، فقاعات حماية للزجاج، وشريط لاصق — توصيل في نفس اليوم داخل الرياض بـ 35 ريال.</p>
+      <h1>تركيب وتغليف — نجار فك وتركيب (وليس تفصيل)</h1>
+      <p>فك وتركيب غرف النوم والمطابخ والمكيفات ومكاتب الشركات وإيكيا وأبيات، مع مستلزمات التغليف والكراتين — توصيل في نفس اليوم داخل الرياض بـ 35 ريال.</p>
     </div>
   </section>
 
   <div class="wrap">
     <div class="card">
+      <div class="services-banner">
+        <div class="services-banner-top">
+          <h3>🔧 خدمة فك وتركيب غرف النوم والمطابخ والمكيفات</h3>
+          <span class="service-badge">نجار فك وتركيب وليس تفصيل</span>
+        </div>
+        <ul class="services-list">
+          <li>نقل غرفة النوم من غرفة إلى غرفة ثانية بدقة وحفاظ على المفصلات.</li>
+          <li>فك وتركيب الغرفة إذا كانت تحتاج صيانة وبويات وإعادة تركيبها بعد الانتهاء.</li>
+          <li>فك الأثاث وتغليفه بالكامل استعداداً للنقل أو التخزين.</li>
+          <li>فك وتركيب المطابخ والمكيفات بأيدي فنية متخصصة.</li>
+          <li>تفكيك وتركيب المكاتب للشركات والمؤسسات.</li>
+          <li>تركيب أثاث إيكيا وأبيات الجاهز باحترافية.</li>
+        </ul>
+        <div class="services-cta-row">
+          <a href="tel:0530395663" class="btn-cta-gold">📞 تواصل معنا الآن — 0530395663</a>
+          <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%81%D9%83%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20(%D8%BA%D8%B1%D9%81%20نوم%20%2F%20مطابخ%20%2F%20مكيفات%20%2F%20مكاتب%20%2F%20إيكيا%20%2F%20أبيات)." target="_blank" rel="noopener" class="btn-cta-wa">💬 واتساب مباشر للتركيب</a>
+        </div>
+      </div>
+
       <h2 class="sec-title">المنتجات والأسعار</h2>
       <p class="sec-sub">اختر الكمية المطلوبة من العداد أسفل كل منتج.</p>
 
@@ -358,14 +455,14 @@
       </div>
 
       <div class="packing-box">
-        <h3>خدمة تغليف المنزل</h3>
-        <p>لو بتخزن الأثاث في منزلك أو محتاج خدمة تغليف وتعبئة أغراض المطبخ وتغليف TV والأجهزة والأثاث وتفكيكه بطريقة احترافية للنقل أو التخزين تواصل معانا بأفضل الأسعار.</p>
+        <h3>خدمة تغليف وفك وتركيب المنزل</h3>
+        <p>لو بتخزن الأثاث في منزلك أو محتاج خدمة تغليف وتعبئة أغراض المطبخ وتغليف TV والأجهزة والأثاث وتفكيكه وتركيب الغرف والمطابخ والمكيفات بطريقة احترافية تواصل معانا بأفضل الأسعار.</p>
         <div class="packing-actions">
           <label class="packing-check">
             <input type="checkbox" id="homePackingRequest" onchange="updateTotal()" />
-            <span>أرغب في طلب خدمة تغليف المنزل (يتم التسعير والتواصل فوراً)</span>
+            <span>أرغب في طلب خدمة تغليف وفك وتركيب المنزل (يتم التسعير والتواصل فوراً)</span>
           </label>
-          <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D9%81%D9%83%D9%8A%D9%83." target="_blank" rel="noopener" class="packing-wa">💬 تواصل لخدمة التغليف</a>
+          <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D9%81%D9%83%D9%8A%D9%83%20%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%A8." target="_blank" rel="noopener" class="packing-wa">💬 تواصل لخدمة التغليف والتركيب</a>
         </div>
       </div>
 
@@ -507,7 +604,7 @@
       const summaryParts = [];
       summaryParts.push(`المنتجات: ${itemsSubtotal} ريال`);
       summaryParts.push(`توصيل نفس اليوم: ${DELIVERY_FEE} ريال`);
-      if (packingChecked) summaryParts.push('مطلوب خدمة تغليف المنزل');
+      if (packingChecked) summaryParts.push('مطلوب خدمة تغليف وفك وتركيب المنزل');
       if (parts.length) summaryParts.push(parts.join(' | '));
       document.getElementById('priceBreakdown').textContent = summaryParts.join(' • ');
 
@@ -617,7 +714,7 @@
       const phone = normalizePhone(document.getElementById('clientPhone').value.trim());
       const deliveryTime = document.getElementById('deliveryTime').value.trim();
 
-      if (itemsSubtotal === 0 && !packingChecked) return err('اختر منتجاً واحداً على الأقل أو فعّل طلب خدمة تغليف المنزل.');
+      if (itemsSubtotal === 0 && !packingChecked) return err('اختر منتجاً واحداً على الأقل أو فعّل طلب خدمة تغليف وفك وتركيب المنزل.');
       if (!name) return err('اكتب الاسم.');
       if (!phone) { validatePhone(); return err('أدخل رقم جوال سعودي صحيح (05XXXXXXXX).'); }
       if (!deliveryTime) return err('اختر موعد التوصيل.');
@@ -627,7 +724,7 @@
       const mapUrl = `https://www.google.com/maps/search/?api=1&query=${selectedLatLng.lat.toFixed(6)},${selectedLatLng.lng.toFixed(6)}`;
       const cargoDesc = [
         parts.length ? parts.join(' | ') : 'بدون منتجات محددة',
-        packingChecked ? 'مطلوب: خدمة تغليف المنزل' : '',
+        packingChecked ? 'مطلوب: خدمة تغليف وفك وتركيب المنزل' : '',
         `توصيل نفس اليوم: ${DELIVERY_FEE} ريال`,
         'الدفع عند الاستلام'
       ].filter(Boolean).join(' • ');
@@ -637,7 +734,7 @@
       const supaBody = {
         order_number: orderNo,
         kind: 'store',
-        vehicle_name: 'متجر فدي للتغليف',
+        vehicle_name: 'فدي للنقليات - تركيب وتغليف',
         client_name: name,
         client_phone: phone,
         distance_text: 'توصيل في نفس اليوم',
@@ -648,16 +745,16 @@
 
       const tgBody = {
         order_number: orderNo,
-        vehicle_name: 'متجر فدي للتغليف',
+        vehicle_name: 'فدي للنقليات - تركيب وتغليف',
         client_name: name,
         client_phone: phone,
         pickup_date: todayStr,
         arrival_time: deliveryTime,
         distance_text: 'توصيل في نفس اليوم',
         grand_total: `${grandTotal} ريال`,
-        driver_help_loading: packingChecked ? 'مطلوب خدمة تغليف المنزل' : 'توصيل فقط',
+        driver_help_loading: packingChecked ? 'مطلوب خدمة تغليف وفك وتركيب المنزل' : 'توصيل فقط',
         cargo_desc: cargoDesc,
-        route_summary: 'متجر فدي - توصيل في نفس اليوم (35 ريال)',
+        route_summary: 'تركيب وتغليف فدي - توصيل في نفس اليوم (35 ريال)',
         pickup_map_url: mapUrl,
         dropoff_map_url: '',
         route_map_url: '',
