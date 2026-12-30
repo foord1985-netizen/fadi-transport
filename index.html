@@ -16,7 +16,6 @@
         const labelMap = {
           call: 'AW-17608324927/CALL_CONVERSION_LABEL',
           whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL',
-          bot: 'AW-17608324927/BOT_CONVERSION_LABEL',
           order: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB'
         };
         gtag('event', 'conversion', {
@@ -30,17 +29,58 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فدي للنقليات | FADI TRANSPORT — شحن دولي وداخلي ولوجستيات</title>
-  <meta name="description" content="فدي للنقليات: شحن دولي وداخلي، ونيت بالرياض، دينا، شحن بالقطعة، وتوصيل ركاب مع ربط مباشر للاتصال والواتساب والبوت." />
+  <title>فدي للنقليات | دليل النقل الداخلي والشحن الدولي من السعودية</title>
+  <meta name="description" content="فدي للنقليات: نقل داخلي وونيت بالرياض، تريلا ستارة وسطحة، نقل مبرد، نجار فك وتركيب، تغليف لحماية الأثاث، وشحن دولي من السعودية. تواصل 0530395663." />
+  <link rel="canonical" href="https://fadi-transport.vercel.app/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MovingCompany",
+        "name": "فدي للنقليات",
+        "url": "https://fadi-transport.vercel.app/",
+        "telephone": "+966530395663",
+        "areaServed": "SA",
+        "priceRange": "SAR"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "كيف أبدأ طلب نقل مع فدي للنقليات؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "أرسل نوع الشحنة، نقطة الاستلام والوصول، والوزن أو العدد التقريبي عبر واتساب أو اتصال على الرقم 0530395663 لتحديد المسار الأنسب." }
+          },
+          {
+            "@type": "Question",
+            "name": "هل يمكن الاعتماد على تقدير سعر فوري بدون تفاصيل؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "يمكن إعطاء تصور مبدئي فقط، بينما يعتمد العرض الأدق على الأبعاد، المسار، واشتراطات المنافذ في حال الشحن الدولي." }
+          },
+          {
+            "@type": "Question",
+            "name": "ما الفرق بين الشحن الشخصي والتجاري في المسارات الدولية؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "يختلفان في طبيعة المستندات المطلوبة وإجراءات الفحص والتخليص حسب أنظمة بلد الوصول." }
+          },
+          {
+            "@type": "Question",
+            "name": "كيف أختار بين النقل الداخلي والونيت والشحن الدولي؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "يحدّد ذلك نطاق المسافة (داخل المدينة أو المملكة أم عبر الحدود) وحجم الحمولة وسرعة التسليم المطلوبة." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --white:#fff; --bg:#f1f5f9; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --danger:#dc2626; --ok:#15803d; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding-bottom:92px; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.75; padding-bottom:72px; }
     .utility-bar { background:var(--navy-dark); color:#e2e8f0; font-size:13px; padding:6px 16px; }
     .utility-inner { max-width:1240px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
     .route-lang-select { background:#0e1e36; color:#f8fafc; border:1px solid var(--gold); border-radius:6px; padding:3px 8px; font-family:'Cairo',sans-serif; font-size:12px; font-weight:700; }
@@ -54,9 +94,9 @@
     .nav-links a, .dd-trigger { color:var(--navy); text-decoration:none; font-size:14px; font-weight:800; background:none; border:none; font-family:'Cairo',sans-serif; cursor:pointer; padding:6px 4px; }
     .nav-links a:hover, .nav-links a.active, .dd-trigger:hover { color:#b48224; }
     .dropdown-wrap { position:relative; }
-    .dropdown-panel { display:none; position:absolute; top:100%; inset-inline-end:0; width:min(820px, 94vw); background:#fff; border:2px solid var(--navy); border-top:4px solid var(--gold); border-radius:12px; box-shadow:0 20px 45px rgba(14,30,54,0.22); padding:16px; z-index:1200; max-height:74vh; overflow-y:auto; }
+    .dropdown-panel { display:none; position:absolute; top:100%; inset-inline-end:0; width:min(840px, 94vw); background:#fff; border:2px solid var(--navy); border-top:4px solid var(--gold); border-radius:12px; box-shadow:0 20px 45px rgba(14,30,54,0.22); padding:16px; z-index:1200; max-height:74vh; overflow-y:auto; }
     .dropdown-wrap.open .dropdown-panel { display:block; }
-    .dd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:14px; }
+    .dd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
     .dd-group strong { display:block; color:var(--navy); font-size:13px; border-bottom:2px solid var(--gold); padding-bottom:4px; margin-bottom:6px; }
     .dd-group a { display:block; font-size:12.5px; font-weight:700; color:#1e293b; padding:4px 6px; border-radius:6px; text-decoration:none; }
     .dd-group a:hover { color:#fff; background:var(--navy); }
@@ -66,18 +106,16 @@
     .hero { background:linear-gradient(90deg,rgba(10,22,42,0.94) 0%,rgba(10,22,42,0.78) 55%,rgba(10,22,42,0.35) 100%),url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color:#fff; padding:46px 16px 54px; }
     .hero-inner { max-width:1200px; margin:0 auto; }
     .hero h1 { font-size:clamp(28px,5vw,42px); font-weight:900; margin-bottom:8px; }
-    .hero p { color:#cbd5e1; font-size:15px; margin-bottom:20px; max-width:680px; }
+    .hero p { color:#cbd5e1; font-size:15px; margin-bottom:20px; max-width:720px; }
     .btn-gold { background:linear-gradient(135deg,#e5c16c,#b98b2e); color:var(--navy-dark); padding:11px 24px; border-radius:8px; text-decoration:none; font-weight:900; font-size:15px; display:inline-block; }
     .section-wrap { max-width:1160px; margin:28px auto; padding:0 16px; }
     .card-box { background:#fff; border-radius:16px; padding:24px; box-shadow:0 12px 30px rgba(14,30,54,0.08); border-top:4px solid var(--navy); }
     .sec-title { font-size:22px; font-weight:900; color:var(--navy); margin-bottom:4px; }
     .sec-sub { color:var(--muted); font-size:14px; margin-bottom:14px; }
-    .quick-actions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:16px; }
+    .quick-actions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:16px; }
     .quick-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 14px; border-radius:12px; text-decoration:none; font-family:'Cairo',sans-serif; font-size:15px; font-weight:900; border:2px solid transparent; cursor:pointer; }
     .quick-btn.call { background:var(--navy); color:var(--gold-bright); border-color:var(--gold); }
     .quick-btn.wa { background:#15803d; color:#fff; border-color:#166534; }
-    .quick-btn.bot { background:#0f172a; color:#e2e8f0; border-color:#334155; }
-    .quick-btn.calc { background:#fffbeb; color:var(--navy-dark); border-color:var(--gold); }
     .notice-box { background:#fffbeb; border:1.5px solid #fcd34d; color:#92400e; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:800; margin-bottom:18px; }
     .driver-dist-banner { background:#eff6ff; border:1.5px solid #93c5fd; color:#1e3a8a; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:900; margin-bottom:14px; text-align:center; }
     .vehicle-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:18px; }
@@ -134,7 +172,6 @@
     .status-msg.err { display:block; background:#fee2e2; color:#991b1b; }
     .retry-btn { margin-top:10px; background:#991b1b; color:#fff; border:none; border-radius:8px; padding:8px 16px; font-family:'Cairo',sans-serif; font-weight:900; cursor:pointer; }
 
-    /* مسطيلات ملونة وظاهرة لدليل الصفحات */
     .routes-directory { margin-top:26px; padding:18px; border-radius:14px; background:#f8fafc; border:1.5px solid #cbd5e1; }
     .routes-dir-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
     .routes-filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
@@ -151,15 +188,21 @@
     .tile-ksa { background:linear-gradient(135deg,#1e3a8a,#0ea5e9); color:#fff; }
     .tile-spec { background:linear-gradient(135deg,#581c87,#a855f7); color:#fff; }
 
-    .bot-drawer { display:none; position:fixed; bottom:20px; inset-inline-start:20px; width:min(360px,92vw); background:#fff; border:2px solid var(--navy); border-radius:14px; box-shadow:0 20px 45px rgba(14,30,54,0.28); z-index:1500; overflow:hidden; }
-    .bot-drawer.open { display:block; }
-    .bot-head { background:var(--navy); color:var(--gold-bright); padding:12px 14px; display:flex; justify-content:space-between; align-items:center; font-weight:900; }
-    .bot-body { padding:12px; max-height:240px; overflow-y:auto; font-size:13px; display:flex; flex-direction:column; gap:8px; }
-    .bot-msg { padding:8px 10px; border-radius:10px; background:#f1f5f9; }
-    .bot-msg.user { background:#fef3c7; align-self:flex-start; }
-    .bot-form { display:flex; border-top:1px solid #e2e8f0; }
-    .bot-form input { border:none; border-radius:0; flex:1; }
-    .bot-form button { background:var(--navy); color:var(--gold-bright); border:none; padding:0 14px; font-weight:900; cursor:pointer; }
+    .guide-article { margin-top:28px; background:#fff; border-radius:16px; padding:28px; box-shadow:0 12px 30px rgba(14,30,54,0.08); border-top:4px solid var(--gold); }
+    .guide-article h2 { font-size:24px; font-weight:900; color:var(--navy); margin-bottom:12px; }
+    .guide-article h3 { font-size:18px; font-weight:900; color:var(--navy); margin:20px 0 8px; padding-inline-start:10px; border-inline-start:4px solid var(--gold); }
+    .guide-article h4 { font-size:15.5px; font-weight:800; color:#1e3a8a; margin:14px 0 6px; }
+    .guide-article p { margin-bottom:10px; color:#1e293b; font-size:15px; }
+    .guide-article ul, .guide-article ol { margin:8px 0 14px 20px; padding-inline-start:18px; color:#1e293b; }
+    .guide-article li { margin-bottom:6px; font-size:14.5px; }
+    .guide-alert { background:#fffbeb; border:1.5px solid #fcd34d; color:#92400e; padding:12px 14px; border-radius:10px; font-weight:800; margin:14px 0; }
+    .faq-list { display:grid; gap:10px; margin-top:10px; }
+    .faq-item { background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px 14px; }
+    .faq-q { font-weight:900; color:var(--navy); margin-bottom:4px; }
+    .faq-a { color:#334155; font-size:14px; }
+    .guide-cta { margin-top:18px; padding:16px; border-radius:12px; background:var(--navy); color:#fff; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .guide-cta strong { color:var(--gold-bright); font-size:16px; display:block; }
+
     footer { max-width:1160px; margin:24px auto 0; padding:16px; text-align:center; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
   </style>
@@ -207,7 +250,7 @@
     </div>
     <div class="gold-ticker">
       <a href="#pricing-calc">
-        <span data-ar="⚡ احسب بنفسك تكلفة نقل أغراضك" data-en="⚡ Calculate your moving cost">⚡ احسب بنفسك تكلفة نقل أغراضك</span>
+        <span data-ar="⚡ تقدير أولي لنقل أغراضك بالريال السعودي" data-en="⚡ Initial SAR moving estimate">⚡ تقدير أولي لنقل أغراضك بالريال السعودي</span>
         <span data-ar="🚚 ونيت 2 غمارة تبدأ من 45 ريال" data-en="🚚 Pickup truck starts from 45 SAR">🚚 ونيت 2 غمارة تبدأ من 45 ريال</span>
         <span data-ar="📦 شحن بالقطعة من الباب للباب" data-en="📦 Door-to-door piece shipping">📦 شحن بالقطعة من الباب للباب</span>
       </a>
@@ -216,22 +259,20 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <h1 data-ar="اشحن أثاثك بتحديد السعر والخدمات المطلوبة" data-en="Ship Your Furniture with Exact Pricing & Services">اشحن أثاثك بتحديد السعر والخدمات المطلوبة</h1>
-      <p data-ar="شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن في فدي للنقليات." data-en="Shipping goods and items to most countries, plus local and intercity moving with Fadi Transport.">شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن في فدي للنقليات.</p>
+      <h1 data-ar="فدي للنقليات: دليل عملي للنقل الداخلي والشحن الدولي من السعودية" data-en="Fadi Transport: Practical Guide to Domestic & International Shipping from Saudi Arabia">فدي للنقليات: دليل عملي للنقل الداخلي والشحن الدولي من السعودية</h1>
+      <p data-ar="إطار تشغيلي يربط بين النقل الداخلي، ونيت الرياض، التريلا والنقل المبرد، نجار الفك والتركيب، تغليف حماية الأثاث، والشحن الدولي عبر البر والبحر والجو." data-en="Operational framework connecting domestic transport, Riyadh pickup trucks, trailers, refrigerated freight, carpentry assembly, furniture wrapping, and international shipping.">إطار تشغيلي يربط بين النقل الداخلي، ونيت الرياض، التريلا والنقل المبرد، نجار الفك والتركيب، تغليف حماية الأثاث، والشحن الدولي عبر البر والبحر والجو.</p>
       <a href="#pricing-calc" class="btn-gold" data-ar="اطلب تسعيرة الآن" data-en="Get a Quote">اطلب تسعيرة الآن</a>
     </div>
   </section>
 
   <section class="section-wrap" id="pricing-calc">
     <div class="card-box">
-      <h2 class="sec-title" data-ar="اشحن أثاثك بتحديد السعر والخدمات المطلوبة" data-en="Ship Your Furniture with Exact Pricing & Services">اشحن أثاثك بتحديد السعر والخدمات المطلوبة</h2>
+      <h2 class="sec-title" data-ar="اشحن أغراضك بتحديد المسار والخدمات المطلوبة" data-en="Ship Your Items with Route & Service Selection">اشحن أغراضك بتحديد المسار والخدمات المطلوبة</h2>
       <p class="sec-sub" data-ar="شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن." data-en="Shipping goods and items to most countries, with local and intercity moving.">شحن البضائع والأغراض إلى معظم البلدان مع نقل داخلي وبين المدن.</p>
 
       <div class="quick-actions-grid" id="quickActionsBar">
-        <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="quick-btn call" data-ar="📞 اتصال مباشر" data-en="📞 Call Now">📞 اتصال مباشر</a>
-        <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%A9%20%D9%86%D9%82%D9%84%20%D8%A3%D8%BA%D8%B1%D8%A7%D8%B6." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="quick-btn wa" data-ar="💬 رسالة واتساب" data-en="💬 WhatsApp">💬 رسالة واتساب</a>
-        <button type="button" class="quick-btn bot" onclick="toggleBotDrawer()" data-ar="🤖 مساعد الشحن الذكي" data-en="🤖 Shipping Bot">🤖 مساعد الشحن الذكي</button>
-        <button type="button" class="quick-btn calc" onclick="focusCalculator()" data-ar="🧮 تحديد السعر بنفسك" data-en="🧮 Price It Yourself">🧮 تحديد السعر بنفسك</button>
+        <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="quick-btn call" data-ar="📞 اتصال مباشر (0530395663)" data-en="📞 Call Now (0530395663)">📞 اتصال مباشر (0530395663)</a>
+        <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%A9%20%D9%86%D9%82%D9%84%20%D8%A3%D8%BA%D8%B1%D8%A7%D8%B6." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="quick-btn wa" data-ar="💬 رسالة واتساب (0530395663)" data-en="💬 WhatsApp (0530395663)">💬 رسالة واتساب (0530395663)</a>
       </div>
 
       <div class="notice-box" id="cargoNoticeBox" data-ar="عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت." data-en="Please describe your cargo accurately, especially for the pickup truck.">عند التواصل مع السائق يجب توضيح الحمولة وخاصة للونيت.</div>
@@ -331,28 +372,92 @@
 
       <div class="routes-directory" id="routesDirectory">
         <div class="routes-dir-head">
-          <h3 class="sec-title" style="font-size:18px;margin:0;" data-ar="دليل صفحات الشحن والنقل (36 مساراً)" data-en="Shipping & Transport Directory (36 Routes)">دليل صفحات الشحن والنقل (36 مساراً)</h3>
+          <h3 class="sec-title" style="font-size:18px;margin:0;" id="routesDirTitle">دليل صفحات الشحن والنقل</h3>
           <input type="text" id="routesSearchInput" class="routes-search" placeholder="ابحث عن صفحة أو دولة..." oninput="renderRoutesMenu()" />
         </div>
         <div class="routes-filter-bar" id="routesFilterBar"></div>
         <div class="routes-tiles" id="routesChips"></div>
       </div>
     </div>
-  </section>
 
-  <div class="bot-drawer" id="botDrawer" role="dialog" aria-label="Shipping Bot">
-    <div class="bot-head">
-      <span>🤖 مساعد فدي للنقليات</span>
-      <button type="button" onclick="toggleBotDrawer()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
-    </div>
-    <div class="bot-body" id="botMessages">
-      <div class="bot-msg">أهلاً بك! اختر وجهتك أو اكتب سؤالك عن الشحن الدولي، الونيت، أو تتبع الطلب.</div>
-    </div>
-    <form class="bot-form" onsubmit="sendBotMessage(event)">
-      <input type="text" id="botInput" placeholder="اكتب رسالتك..." required />
-      <button type="submit">إرسال</button>
-    </form>
-  </div>
+    <article class="guide-article" id="practical-guide">
+      <h2>فدي للنقليات: دليل عملي للنقل الداخلي والشحن الدولي من السعودية</h2>
+      <p>في سوق الخدمات اللوجستية داخل المملكة العربية السعودية، يقع كثير من العملاء في فخ البحث عن أقل رقم يُذكر في المكالمة الأولى، ثم يكتشفون أن الشحنة احتاجت إلى سيارة مختلفة، أو تصريح عبور، أو تغليف إضافي، أو تنسيق أدق عند نقطة الاستلام. هنا تبرز أهمية فدي للنقليات كإطار تشغيلي يربط بين النقل الداخلي، وخيارات النقل الخفيف بالونيت في المدن الكبرى مثل الرياض، والشحن الدولي عبر المسارات البرية والبحرية والجوية.</p>
+      <p>القرار الصحيح في النقل لا يعتمد على التخمين؛ بل على أربعة متغيرات واضحة: طبيعة المحتوى، المسافة الجغرافية، الإطار الزمني المتوقع، وجاهزية التسليم في الوجهة. عندما تُضبط هذه العناصر من البداية، ينخفض احتمال التوقف المفاجئ أو سوء الفهم بين المرسل والناقل.</p>
+
+      <h3>خريطة الخدمات: كيف تتوزع الاحتياجات حول فدي للنقليات؟</h3>
+      <p>تتعامل خدمات النقل في السوق السعودي مع شرائح متباينة من الطلبات، بدءاً من الطرود التجارية الصغيرة وصولاً إلى الشحنات العابرة للحدود. فصل هذه المسارات تشغيلياً يمنع تداخل المواعيد أو تحميل مركبة غير مناسبة.</p>
+      <h4>1. النقل الداخلي وتوزيع المدن</h4>
+      <p>يناسب الطلبات التي تتحرك داخل المملكة بين الأحياء أو بين المدن الرئيسية (مثل شحن الرياض إلى القصيم، الدمام، وجدة). يركّز هذا المسار على سرعة الاستلام، وضوح العناوين، وتقليل مناولة الشحنة قدر الإمكان.</p>
+      <h4>2. النقل الخفيف بالونيت للطلبات السريعة</h4>
+      <p>عندما يكون المطلوب نقل أغراض أو طرود أو دفعات محدودة داخل نطاق حضري مثل الرياض دون الحاجة إلى شاحنة كاملة، يصبح الونيت خياراً مرناً من حيث الوصول إلى الشوارع الضيقة والمواعيد المرنة.</p>
+      <h4>3. الشحن الدولي (البري، البحري، والجوي)</h4>
+      <p>يُستخدم عند إرسال البضائع أو المنقولات إلى دول الجوار أو الأسواق الإقليمية والدولية، مثل لبنان، الإمارات، قطر، الأردن، العراق، واليمن، وفق اشتراطات كل منفذ ونوع الحمولة.</p>
+
+      <h3>مقارنة المسارات التشغيلية</h3>
+      <ul>
+        <li><strong>النقل الداخلي:</strong> يناسب التحرك بين المدن السعودية وتوزيع الطلبات. أهم ما يجب التحقق منه: وضوح نقطة الاستلام والتسليم ورقم المستلم.</li>
+        <li><strong>النقل بالونيت:</strong> يناسب الأغراض والطرود المحدودة داخل النطاق الحضري. أهم ما يجب التحقق منه: الأبعاد والوزن وسهولة الوصول للموقع.</li>
+        <li><strong>الشحن البري الدولي:</strong> يناسب المسارات الإقليمية والطرود والمنقولات المتوافقة. أهم ما يجب التحقق منه: اشتراطات العبور والبيان الجمركي للمسار.</li>
+        <li><strong>الشحن البحري والجوي:</strong> يناسب الشحنات الأكبر أو الأكثر حساسية للزمن. أهم ما يجب التحقق منه: مواعيد الإبحار أو الرحلات والوثائق المطلوبة.</li>
+      </ul>
+
+      <h3>مقارنة الأنماط الدولية: متى يخدمك البر أو البحر أو الجو؟</h3>
+      <p>اختيار وسيلة الشحن الدولية في فدي للنقليات ليس مسألة تفضيل نظري، بل موازنة بين الكلفة التشغيلية والزمن والجاهزية المستندية:</p>
+      <ul>
+        <li><strong>الشحن البري:</strong> غالباً هو الخيار الأكثر مرونة للمسارات البرية المباشرة من السعودية، خصوصاً عندما تكون الشحنة متوافقة مع اشتراطات المنافذ وتحتاج إلى تنسيق باب إلى باب أو عبر وكلاء معتمدين.</li>
+        <li><strong>الشحن البحري:</strong> يبرز عندما يزداد الحجم أو الوزن وتكون الأولوية لتقليل كلفة الوحدة مقارنة بالسرعة الفورية، مع ضرورة حساب زمن المناولة في الموانئ.</li>
+        <li><strong>الشحن الجوي:</strong> يلائم الحالات التي تتطلب تقليص زمن العبور للطرود أو العينات أو الشحنات ذات الأولوية، مع مراعاة حسابات الوزن الحجمي.</li>
+      </ul>
+
+      <h3>سيناريوهات واقعية قبل إرسال الطلب</h3>
+      <ol>
+        <li><strong>سيناريو تاجر تجزئة في الرياض:</strong> لديه طرود جاهزة ومفروزة يريد إرسالها إلى عميل خارج المملكة. الخطوة الأذكى هنا هي توحيد الفواتير وقائمة المحتويات قبل طلب التسعير لتفادي تأخير الفحص.</li>
+        <li><strong>سيناريو أسرة تنقل أغراضاً محدودة داخل المدينة:</strong> الأولوية هي تحديد عدد القطع بدقة، وتوضيح وجود مصعد أو درج، وتثبيت نافذة زمنية واضحة للاستلام.</li>
+        <li><strong>سيناريو شحنة عابرة لحدود متعددة:</strong> الاعتماد على وسيط أو مسار غير موثق في تفاصيل المستندات قد يرفع تكلفة الانتظار؛ لذلك يُفضّل حسم نوع الشحنة وهل هي تجارية أم شخصية منذ البداية.</li>
+      </ol>
+
+      <h3>معايير التجهيز والتسعير دون مفاجآت</h3>
+      <p>تُبنى عروض النقل الدقيقة بالريال السعودي (ر.س) على معطيات قابلة للقياس، وليس على انطباع عام. عند التواصل مع فدي للنقليات، جهّز هذه النقاط الخمس:</p>
+      <ul>
+        <li><strong>وصف دقيق للمحتوى:</strong> عدد الطرود أو القطع ونوع المادة.</li>
+        <li><strong>الأبعاد والوزن التقريبي:</strong> الطول والعرض والارتفاع والوزن الإجمالي.</li>
+        <li><strong>نقطة الانطلاق والوصول:</strong> المدينة، الحي، وهل التسليم عند الباب أم يتطلب تنسيقاً إضافياً.</li>
+        <li><strong>الطبيعة الجمركية (في الدولي):</strong> هل الشحنة شخصية أم تجارية، وهل تتطلب شهادات أو فواتير محددة.</li>
+        <li><strong>النافذة الزمنية:</strong> هل الموعد مرن أم مرتبط بموعد تسليم محدد.</li>
+      </ul>
+      <div class="guide-alert">تنبيه تشغيلي: لا تُعتمد أي تسعيرة نهائية أو مدة وصول ملزمة قبل مطابقة بيانات الشحنة الفعلية واشتراطات المنفذ أو المسار في يوم التنفيذ.</div>
+
+      <h3>أخطاء شائعة تؤخر الشحنات وكيف تتفاداها</h3>
+      <ul>
+        <li><strong>الخلط بين الوصف العام وقائمة المحتويات:</strong> كتابة أغراض متنوعة دون تفصيل قد تفتح باباً للتفتيش المطوّل أو الاستفسارات المتكررة.</li>
+        <li><strong>تأجيل مشاركة بيانات المستلم:</strong> غياب رقم تواصل فعّال أو عنوان واضح في دولة الوصول يعطّل جدولة التسليم النهائي.</li>
+        <li><strong>تجاهل التغليف المناسب للانضغاط:</strong> الطرود التي تُشحن لمسافات طويلة تتعرض للاهتزاز والتكديس؛ لذا يجب أن تتحمل الكراتين والزوايا ضغط النقل.</li>
+      </ul>
+
+      <h3>الخاتمة والتواصل</h3>
+      <p>نجاح أي عملية نقل مع فدي للنقليات يبدأ بوضوح البيانات قبل تحرك المركبة. إذا كان لديك مسار داخلي، أو طلب نقل خفيف، أو شحنة دولية تحتاج إلى فرز المسار وتقدير أولي بالريال السعودي (ر.س)، تواصل مباشرة عبر الهاتف أو واتساب على الرقم <strong>0530395663</strong> مع إرسال المدينة، نوع الشحنة، والموعد المتوقع لتحصل على توجيه عملي سريع.</p>
+
+      <h3>الأسئلة الشائعة</h3>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-q">س: كيف أبدأ طلب نقل مع فدي للنقليات؟</div><div class="faq-a">ج: أرسل نوع الشحنة، نقطة الاستلام والوصول، والوزن أو العدد التقريبي عبر واتساب على الرقم 0530395663 لتحديد المسار الأنسب.</div></div>
+        <div class="faq-item"><div class="faq-q">س: هل يمكن الاعتماد على تقدير سعر فوري بدون تفاصيل؟</div><div class="faq-a">ج: يمكن إعطاء تصور مبدئي فقط، بينما يعتمد العرض الأدق على الأبعاد، المسار، واشتراطات المنافذ في حال الشحن الدولي.</div></div>
+        <div class="faq-item"><div class="faq-q">س: ما الفرق بين الشحن الشخصي والتجاري في المسارات الدولية؟</div><div class="faq-a">ج: يختلفان في طبيعة المستندات المطلوبة وإجراءات الفحص والتخليص حسب أنظمة بلد الوصول.</div></div>
+        <div class="faq-item"><div class="faq-q">س: كيف أختار بين النقل الداخلي والونيت والشحن الدولي؟</div><div class="faq-a">ج: يحدّد ذلك نطاق المسافة (داخل المدينة أو المملكة أم عبر الحدود) وحجم الحمولة وسرعة التسليم المطلوبة.</div></div>
+      </div>
+
+      <div class="guide-cta">
+        <div>
+          <strong>جاهز لفرز مسار شحنتك؟</strong>
+          <span>تواصل مباشر عبر الاتصال أو الواتساب: 0530395663</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn-gold">اتصال مباشر</a>
+          <a href="https://wa.me/966530395663" target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="quick-btn wa" style="padding:10px 18px;">واتساب</a>
+        </div>
+      </div>
+    </article>
+  </section>
 
   <footer>
     <a href="international.html" data-ar="الشحن الدولي" data-en="International">الشحن الدولي</a> |
@@ -400,6 +505,9 @@
       ]},
       { key: 'ksa', tileClass: 'tile-ksa', groupAr: 'المدن والموانئ داخل السعودية', groupEn: 'Saudi Cities & Ports', items: [
         { slug: 'inside-riyadh', ar: 'شحن داخل الرياض', en: 'Inside Riyadh', lang: 'ar' },
+        { slug: 'shipping-riyadh-to-qassim', ar: 'شحن من الرياض للقصيم', en: 'Riyadh to Qassim', lang: 'ar' },
+        { slug: 'shipping-riyadh-to-dammam', ar: 'شحن من الرياض للدمام', en: 'Riyadh to Dammam', lang: 'ar' },
+        { slug: 'shipping-riyadh-to-jeddah', ar: 'شحن من الرياض لجده', en: 'Riyadh to Jeddah', lang: 'ar' },
         { slug: 'shipping-jeddah', ar: 'شحن لجده', en: 'Shipping to Jeddah', lang: 'ar' },
         { slug: 'from-jeddah', ar: 'شحن من جده', en: 'From Jeddah', lang: 'en' },
         { slug: 'from-jeddah-port', ar: 'شحن من الميناء بجده', en: 'Jeddah Port Freight', lang: 'en' },
@@ -415,7 +523,12 @@
         { slug: 'shipping-jubail', ar: 'شحن للجبيل', en: 'Shipping to Jubail', lang: 'ar' },
         { slug: 'shipping-jazan', ar: 'شحن لجازان', en: 'Shipping to Jazan', lang: 'ar' }
       ]},
-      { key: 'spec', tileClass: 'tile-spec', groupAr: 'نقل متخصص وركاب', groupEn: 'Specialized & Passengers', items: [
+      { key: 'spec', tileClass: 'tile-spec', groupAr: 'نقل متخصص وركاب وخدمات فنية', groupEn: 'Specialized, Technical & Passengers', items: [
+        { slug: 'carpenter-assembly', ar: 'نجار فك وتركيب', en: 'Carpenter Assembly', lang: 'ar' },
+        { slug: 'furniture-protection-wrap', ar: 'تغليف لحماية الأثاث', en: 'Furniture Protection Wrap', lang: 'ar' },
+        { slug: 'curtain-trailer-riyadh', ar: 'تريلا ستارة بالرياض', en: 'Curtain Trailer Riyadh', lang: 'ar' },
+        { slug: 'flatbed-trailer-riyadh', ar: 'تريلا سطحة بالرياض', en: 'Flatbed Trailer Riyadh', lang: 'ar' },
+        { slug: 'refrigerated-transport-riyadh', ar: 'نقل مبرد بالرياض', en: 'Refrigerated Transport Riyadh', lang: 'ar' },
         { slug: 'wanet-riyadh', ar: 'ونيت بالرياض', en: 'Pickup Truck Riyadh', lang: 'ar' },
         { slug: 'furniture-shipping', ar: 'شحن اثاث', en: 'Furniture Shipping', lang: 'ar' },
         { slug: 'appliances-shipping', ar: 'شحن اجهزه', en: 'Appliances Shipping', lang: 'en' },
@@ -426,10 +539,12 @@
 
     let activeRouteGroup = 'all';
 
+    function getTotalRoutesCount() {
+      return ROUTES_CATALOG.reduce((sum, g) => sum + g.items.length, 0);
+    }
     function getRouteHref(item) {
       return item.href || `${item.slug}.html?lang=${item.lang}`;
     }
-
     function setRouteGroupFilter(groupKey) {
       activeRouteGroup = groupKey;
       renderRoutesMenu();
@@ -439,8 +554,13 @@
       const panel = document.getElementById('routesDropdownPanel');
       const filterBar = document.getElementById('routesFilterBar');
       const chips = document.getElementById('routesChips');
+      const dirTitle = document.getElementById('routesDirTitle');
       const q = (document.getElementById('routesSearchInput')?.value || '').trim().toLowerCase();
+      const totalCount = getTotalRoutesCount();
 
+      if (dirTitle) {
+        dirTitle.textContent = lang === 'ar' ? `دليل صفحات الشحن والنقل (${totalCount} مساراً)` : `Shipping & Transport Directory (${totalCount} Routes)`;
+      }
       if (panel) {
         panel.innerHTML = `<div class="dd-grid">${ROUTES_CATALOG.map(g => `
           <div class="dd-group">
@@ -449,16 +569,14 @@
           </div>
         `).join('')}</div>`;
       }
-
       if (filterBar) {
-        const allLabel = lang === 'ar' ? 'الكل (38)' : 'All (38)';
+        const allLabel = lang === 'ar' ? `الكل (${totalCount})` : `All (${totalCount})`;
         const btns = [
           `<button type="button" class="filter-chip ${activeRouteGroup === 'all' ? 'active' : ''}" onclick="setRouteGroupFilter('all')">${allLabel}</button>`,
           ...ROUTES_CATALOG.map(g => `<button type="button" class="filter-chip ${activeRouteGroup === g.key ? 'active' : ''}" onclick="setRouteGroupFilter('${g.key}')">${lang === 'ar' ? g.groupAr : g.groupEn}</button>`)
         ];
         filterBar.innerHTML = btns.join('');
       }
-
       if (chips) {
         const filtered = ROUTES_CATALOG
           .filter(g => activeRouteGroup === 'all' || g.key === activeRouteGroup)
@@ -498,31 +616,8 @@
       }
     }
 
-    function toggleBotDrawer() {
-      const drawer = document.getElementById('botDrawer');
-      const isOpen = drawer.classList.toggle('open');
-      if (isOpen) trackAdsConversion('bot');
-    }
-    function sendBotMessage(e) {
-      e.preventDefault();
-      trackAdsConversion('bot');
-      const inp = document.getElementById('botInput');
-      const box = document.getElementById('botMessages');
-      const q = inp.value.trim();
-      if (!q) return;
-      box.innerHTML += `<div class="bot-msg user">${q.replace(/</g, '&lt;')}</div>`;
-      box.innerHTML += `<div class="bot-msg">تم تسجيل استفسارك. للأسعار الفورية يمكنك استخدام الحاسبة أعلاه أو التواصل عبر <a href="https://wa.me/966530395663" target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')">واتساب</a> أو <a href="tel:0530395663" onclick="trackAdsConversion('call')">الاتصال</a>.</div>`;
-      inp.value = '';
-      box.scrollTop = box.scrollHeight;
-    }
-
     let lang = 'ar', currentVehicle = 'wanet', boxesCount = 0, acCount = 0, bedroomCount = 0, curtainCount = 0, screenCount = 0, deadheadKm = 0, tripKm = 0, deadheadLayer = null, routeLayer = null, startMarker = null, endMarker = null, startLatLng = null, endLatLng = null, startLabel = '-', endLabel = '-', pickMode = 'start', autoLocatedDone = false, searchDebounceTimer = null, piecePhotoDataUrls = [];
     let lastPayload = null;
-
-    function focusCalculator() {
-      const el = document.getElementById('pricing-calc');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
 
     (function initPickupDate() {
       const dateEl = document.getElementById('pickupDate');
