@@ -8,17 +8,21 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
 
+    // استبدل CALL_CONVERSION_LABEL و WA_CONVERSION_LABEL بالقيم الفعلية من Google Ads قبل النشر
+    const ADS_LABELS = {
+      call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+      whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
+    };
+
     function trackAdsConversion(actionKey) {
+      const sendTo = ADS_LABELS[actionKey];
+      if (!sendTo || sendTo.includes('_LABEL')) return;
       const k = 'fadi_conv_air_' + actionKey;
       if (sessionStorage.getItem(k)) return;
       sessionStorage.setItem(k, '1');
       if (typeof gtag === 'function') {
-        const labels = {
-          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
-          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
-        };
         gtag('event', 'conversion', {
-          send_to: labels[actionKey] || labels.whatsapp,
+          send_to: sendTo,
           value: 0,
           currency: 'SAR'
         });
@@ -27,7 +31,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شحن جوي من الرياض | Air Freight Express &amp; Cargo — فدي للنقليات</title>
+  <meta name="robots" content="index, follow" />
+  <title>شحن جوي من الرياض وجدة والدمام | Air Freight &amp; Cargo — فدي للنقليات</title>
   <meta name="description" content="شحن جوي من الرياض (RUH) وجدة (JED) والدمام (DMM) للطرود السريعة والبضائع التجارية. حساب الوزن الحجمي، المستندات، والتخليص الجمركي. تواصل: 0530395663." />
   <meta name="keywords" content="شحن جوي من الرياض، شحن طرود جوية السعودية، الوزن الحجمي للطيران، air freight Saudi Arabia, air cargo Riyadh Jeddah Dammam, Fadi Transport" />
   <link rel="canonical" href="https://fadi-transport.vercel.app/air-freight.html" />
@@ -76,7 +81,7 @@
           {
             "@type": "Question",
             "name": "How is air freight chargeable weight calculated?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Airlines compare actual gross weight against volumetric weight (Length x Width x Height in cm divided by 6000) and bill based on whichever is greater." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Airlines compare actual gross weight against volumetric weight (Length x Width x Height in cm divided by 5000 for express or 6000 for general air cargo) and bill based on whichever is greater." }
           }
         ]
       }
@@ -87,13 +92,12 @@
   <style>
     :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --bg:#f8fafc; --white:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --sky:#0284c7; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; padding-bottom:76px; }
     header { background:#fff; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(14,30,54,0.06); }
-    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:nowrap; gap:10px; overflow-x:auto; scrollbar-width:none; }
-    .nav-bar::-webkit-scrollbar { display:none; }
+    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .brand { text-decoration:none; color:var(--navy); font-weight:900; font-size:19px; white-space:nowrap; flex-shrink:0; }
     .brand span { color:#9a7324; font-size:11.5px; margin-inline-start:6px; }
-    .nav-links { display:flex; align-items:center; gap:13px; flex-wrap:nowrap; }
+    .nav-links { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
     .nav-links a { color:var(--navy); text-decoration:none; font-weight:800; font-size:13.5px; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { color:#b48224; }
     .lang-btn {
@@ -108,32 +112,35 @@
     html[lang="en"] span.lang-en, html[lang="en"] a.lang-en { display:inline-flex; }
 
     .hero-banner {
-      background: linear-gradient(90deg, rgba(8,18,36,0.94) 0%, rgba(8,18,36,0.78) 55%, rgba(8,18,36,0.48) 100%),
+      background: linear-gradient(90deg, rgba(8,18,36,0.95) 0%, rgba(8,18,36,0.82) 55%, rgba(8,18,36,0.52) 100%),
                   url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      color:#fff; padding:54px 16px; border-bottom:4px solid var(--sky);
+      color:#fff; padding:48px 16px; border-bottom:4px solid var(--sky);
     }
     .hero-inner { max-width:980px; margin:0 auto; }
     .flag-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.35); padding:5px 14px; border-radius:999px; font-size:13px; font-weight:800; margin-bottom:14px; }
     .hero-inner h1 { font-size:clamp(24px,4.2vw,36px); font-weight:900; line-height:1.35; margin-bottom:12px; }
     .hero-inner p { color:#e2e8f0; max-width:780px; font-size:15.5px; margin-bottom:22px; font-weight:600; }
     .cta-row { display:flex; gap:12px; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:10px; text-decoration:none; font-weight:900; font-size:15px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:10px; text-decoration:none; font-weight:900; font-size:15px; }
     .btn-call { background:var(--gold); color:var(--navy-dark); }
     .btn-wa { background:#15803d; color:#fff; }
 
     main { max-width:1000px; margin:26px auto; padding:0 16px; }
-    .graphics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin-bottom:22px; }
-    .graphic-card { background:#fff; border:1.5px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(14,30,54,0.05); }
-    .graphic-card svg { width:100%; height:148px; display:block; }
-    .graphic-body { padding:12px 14px; }
-    .graphic-body strong { display:block; color:var(--navy); font-size:15px; margin-bottom:3px; }
-    .graphic-body span { font-size:13px; color:var(--muted); font-weight:700; }
+    .visual-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:22px; }
+    .v-card { background:#fff; border:1.5px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(14,30,54,0.05); }
+    .v-card-top { background:var(--navy); color:#fff; padding:22px 16px; text-align:center; border-bottom:3px solid var(--gold); }
+    .v-card-top .v-badge { display:inline-block; background:rgba(2,132,199,0.22); border:1px solid var(--sky); color:#e0f2fe; font-size:12px; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:6px; }
+    .v-card-top .v-title { font-size:17px; font-weight:900; color:var(--gold-bright); }
+    .v-card-body { padding:14px; text-align:center; }
+    .v-card-body strong { display:block; color:var(--navy); font-size:15px; margin-bottom:4px; }
+    .v-card-body span { font-size:13px; color:var(--muted); font-weight:700; }
 
     article { background:#fff; border-radius:16px; padding:32px; box-shadow:0 8px 28px rgba(14,30,54,0.06); border-top:4px solid var(--navy); }
     h2 { color:var(--navy); font-size:21px; font-weight:900; margin:28px 0 12px; padding-bottom:6px; border-bottom:2px solid #e2e8f0; }
     h2:first-child { margin-top:0; }
     h3 { color:#0284c7; font-size:17px; font-weight:900; margin:16px 0 6px; }
     p { margin-bottom:13px; color:#1e293b; font-size:15px; }
+    p a, li a { color:#0284c7; font-weight:800; text-decoration:underline; }
     ul, ol { margin:8px 0 16px 22px; color:#1e293b; }
     li { margin-bottom:6px; font-size:14.5px; }
 
@@ -159,6 +166,12 @@
     .final-cta { background:linear-gradient(135deg,#0e1e36,#081224); color:#fff; padding:28px; border-radius:14px; text-align:center; margin-top:32px; border:2px solid var(--gold); }
     .final-cta h2 { color:var(--gold-bright); border:none; margin:0 0 10px; padding:0; }
     .final-cta p { color:#e2e8f0; }
+
+    .sticky-mobile-cta { display:none; position:fixed; bottom:0; left:0; right:0; z-index:200; background:var(--navy-dark); border-top:2px solid var(--gold); padding:8px 12px; gap:8px; }
+    @media (max-width:768px) { .sticky-mobile-cta { display:flex; } }
+    .sticky-mobile-cta a { flex:1; text-align:center; padding:10px; border-radius:8px; font-weight:900; text-decoration:none; font-size:14px; }
+    .sticky-call { background:var(--gold); color:var(--navy-dark); }
+    .sticky-wa { background:#15803d; color:#fff; }
 
     footer { text-align:center; padding:24px 16px; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
@@ -201,78 +214,72 @@
 
     <div class="hero-inner lang-en">
       <div class="flag-badge">✈️ Express Air Cargo | RUH • JED • DMM</div>
-      <h1>Air Freight from Saudi Arabia (Fast Parcels &amp; Commercial Cargo)</h1>
-      <p>Time-critical air freight from Riyadh, Jeddah, and Dammam to Beirut, GCC, Middle East, Asia, and global hubs with Air Waybill (AWB) tracking and customs support.</p>
+      <h1>Air Freight from Riyadh, Jeddah &amp; Dammam: Express &amp; Cargo Guide</h1>
+      <p>Time-critical air freight from Saudi Arabia to GCC, Middle East, Asia, and global hubs with Air Waybill (AWB) coordination and customs documentation support.</p>
       <div class="cta-row">
         <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn btn-call">📞 Call Now: 0530395663</a>
-        <a href="https://wa.me/966530395663?text=Hello%20Fadi%20Transport%2C%20I%20need%20an%20air%20freight%20quote." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="btn btn-wa">💬 WhatsApp Quote</a>
+        <a href="https://wa.me/966530395663?text=Hello%20Fadi%20Transport%2C%20I%20need%20an%20air%20freight%20quote%20from%20Saudi%20Arabia." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="btn btn-wa">💬 WhatsApp Quote</a>
       </div>
     </div>
   </section>
 
   <main>
-    <div class="graphics-grid">
-      <div class="graphic-card">
-        <svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg" aria-label="Express Air Parcels">
-          <rect width="320" height="148" fill="#0e1e36"/>
-          <path d="M72 78 L156 58 L224 40 L242 46 L186 68 L254 64 L244 74 L162 82 L106 96 L94 90 Z" fill="#f8fafc"/>
-          <circle cx="160" cy="40" r="10" fill="#0284c7" opacity="0.5"/>
-          <text x="160" y="130" text-anchor="middle" fill="#eab308" font-size="12" font-weight="900" font-family="Cairo,sans-serif">Express Air • شحن جوي سريع</text>
-        </svg>
-        <div class="graphic-body">
-          <strong class="lang-ar">الشحن الجوي السريع (Express)</strong>
-          <strong class="lang-en">Express Air Parcels</strong>
+    <!-- بطاقات HTML/CSS متجاوبة بدل نصوص SVG لمنع انعكاس العربية -->
+    <div class="visual-cards">
+      <div class="v-card">
+        <div class="v-card-top">
+          <div class="v-badge">Express Air</div>
+          <div class="v-title lang-ar">✈️ شحن جوي سريع</div>
+          <div class="v-title lang-en">✈️ Express Air Parcels</div>
+        </div>
+        <div class="v-card-body">
+          <strong class="lang-ar">الشحن الجوي السريع</strong>
+          <strong class="lang-en">Urgent Parcels</strong>
           <span class="lang-ar">للمستندات والعينات والطرود العاجلة</span>
           <span class="lang-en">Urgent documents, samples &amp; boxes</span>
         </div>
       </div>
 
-      <div class="graphic-card">
-        <svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg" aria-label="Volumetric Weight Calculation">
-          <rect width="320" height="148" fill="#0e1e36"/>
-          <rect x="86" y="34" width="148" height="72" rx="6" fill="#0284c7" stroke="#d4a84f" stroke-width="2.5"/>
-          <text x="160" y="64" text-anchor="middle" fill="#fff" font-size="13" font-weight="900" font-family="Cairo,sans-serif">L × W × H (cm)</text>
-          <line x1="112" y1="74" x2="208" y2="74" stroke="#eab308" stroke-width="2"/>
-          <text x="160" y="94" text-anchor="middle" fill="#eab308" font-size="13" font-weight="900" font-family="Cairo,sans-serif">÷ 5000 / 6000</text>
-          <text x="160" y="132" text-anchor="middle" fill="#eab308" font-size="12" font-weight="900" font-family="Cairo,sans-serif">الوزن الحجمي القابل للشحن</text>
-        </svg>
-        <div class="graphic-body">
-          <strong class="lang-ar">حساب الوزن الحجمي</strong>
-          <strong class="lang-en">Volumetric Weight</strong>
+      <div class="v-card">
+        <div class="v-card-top">
+          <div class="v-badge">L × W × H ÷ 5000 / 6000</div>
+          <div class="v-title lang-ar">⚖️ الوزن الحجمي</div>
+          <div class="v-title lang-en">⚖️ Volumetric Weight</div>
+        </div>
+        <div class="v-card-body">
+          <strong class="lang-ar">حساب الوزن القابل للشحن</strong>
+          <strong class="lang-en">Chargeable Weight</strong>
           <span class="lang-ar">يُعتمد الأكبر بين الفعلي والحجمي</span>
           <span class="lang-en">Billed on higher of actual vs volumetric</span>
         </div>
       </div>
 
-      <div class="graphic-card">
-        <svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg" aria-label="Commercial Air Cargo AWB">
-          <rect width="320" height="148" fill="#0e1e36"/>
-          <rect x="52" y="36" width="88" height="62" rx="6" fill="#d4a84f" stroke="#fff" stroke-width="2"/>
-          <text x="96" y="72" text-anchor="middle" fill="#0e1e36" font-size="12" font-weight="900" font-family="Cairo,sans-serif">CARGO</text>
-          <rect x="160" y="42" width="108" height="56" rx="6" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
-          <text x="214" y="66" text-anchor="middle" fill="#0e1e36" font-size="12" font-weight="900" font-family="Cairo,sans-serif">AWB</text>
-          <text x="214" y="84" text-anchor="middle" fill="#0284c7" font-size="10.5" font-weight="800" font-family="Cairo,sans-serif">بوليصة شحن جوي</text>
-          <text x="160" y="132" text-anchor="middle" fill="#eab308" font-size="12" font-weight="900" font-family="Cairo,sans-serif">Air Cargo • شحن تجاري ومستندات</text>
-        </svg>
-        <div class="graphic-body">
-          <strong class="lang-ar">الشحن الجوي التجاري (Cargo)</strong>
-          <strong class="lang-en">General Air Cargo (AWB)</strong>
-          <span class="lang-ar">ببوليصة شحن جوي وفواتير تجارية</span>
+      <div class="v-card">
+        <div class="v-card-top">
+          <div class="v-badge">AWB • CARGO</div>
+          <div class="v-title lang-ar">📦 شحن تجاري ومستندات</div>
+          <div class="v-title lang-en">📦 General Air Cargo</div>
+        </div>
+        <div class="v-card-body">
+          <strong class="lang-ar">بوليصة شحن جوي (AWB)</strong>
+          <strong class="lang-en">Commercial AWB</strong>
+          <span class="lang-ar">فواتير تجارية وتخليص جمركي</span>
           <span class="lang-en">Commercial cartons &amp; customs clearance</span>
         </div>
       </div>
     </div>
 
+    <!-- النسخة العربية الكاملة -->
     <article class="lang-ar">
-      <p>عندما يكون عامل الوقت هو المعيار الحاسم في إرسال العينات التجارية، المستندات العاجلة، قطع الغيار، أو الطرود الشخصية إلى خارج المملكة، يبرز خيار <strong>شحن جوي من الرياض</strong> كأسرع مسار لوجستي يربط العاصمة بالأسواق العربية والعالمية. ومع السرعة العالية التي يوفرها النقل الجوي عبر مطار الملك خالد الدولي وشبكات الشحن الجوي المعتمدة، تظل دقة التغليف، وحساب الوزن الحجمي، والالتزام بقوائم المواد المسموحة هي العوامل التي تمنع توقف الشحنة أو ارتفاع تكلفتها بالريال السعودي (ر.س).</p>
-      <p>في هذا الدليل العملي نوضح متى يكون الشحن الجوي هو القرار الأذكى مقارنة بالبري والبحري، وكيف تُحسب التكلفة، وما الخطوات الأساسية لتجهيز طرودك وشحناتك التجارية من الرياض ضمن خدمات <strong>فدي للنقليات</strong> دون أي خلط مع مشاريع أخرى.</p>
+      <p>عندما يكون عامل الوقت هو المعيار الحاسم في إرسال العينات التجارية، المستندات العاجلة، قطع الغيار، أو الطرود الشخصية إلى خارج المملكة، يبرز خيار <strong>شحن جوي من الرياض</strong> كأسرع مسار لوجستي يربط العاصمة بالأسواق العربية والعالمية. ومع السرعة العالية التي يوفرها النقل الجوي عبر مطار الملك خالد الدولي وشبكات الشحن الجوي المعتمدة، تظل دقة التغليف، وحساب الوزن الحجمي، والالتزام بقوائم المواد المسموحة هي العوامل التي تمنع توقف الشحنة أو ارتفاع تكلفتها بالريال السعودي (SAR).</p>
+      <p>في هذا الدليل العملي نوضح متى يكون الشحن الجوي هو القرار الأذكى مقارنة بخيارات <a href="land-freight.html">الشحن البري</a> و<a href="sea-freight.html">الشحن البحري</a>، وكيف تُحسب التكلفة، وما الخطوات الأساسية لتجهيز طرودك وشحناتك التجارية من الرياض ضمن خدمات <strong>فدي للنقليات</strong>، مع إمكانية تنسيق استلام الطرد داخل المدينة عبر <a href="wanet-riyadh.html">ونيت بالرياض</a>.</p>
 
       <h2>متى يكون الشحن الجوي من الرياض هو الخيار الأنسب؟</h2>
       <ul>
         <li>الطرود العاجلة والعينات التجارية التي يجب أن تصل خلال أيام معدودة لإتمام صفقة أو تشغيل خط إنتاج.</li>
         <li>الشحنات خفيفة أو متوسطة الوزن ذات القيمة المرتفعة التي تتطلب مساراً سريعاً ومراقبة دقيقة.</li>
         <li>الطرود الشخصية والهدايا والأغراض الخفيفة المرسلة إلى وجهات بعيدة لا يخدمها النقل البري المباشر.</li>
-        <li>الحالات التي يكون فيها الانتظار البحري الطويل مكلفاً تشغيلياً على التاجر أو المستلم.</li>
+        <li>الحالات التي يكون فيها الانتظار البحري الطويل مكلفاً تشغيلياً على التاجر أو المستلم ضمن <a href="international.html">الشحن الدولي</a>.</li>
       </ul>
 
       <h2>مقارنة بين الشحن الجوي السريع والشحن الجوي التجاري (Cargo)</h2>
@@ -285,7 +292,7 @@
       <h3>2. الشحن الجوي التجاري (Air Freight / Cargo)</h3>
       <ul>
         <li>يُنظَّم عبر بوليصة شحن جوي (Air Waybill) وفواتير تجارية وشهادة منشأ عند اللزوم.</li>
-        <li>يتيح خيارات مرنة بين التسليم إلى مطار الوصول (Airport-to-Airport) أو استكمال التخليص والتوصيل للباب.</li>
+        <li>يتيح خيارات مرنة بين التسليم إلى مطار الوصول (Airport-to-Airport) أو استكمال التخليص والتوصيل للباب عبر خدمة <a href="cargo-shipping.html">شحن البضائع</a>.</li>
         <li>يتطلب حجز مساحة شحن مسبقة ومطابقة مواصفات التغليف الجوي.</li>
       </ul>
 
@@ -293,9 +300,9 @@
       <div class="formula-box">الوزن الحجمي (كجم) = (الطول × العرض × الارتفاع بالسنتيمتر) ÷ 5000 أو 6000</div>
       <ol>
         <li><strong>الوزن الفعلي (Gross Weight):</strong> الوزن الإجمالي للطرد بعد التغليف بالكيلوغرام.</li>
-        <li><strong>الوزن الحجمي (Volumetric Weight):</strong> يُحسب بضرب أبعاد الكرتون بالسنتيمتر ثم القسمة على معامل الشحن الجوي المعتمد (غالباً 5000 أو 6000 حسب نوع الخدمة والناقل).</li>
+        <li><strong>الوزن الحجمي (Volumetric Weight):</strong> يُحسب بضرب أبعاد الكرتون بالسنتيمتر ثم القسمة على معامل الشحن الجوي المعتمد (غالباً 5000 للطرود السريعة أو 6000 للشحن التجاري حسب الناقل).</li>
       </ol>
-      <p><strong>مثال تطبيقي مبسط:</strong> إذا كان لديك كرتون خفيف الوزن (4 كجم على الميزان) لكن أبعاده 60 × 50 × 40 سم، فإن حجمه الكبير يشغل حيزاً داخل طائرة الشحن، فيُحتسب السعر بالريال السعودي (ر.س) وفق الوزن الحجمي الأعلى؛ لذلك فإن تقليل الفراغات الزائدة داخل الكرتون يوفّر مباشرة في التكلفة.</p>
+      <p><strong>مثال تطبيقي مبسط:</strong> إذا كان لديك كرتون خفيف الوزن (4 كجم على الميزان) لكن أبعاده 60 × 50 × 40 سم، فإن حجمه الكبير يشغل حيزاً داخل طائرة الشحن، فيُحتسب السعر بالريال السعودي (SAR) وفق الوزن الحجمي الأعلى؛ لذلك فإن تقليل الفراغات الزائدة داخل الكرتون يوفّر مباشرة في التكلفة.</p>
 
       <h2>مقارنة سريعة لاختيار نمط الشحن الجوي المناسب</h2>
       <div class="cmp-grid">
@@ -321,7 +328,7 @@
       </ul>
 
       <h2>الخاتمة والتواصل</h2>
-      <p>يمنحك <strong>شحن جوي من الرياض</strong> سرعة وصول عالية وانضباطاً زمنياً متى ما تم ضبط أبعاد الطرود، وتغليفها وفق معايير الطيران، وتجهيز مستنداتها مسبقاً. تواصل مباشرة مع <strong>فدي للنقليات</strong> عبر الاتصال أو واتساب على الرقم <strong>0530395663</strong> وأرسل الوجهة، نوع المحتوى، والوزن والأبعاد التقريبية للحصول على تقدير أولي بالريال السعودي (ر.س).</p>
+      <p>يمنحك <strong>شحن جوي من الرياض</strong> سرعة وصول عالية وانضباطاً زمنياً متى ما تم ضبط أبعاد الطرود، وتغليفها وفق معايير الطيران، وتجهيز مستنداتها مسبقاً. تواصل مباشرة مع <strong>فدي للنقليات</strong> عبر الاتصال أو واتساب على الرقم <strong>0530395663</strong> وأرسل الوجهة، نوع المحتوى، والوزن والأبعاد التقريبية للحصول على تقدير أولي بالريال السعودي (SAR).</p>
 
       <h2>الأسئلة الشائعة</h2>
       <div class="faq-item"><h3>س: كيف أُقلل تكلفة الشحن الجوي من الرياض؟</h3><p>ج: اختر كرتوناً متيناً بمقاس يناسب المحتوى تماماً لتقليل الوزن الحجمي، وادمج الطرود المتعددة في شحنة موحدة متى أمكن ذلك.</p></div>
@@ -339,39 +346,80 @@
       </div>
     </article>
 
+    <!-- النسخة الإنجليزية الكاملة والمكافئة -->
     <article class="lang-en">
-      <h2>Air Freight Services &amp; Weight Calculation</h2>
-      <p>Air cargo is ideal for urgent documents, samples, electronics, and high-value commercial orders that cannot wait for ocean transit.</p>
-      <div class="formula-box">Volumetric Weight (kg) = (Length × Width × Height in cm) ÷ 6000</div>
+      <p>When transit speed is critical for commercial samples, urgent documents, spare parts, or personal parcels leaving Saudi Arabia, <strong>air freight from Riyadh (RUH), Jeddah (JED), and Dammam (DMM)</strong> is the fastest logistics route connecting the Kingdom to regional and global markets. Accurate packing, volumetric weight control, and restricted-item compliance prevent delays and keep SAR shipping costs predictable.</p>
+      <p>This practical guide explains when air freight outperforms <a href="land-freight.html">land freight</a> and <a href="sea-freight.html">sea freight</a>, how chargeable weight is calculated, and how to prepare shipments with <strong>Fadi Transport</strong>—including optional local pickup via <a href="wanet-riyadh.html">Riyadh pickup truck</a>.</p>
 
+      <h2>When Is Air Freight the Right Choice?</h2>
+      <ul>
+        <li>Urgent parcels and trade samples that must arrive within days to close a deal or keep operations running.</li>
+        <li>Light-to-medium weight, high-value shipments requiring priority handling and strict routing.</li>
+        <li>Personal parcels and gifts heading to distant destinations not served by direct road freight.</li>
+        <li>Cases where long ocean transit times create operational costs within <a href="international.html">international shipping</a>.</li>
+      </ul>
+
+      <h2>Express Air vs. General Air Cargo</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Service Tier</th><th>Best For</th><th>Key Benefit</th></tr></thead>
+          <thead><tr><th>Service Tier</th><th>Best For</th><th>Key Feature</th></tr></thead>
           <tbody>
-            <tr><td><strong>Express Air Parcels</strong></td><td>Documents, samples, urgent boxes</td><td>Priority flight allocation &amp; fast delivery</td></tr>
-            <tr><td><strong>General Air Cargo</strong></td><td>Commercial cartons, spare parts, light equipment</td><td>Balanced SAR rate for medium weights</td></tr>
-            <tr><td><strong>Airport-to-Door Support</strong></td><td>Importers needing customs &amp; final delivery</td><td>Coordinated clearance with destination agents</td></tr>
+            <tr><td><strong>Express Air Parcels</strong></td><td>Documents, samples, urgent boxes</td><td>Fast door-to-door handling &amp; tracking</td></tr>
+            <tr><td><strong>General Air Cargo (AWB)</strong></td><td>Commercial cartons, spare parts, equipment</td><td>Balanced SAR pricing &amp; Airport-to-Airport or Door support via <a href="cargo-shipping.html">cargo shipping</a></td></tr>
+            <tr><td><strong>Protected Electronics</strong></td><td>Sensitive devices &amp; fragile parts</td><td>Double inner cushioning &amp; pre-declared battery rules</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How Chargeable Weight Is Calculated</h2>
+      <div class="formula-box">Volumetric Weight (kg) = (Length × Width × Height in cm) ÷ 5000 (Express) or 6000 (Cargo)</div>
+      <ol>
+        <li><strong>Actual Gross Weight:</strong> Total packed weight measured on a scale in kilograms.</li>
+        <li><strong>Volumetric Weight:</strong> Reflects the space your carton occupies inside the aircraft. Airlines bill whichever weight is higher.</li>
+      </ol>
+      <p><strong>Simple example:</strong> A light carton weighing 4 kg on the scale with dimensions of 60 × 50 × 40 cm will be billed at its higher volumetric weight in SAR. Removing empty space inside the box directly reduces cost.</p>
+
+      <h2>Required Documents &amp; Safety Rules</h2>
+      <ul>
+        <li><strong>Complete shipper &amp; consignee details:</strong> Legal name matching ID/CR, active phone number at destination, and exact address or airport code.</li>
+        <li><strong>Detailed packing list:</strong> Itemized description, quantities, and declared values.</li>
+        <li><strong>Commercial invoice &amp; certificate of origin:</strong> Required for commercial and dutiable shipments.</li>
+        <li><strong>Restricted &amp; prohibited items:</strong> Flammable goods, compressed gases, loose lithium batteries, and undeclared liquids are prohibited under air safety regulations.</li>
+      </ul>
+
+      <h2>Common Mistakes That Delay or Increase Air Freight Costs</h2>
+      <ul class="warn-box">
+        <li>Using oversized cartons for lightweight items, inflating volumetric weight unnecessarily.</li>
+        <li>Sealing boxes tightly before inspection without attaching a clear itemized list.</li>
+        <li>Placing receiver contact labels on only one side of the carton.</li>
+        <li>Failing to declare lithium batteries, perfumes, or liquids in advance.</li>
+      </ul>
+
       <div class="callout">
-        Share carton dimensions (cm), actual weight (kg), and destination airport to get a SAR quote: <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a>
+        Share carton dimensions (cm), actual weight (kg), and destination airport to get an initial SAR quote: <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a>
       </div>
 
       <h2>Frequently Asked Questions (FAQ)</h2>
       <div class="faq-item">
-        <h3>1. How is air freight chargeable weight calculated?</h3>
-        <p>Airlines compare actual gross weight against volumetric weight ((L × W × H cm) ÷ 6000) and bill the higher value.</p>
+        <h3>1. How can I reduce air freight costs from Riyadh?</h3>
+        <p>Choose sturdy cartons sized tightly to your items to minimize volumetric weight, and consolidate multiple parcels into one shipment whenever possible.</p>
       </div>
       <div class="faq-item">
-        <h3>2. Which Saudi airports do you ship from?</h3>
+        <h3>2. How is air freight chargeable weight calculated?</h3>
+        <p>Airlines compare actual gross weight against volumetric weight ((L × W × H cm) ÷ 5000 for express or 6000 for general air cargo) and bill the higher value.</p>
+      </div>
+      <div class="faq-item">
+        <h3>3. Which Saudi airports do you ship from?</h3>
         <p>We coordinate air exports from Riyadh (RUH), Jeddah (JED), and Dammam (DMM) airports.</p>
+      </div>
+      <div class="faq-item">
+        <h3>4. What details should I send on WhatsApp for a quote?</h3>
+        <p>Send destination country/city, item description, estimated weight, and box dimensions (L × W × H cm) to 0530395663.</p>
       </div>
 
       <div class="final-cta">
         <h2>Ready to Ship by Air?</h2>
-        <p>Contact Fadi Transport now to verify item eligibility, flight schedules, and SAR pricing.</p>
+        <p>Contact Fadi Transport now to verify item eligibility, volumetric weight, and SAR pricing.</p>
         <div class="cta-row" style="justify-content:center; margin-top:16px;">
           <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn btn-call">📞 Call: 0530395663</a>
           <a href="https://wa.me/966530395663?text=Hello%20Fadi%20Transport%2C%20I%20want%20to%20book%20air%20freight." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="btn btn-wa">💬 Direct WhatsApp</a>
@@ -380,12 +428,19 @@
     </article>
   </main>
 
+  <div class="sticky-mobile-cta">
+    <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="sticky-call">📞 0530395663</a>
+    <a href="https://wa.me/966530395663" target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="sticky-wa">💬 WhatsApp / واتساب</a>
+  </div>
+
   <footer>
     <span class="lang-ar">
       <a href="index.html">الرئيسية</a> |
       <a href="international.html">الشحن الدولي</a> |
       <a href="cargo-shipping.html">شحن البضائع</a> |
       <a href="sea-freight.html">الشحن البحري</a> |
+      <a href="land-freight.html">الشحن البري</a> |
+      <a href="wanet-riyadh.html">ونيت بالرياض</a> |
       <a href="privacy.html">سياسة الخصوصية</a>
     </span>
     <span class="lang-en">
@@ -393,6 +448,8 @@
       <a href="international.html">International</a> |
       <a href="cargo-shipping.html">Cargo Shipping</a> |
       <a href="sea-freight.html">Sea Freight</a> |
+      <a href="land-freight.html">Land Freight</a> |
+      <a href="wanet-riyadh.html">Pickup Riyadh</a> |
       <a href="privacy.html">Privacy Policy</a>
     </span>
   </footer>
