@@ -8,17 +8,21 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
 
+    // استبدل القيم الوهمية بمعرفات التحويل الفعلية من Google Ads قبل الإطلاق
+    const ADS_LABELS = {
+      call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+      whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
+    };
+
     function trackAdsConversion(actionKey) {
+      const sendTo = ADS_LABELS[actionKey];
+      if (!sendTo || sendTo.includes('_LABEL')) return;
       const k = 'fadi_conv_sea_' + actionKey;
       if (sessionStorage.getItem(k)) return;
       sessionStorage.setItem(k, '1');
       if (typeof gtag === 'function') {
-        const labels = {
-          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
-          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
-        };
         gtag('event', 'conversion', {
-          send_to: labels[actionKey] || labels.whatsapp,
+          send_to: sendTo,
           value: 0,
           currency: 'SAR'
         });
@@ -27,6 +31,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
   <title>شحن بحري من جدة | Sea Freight FCL &amp; LCL Saudi Arabia — فدي للنقليات</title>
   <meta name="description" content="شحن بحري من جدة: دليلك لاختيار حاويات 20 و40 قدم، الشحن الجزئي LCL وحساب CBM، وإجراءات التصدير عبر ميناء جدة الإسلامي. تواصل: 0530395663." />
   <meta name="keywords" content="شحن بحري من جدة، حاوية 20 قدم، حاوية 40 قدم، حساب CBM، شحن جزئي LCL، ميناء جدة الإسلامي، sea freight Saudi Arabia, Fadi Transport" />
@@ -46,6 +51,14 @@
         "author": { "@type": "Organization", "name": "فدي للنقليات | Fadi Transport" },
         "publisher": { "@type": "Organization", "name": "فدي للنقليات | Fadi Transport" },
         "mainEntityOfPage": "https://fadi-transport.vercel.app/sea-freight.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://fadi-transport.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "الشحن الدولي", "item": "https://fadi-transport.vercel.app/international.html" },
+          { "@type": "ListItem", "position": 3, "name": "الشحن البحري", "item": "https://fadi-transport.vercel.app/sea-freight.html" }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -79,13 +92,12 @@
   <style>
     :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --bg:#f8fafc; --white:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --ocean:#0369a1; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; padding-bottom:76px; }
     header { background:#fff; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(14,30,54,0.06); }
-    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:nowrap; gap:10px; overflow-x:auto; scrollbar-width:none; }
-    .nav-bar::-webkit-scrollbar { display:none; }
+    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .brand { text-decoration:none; color:var(--navy); font-weight:900; font-size:19px; white-space:nowrap; flex-shrink:0; }
     .brand span { color:#9a7324; font-size:11.5px; margin-inline-start:6px; }
-    .nav-links { display:flex; align-items:center; gap:13px; flex-wrap:nowrap; }
+    .nav-links { display:flex; align-items:center; gap:13px; flex-wrap:wrap; }
     .nav-links a { color:var(--navy); text-decoration:none; font-weight:800; font-size:13.5px; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { color:#b48224; }
     .lang-btn {
@@ -126,6 +138,7 @@
     h2:first-child { margin-top:0; }
     h3 { color:#0369a1; font-size:17px; font-weight:900; margin:16px 0 6px; }
     p { margin-bottom:13px; color:#1e293b; font-size:15px; }
+    p a, li a { color:#1e3a8a; font-weight:800; text-decoration:underline; }
     ul, ol { margin:8px 0 16px 22px; color:#1e293b; }
     li { margin-bottom:6px; font-size:14.5px; }
 
@@ -137,6 +150,10 @@
     .cmp-box strong { display:block; color:var(--navy); margin-bottom:4px; font-size:15px; }
     .warn-box { background:#fef2f2; border:1.5px solid #fecaca; border-radius:12px; padding:15px 24px; margin:12px 0 18px; }
     .warn-box li { color:#7f1d1d; }
+
+    .related-box { margin-top:24px; padding:18px 20px; border:1.5px solid var(--border); border-inline-start:4px solid var(--gold); background:#f8fafc; border-radius:12px; }
+    .related-box strong { display:block; color:var(--navy); margin-bottom:10px; font-size:16px; }
+    .related-box ul { margin:0 18px; line-height:2; }
 
     .table-wrap { overflow-x:auto; margin:18px 0; }
     table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
@@ -151,6 +168,12 @@
     .final-cta { background:linear-gradient(135deg,#0e1e36,#081224); color:#fff; padding:28px; border-radius:14px; text-align:center; margin-top:32px; border:2px solid var(--gold); }
     .final-cta h2 { color:var(--gold-bright); border:none; margin:0 0 10px; padding:0; }
     .final-cta p { color:#e2e8f0; }
+
+    .sticky-mobile-cta { display:none; position:fixed; bottom:0; left:0; right:0; z-index:200; background:var(--navy-dark); border-top:2px solid var(--gold); padding:8px 12px; gap:8px; }
+    @media (max-width:768px) { .sticky-mobile-cta { display:flex; } }
+    .sticky-mobile-cta a { flex:1; text-align:center; padding:10px; border-radius:8px; font-weight:900; text-decoration:none; font-size:14px; }
+    .sticky-call { background:var(--gold); color:var(--navy-dark); }
+    .sticky-wa { background:#15803d; color:#fff; }
 
     footer { text-align:center; padding:24px 16px; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
@@ -173,6 +196,8 @@
         <a href="cargo-shipping.html" class="lang-en">Cargo Shipping</a>
         <a href="sea-freight.html" class="active lang-ar">الشحن البحري</a>
         <a href="sea-freight.html" class="active lang-en">Sea Freight</a>
+        <a href="land-freight.html" class="lang-ar">الشحن البري</a>
+        <a href="land-freight.html" class="lang-en">Land Freight</a>
         <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
       </nav>
     </div>
@@ -261,7 +286,7 @@
       <h2>متى يكون الشحن البحري من جدة هو الخيار الأنسب لك؟</h2>
       <ul>
         <li>عند شحن كميات تجارية كبيرة أو بضائع معبأة على طبليات (بالتات) لا يكون الشحن الجوي مجدياً لها من حيث التكلفة.</li>
-        <li>عند إرسال أثاث منزلي كامل أو منقولات شخصية عبر البحر إلى دول عربية أو آسيوية أو دولية.</li>
+        <li>عند إرسال أثاث منزلي كامل أو منقولات شخصية عبر البحر إلى دول عربية أو آسيوية أو دولية ضمن <a href="international.html">الشحن الدولي</a>.</li>
         <li>عند وجود مرونة زمنية تسمح بانتظار مدة الإبحار والتخليص الجمركي مقابل توفير مالي ملموس في تكلفة الشحن بالريال السعودي (ر.س).</li>
         <li>عند التعامل مع شحنات ثقيلة جداً أو ذات أبعاد غير قياسية لا تتناسب مع قيود الطائرات أو الشاحنات العادية.</li>
       </ul>
@@ -300,9 +325,9 @@
       <h2>خطوات تنفيذ شحنة بحرية من جدة والمستندات المطلوبة</h2>
       <ol>
         <li><strong>فرز البضاعة وتحديد نوعها:</strong> تجارية جديدة أم منقولات شخصية مستعملة، وتجهيز قائمة المحتويات التفصيلية (Packing List).</li>
-        <li><strong>التغليف البحري المقاوم للرطوبة والاهتزاز:</strong> كراتين مقواة مزدوجة، طبليات خشبية (بالتات) معالجة ومغلفة بالاسترتش الصناعي، وتثبيت الشحنات جيداً داخل الحاوية.</li>
+        <li><strong>التغليف البحري المقاوم للرطوبة والاهتزاز:</strong> كراتين مقواة مزدوجة ومستلزمات حماية من <a href="store.html">متجر مواد التغليف</a>، طبليات خشبية (بالتات) معالجة ومغلفة بالاسترتش الصناعي، أو اتباع دليل <a href="furniture-protection-wrap.html">تغليف وحماية الأثاث</a>.</li>
         <li><strong>تجهيز المستندات الأساسية:</strong> بوليصة الشحن البحري (Bill of Lading)، الفاتورة التجارية أو كشف المحتويات، شهادة المنشأ والبيان الجمركي، وبيانات المرسل والمستلم الكاملة.</li>
-        <li><strong>النقل البري إلى الميناء واستكمال التخليص:</strong> نقل الشحنة من موقعك في جدة أو من الرياض إلى الميناء أو مستودعات التجميع البحرية.</li>
+        <li><strong>النقل البري إلى الميناء واستكمال التخليص:</strong> نقل الشحنة من موقعك في جدة أو من الرياض عبر <a href="land-freight.html">الشحن البري</a> إلى الميناء أو مستودعات التجميع البحرية.</li>
       </ol>
 
       <h2>أخطاء شائعة ترفع تكلفة الشحن البحري وتسبّب رسوم أرضيات</h2>
@@ -322,6 +347,18 @@
       <div class="faq-item"><h3>س: هل يمكن نقل البضائع من الرياض إلى جدة ثم شحنها بحرياً؟</h3><p>ج: نعم، يمكن ترتيب النقل البري من الرياض إلى جدة وتجهيز التغليف البحري والتنسيق لإدخال الشحنة إلى مستودعات التجميع أو الميناء.</p></div>
       <div class="faq-item"><h3>س: ما البيانات المطلوبة لطلب تسعيرة شحن بحري؟</h3><p>ج: أرسل نوع البضاعة أو الأثاث، الوزن والأبعاد التقريبية (أو عدد البالتات/الكراتين)، ميناء الوصول، وهل تحتاج تغليفاً ونقلاً داخلياً عبر واتساب على الرقم 0530395663.</p></div>
 
+      <div class="related-box">
+        <strong>روابط داخلية ذات صلة من فدي للنقليات:</strong>
+        <ul>
+          <li><a href="international.html">الشحن الدولي للبنان والأردن والخليج</a></li>
+          <li><a href="land-freight.html">الشحن البري من الرياض وبين المدن</a></li>
+          <li><a href="cargo-shipping.html">شحن البضائع التجارية والباليتات</a></li>
+          <li><a href="store.html">متجر مواد التغليف والكراتين</a></li>
+          <li><a href="furniture-protection-wrap.html">تغليف وحماية الأثاث قبل الشحن</a></li>
+          <li><a href="carpenter-assembly.html">فك وتركيب وتغليف الأثاث بالرياض</a></li>
+        </ul>
+      </div>
+
       <div class="final-cta">
         <h2>جاهز لحجز شحنتك البحرية من جدة؟</h2>
         <p>تواصل مع فدي للنقليات الآن لتنسيق الحاوية والتغليف البحري والمستندات.</p>
@@ -334,7 +371,7 @@
 
     <article class="lang-en">
       <h2>Container Sizes &amp; Consolidation Options</h2>
-      <p>Ocean freight is the best choice when shipping full apartments, villas, vehicles combined with furniture, or heavy commercial pallets.</p>
+      <p>Ocean freight is the best choice when shipping full apartments, villas, vehicles combined with furniture, or heavy commercial pallets. Combine with our <a href="land-freight.html">inland trucking</a> from Riyadh to Jeddah Islamic Port or Dammam.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Container / Service</th><th>Approx. Volume</th><th>Best For</th></tr></thead>
@@ -349,7 +386,7 @@
       <div class="formula-box">CBM = Length (m) × Width (m) × Height (m)</div>
 
       <div class="callout">
-        Share your pickup city, destination port, and cargo dimensions/photos to get a SAR ocean freight estimate: <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a>
+        Share your pickup city, destination port, and cargo dimensions/photos to get a SAR ocean freight estimate: <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a> — or order packing supplies from our <a href="store.html">Packing Store</a>.
       </div>
 
       <h2>Sea Freight Checklist</h2>
@@ -369,6 +406,16 @@
         <p>We coordinate ocean exports through Jeddah Islamic Port and King Abdulaziz Port in Dammam with inland pickup across Saudi Arabia.</p>
       </div>
 
+      <div class="related-box">
+        <strong>Related Guides from Fadi Transport:</strong>
+        <ul>
+          <li><a href="international.html">International Shipping (Lebanon, Jordan &amp; GCC)</a></li>
+          <li><a href="land-freight.html">Land Freight &amp; Intercity Trucking</a></li>
+          <li><a href="cargo-shipping.html">Commercial Cargo &amp; Pallets</a></li>
+          <li><a href="store.html">Packing Store</a></li>
+        </ul>
+      </div>
+
       <div class="final-cta">
         <h2>Ready to Book Ocean Freight?</h2>
         <p>Contact Fadi Transport now to coordinate inland pickup, container booking, and customs documentation.</p>
@@ -380,10 +427,16 @@
     </article>
   </main>
 
+  <div class="sticky-mobile-cta">
+    <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="sticky-call">📞 0530395663</a>
+    <a href="https://wa.me/966530395663" target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="sticky-wa">💬 WhatsApp / واتساب</a>
+  </div>
+
   <footer>
     <span class="lang-ar">
       <a href="index.html">الرئيسية</a> |
       <a href="international.html">الشحن الدولي</a> |
+      <a href="land-freight.html">الشحن البري</a> |
       <a href="cargo-shipping.html">شحن البضائع</a> |
       <a href="store.html">المتجر</a> |
       <a href="privacy.html">سياسة الخصوصية</a>
@@ -391,8 +444,8 @@
     <span class="lang-en">
       <a href="index.html">Home</a> |
       <a href="international.html">International</a> |
+      <a href="land-freight.html">Land Freight</a> |
       <a href="cargo-shipping.html">Cargo Shipping</a> |
-      <a href="air-freight.html">Air Freight</a> |
       <a href="privacy.html">Privacy Policy</a>
     </span>
   </footer>
