@@ -8,17 +8,21 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
 
+    // استبدل القيم الوهمية بمعرفات التحويل الفعلية من Google Ads قبل الإطلاق
+    const ADS_LABELS = {
+      call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+      whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
+    };
+
     function trackAdsConversion(actionKey) {
+      const sendTo = ADS_LABELS[actionKey];
+      if (!sendTo || sendTo.includes('_LABEL')) return;
       const k = 'fadi_conv_cargo_' + actionKey;
       if (sessionStorage.getItem(k)) return;
       sessionStorage.setItem(k, '1');
       if (typeof gtag === 'function') {
-        const labels = {
-          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
-          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
-        };
         gtag('event', 'conversion', {
-          send_to: labels[actionKey] || labels.whatsapp,
+          send_to: sendTo,
           value: 0,
           currency: 'SAR'
         });
@@ -27,6 +31,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
   <title>شحن بضائع من جدة والرياض | Cargo Shipping Saudi Arabia — فدي للنقليات</title>
   <meta name="description" content="شحن بضائع من جدة والرياض داخلياً ودولياً للخليج والأردن ولبنان والعالم. شحن جزئي، ونيت، دينا، تريلا، بحري وجوي مع التخليص الجمركي. تواصل 0530395663." />
   <meta name="keywords" content="شحن بضائع من جدة والرياض، شحن بضائع تجارية السعودية، cargo shipping Saudi Arabia, commercial freight Riyadh, pallet shipping Jeddah, Fadi Transport" />
@@ -46,6 +51,14 @@
         "author": { "@type": "Organization", "name": "فدي للنقليات | Fadi Transport" },
         "publisher": { "@type": "Organization", "name": "فدي للنقليات | Fadi Transport" },
         "mainEntityOfPage": "https://fadi-transport.vercel.app/cargo-shipping.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://fadi-transport.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "الشحن الدولي", "item": "https://fadi-transport.vercel.app/international.html" },
+          { "@type": "ListItem", "position": 3, "name": "شحن البضائع", "item": "https://fadi-transport.vercel.app/cargo-shipping.html" }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -79,13 +92,12 @@
   <style>
     :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --bg:#f8fafc; --white:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --blue:#1d4ed8; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; padding-bottom:76px; }
     header { background:#fff; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(14,30,54,0.06); }
-    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:nowrap; gap:10px; overflow-x:auto; scrollbar-width:none; }
-    .nav-bar::-webkit-scrollbar { display:none; }
+    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .brand { text-decoration:none; color:var(--navy); font-weight:900; font-size:19px; white-space:nowrap; flex-shrink:0; }
     .brand span { color:#9a7324; font-size:11.5px; margin-inline-start:6px; }
-    .nav-links { display:flex; align-items:center; gap:13px; flex-wrap:nowrap; }
+    .nav-links { display:flex; align-items:center; gap:13px; flex-wrap:wrap; }
     .nav-links a { color:var(--navy); text-decoration:none; font-weight:800; font-size:13.5px; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { color:#b48224; }
     .lang-btn {
@@ -126,6 +138,7 @@
     h2:first-child { margin-top:0; }
     h3 { color:#1e3a8a; font-size:17px; font-weight:900; margin:16px 0 6px; }
     p { margin-bottom:13px; color:#1e293b; font-size:15px; }
+    p a, li a { color:#1e3a8a; font-weight:800; text-decoration:underline; }
     ul, ol { margin:8px 0 16px 22px; color:#1e293b; }
     li { margin-bottom:6px; font-size:14.5px; }
 
@@ -136,6 +149,10 @@
     .cmp-box strong { display:block; color:var(--navy); margin-bottom:4px; font-size:15px; }
     .warn-box { background:#fef2f2; border:1.5px solid #fecaca; border-radius:12px; padding:15px 24px; margin:12px 0 18px; }
     .warn-box li { color:#7f1d1d; }
+
+    .related-box { margin-top:24px; padding:18px 20px; border:1.5px solid var(--border); border-inline-start:4px solid var(--gold); background:#f8fafc; border-radius:12px; }
+    .related-box strong { display:block; color:var(--navy); margin-bottom:10px; font-size:16px; }
+    .related-box ul { margin:0 18px; line-height:2; }
 
     .table-wrap { overflow-x:auto; margin:18px 0; }
     table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
@@ -150,6 +167,12 @@
     .final-cta { background:linear-gradient(135deg,#0e1e36,#081224); color:#fff; padding:28px; border-radius:14px; text-align:center; margin-top:32px; border:2px solid var(--gold); }
     .final-cta h2 { color:var(--gold-bright); border:none; margin:0 0 10px; padding:0; }
     .final-cta p { color:#e2e8f0; }
+
+    .sticky-mobile-cta { display:none; position:fixed; bottom:0; left:0; right:0; z-index:200; background:var(--navy-dark); border-top:2px solid var(--gold); padding:8px 12px; gap:8px; }
+    @media (max-width:768px) { .sticky-mobile-cta { display:flex; } }
+    .sticky-mobile-cta a { flex:1; text-align:center; padding:10px; border-radius:8px; font-weight:900; text-decoration:none; font-size:14px; }
+    .sticky-call { background:var(--gold); color:var(--navy-dark); }
+    .sticky-wa { background:#15803d; color:#fff; }
 
     footer { text-align:center; padding:24px 16px; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
@@ -170,6 +193,10 @@
         <a href="international.html" class="lang-en">International</a>
         <a href="cargo-shipping.html" class="active lang-ar">شحن البضائع</a>
         <a href="cargo-shipping.html" class="active lang-en">Cargo Shipping</a>
+        <a href="land-freight.html" class="lang-ar">الشحن البري</a>
+        <a href="land-freight.html" class="lang-en">Land Freight</a>
+        <a href="sea-freight.html" class="lang-ar">الشحن البحري</a>
+        <a href="sea-freight.html" class="lang-en">Sea Freight</a>
         <a href="store.html" class="lang-ar">المتجر</a>
         <a href="store.html" class="lang-en">Store</a>
         <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
@@ -262,13 +289,13 @@
       <h2>أولاً: الفرق التشغيلي بين الشحن من الرياض والشحن من جدة</h2>
       <h3>1. شحن البضائع من الرياض</h3>
       <ul>
-        <li>نقطة انطلاق مثالية للتوزيع البري السريع نحو مناطق المملكة (الشرقية، القصيم، الشمال، الجنوب، والغربية).</li>
-        <li>قاعدة أساسية للشحن البري الدولي نحو دول الخليج العربي (الإمارات، قطر، الكويت، البحرين، عُمان) وكذلك نحو الأردن ولبنان والعراق.</li>
+        <li>نقطة انطلاق مثالية للتوزيع البري السريع نحو مناطق المملكة (الشرقية، القصيم، الشمال، الجنوب، والغربية) عبر <a href="land-freight.html">الشحن البري</a>.</li>
+        <li>قاعدة أساسية للشحن البري الدولي ضمن <a href="international.html">الشحن الدولي</a> نحو دول الخليج العربي (الإمارات، قطر، الكويت، البحرين، عُمان) وكذلك نحو الأردن ولبنان والعراق.</li>
         <li>يناسب المستودعات المركزية، مصانع التوزيع، والمتاجر التي تدير مخزونها من وسط المملكة.</li>
       </ul>
       <h3>2. شحن البضائع من جدة</h3>
       <ul>
-        <li>مركز حيوي للبضائع الواردة عبر ميناء جدة الإسلامي والمناطق الصناعية في المنطقة الغربية.</li>
+        <li>مركز حيوي للبضائع الواردة عبر ميناء جدة الإسلامي والمناطق الصناعية في المنطقة الغربية مع ربط مباشر بـ <a href="sea-freight.html">الشحن البحري</a>.</li>
         <li>يخدم بمرونة عالية حركة البضائع المتجهة إلى مكة المكرمة، المدينة المنورة، الطائف، ينبع، والمنطقة الجنوبية، إضافة إلى الربط المستمر مع الرياض والشرقية.</li>
         <li>يسهّل نقل الدفعات التجارية بعد التخليص إلى المستودعات أو نقاط البيع في مختلف المناطق.</li>
       </ul>
@@ -276,7 +303,7 @@
       <h2>ثانياً: أنواع مركبات وأنماط شحن البضائع المتاحة</h2>
       <ol>
         <li><strong>الشحن الجزئي (التجميعي للطرود والبالتات):</strong> يناسب الشحنات المتوسطة والصغيرة (كرتون، كرتونين، أو عدة طبليات/بالتات) حيث تُحتسب التكلفة بالريال السعودي (ر.س) وفق الوزن أو المساحة المشغولة دون الحاجة لحجز شاحنة كاملة.</li>
-        <li><strong>النقل الخفيف بالونيت للطلبات العاجلة داخل المدن:</strong> خيار سريع لتوزيع البضائع الخفيفة والطرود بين المستودعات والمحلات داخل أحياء الرياض أو جدة والوصول إلى الشوارع التجارية الضيقة.</li>
+        <li><strong>النقل الخفيف بالونيت للطلبات العاجلة داخل المدن:</strong> خيار سريع عبر <a href="wanet-riyadh.html">ونيت بالرياض</a> لتوزيع البضائع الخفيفة والطرود بين المستودعات والمحلات والوصول إلى الشوارع التجارية الضيقة.</li>
         <li><strong>سيارات دينا (صندوق مغلق أو شبك):</strong> مناسبة للدفعات التجارية المتوسطة، الأجهزة، المواد الغذائية الجافة، والأثاث التجاري بين المدن.</li>
         <li><strong>التريلات والشاحنات الكبيرة (حمولة كاملة):</strong> مخصصة للشحنات الضخمة، خطوط الإمداد المستمرة بين جدة والرياض، أو التصدير البري المباشر للخارج.</li>
       </ol>
@@ -292,7 +319,7 @@
       <ul>
         <li><strong>كشف محتويات واضح (Packing List):</strong> يحدد عدد الكراتين أو الطبليات ونوع البضاعة بدقة.</li>
         <li><strong>فواتير الشراء أو الفواتير الضريبية/التجارية:</strong> ضرورية لإثبات ملكية البضاعة وقيمتها، خاصة في النقل بين المدن أو عند العبور الجمركي الدولي.</li>
-        <li><strong>التغليف الصناعي المحكم:</strong> استخدام كراتين متينة مزدوجة الطبقات، رول استرتش لتثبيت الحمولة، وفواصل كرتونية أو فقاعات هواء للقطع القابلة للكسر.</li>
+        <li><strong>التغليف الصناعي المحكم:</strong> استخدام كراتين متينة مزدوجة الطبقات، رول استرتش لتثبيت الحمولة، وفواصل كرتونية أو فقاعات هواء من <a href="store.html">متجر مواد التغليف</a> أو عبر دليل <a href="furniture-protection-wrap.html">تغليف وحماية المنقولات</a>.</li>
         <li><strong>تحديد آلية التحميل والتنزيل:</strong> توضيح ما إذا كان الموقع يتطلب عمال تحميل وتنزيل أم أن التحميل يتم برافعة شوكية (فوركلفت).</li>
       </ul>
 
@@ -321,6 +348,18 @@
       <div class="faq-item"><h3>س: كيف يتم حساب تكلفة شحن البضائع؟</h3><p>ج: تُحدَّد التكلفة بالريال السعودي (ر.س) بناءً على المسافة، نوع المركبة أو الحيز المشغول، الوزن الفعلي أو الحجمي، وخدمات التحميل أو التغليف الإضافية.</p></div>
       <div class="faq-item"><h3>س: ما البيانات المطلوبة لطلب شاحنة أو تسعير شحنة بضائع؟</h3><p>ج: أرسل مدينة الانطلاق والوجهة، نوع البضاعة، عدد الكراتين أو البالتات، والوزن التقريبي عبر واتساب على الرقم 0530395663.</p></div>
 
+      <div class="related-box">
+        <strong>روابط داخلية ذات صلة من فدي للنقليات:</strong>
+        <ul>
+          <li><a href="international.html">الشحن الدولي للبنان والأردن والخليج</a></li>
+          <li><a href="land-freight.html">الشحن البري من الرياض وبين المدن</a></li>
+          <li><a href="sea-freight.html">الشحن البحري والحاويات من جدة</a></li>
+          <li><a href="wanet-riyadh.html">ونيت بالرياض لتوزيع الطرود الخفيفة</a></li>
+          <li><a href="store.html">متجر مواد التغليف والكراتين</a></li>
+          <li><a href="furniture-protection-wrap.html">تغليف وحماية المنقولات قبل الشحن</a></li>
+        </ul>
+      </div>
+
       <div class="final-cta">
         <h2>جاهز لشحن بضاعتك من جدة أو الرياض؟</h2>
         <p>تواصل مع فدي للنقليات الآن لتحديد الموعد والتسعيرة بالريال السعودي.</p>
@@ -338,15 +377,15 @@
         <table>
           <thead><tr><th>Freight Mode</th><th>Best For</th><th>Key Advantage</th></tr></thead>
           <tbody>
-            <tr><td><strong>Sea Cargo (FCL / LCL)</strong></td><td>20ft/40ft containers, heavy pallets, bulk commercial goods</td><td>Lowest cost per CBM for large volumes</td></tr>
-            <tr><td><strong>Land Cargo (FTL / LTL)</strong></td><td>GCC, Jordan, Iraq, and regional cross-border freight</td><td>Direct door-to-door trucking with flexible loading</td></tr>
+            <tr><td><strong><a href="sea-freight.html">Sea Cargo (FCL / LCL)</a></strong></td><td>20ft/40ft containers, heavy pallets, bulk commercial goods</td><td>Lowest cost per CBM for large volumes</td></tr>
+            <tr><td><strong><a href="land-freight.html">Land Cargo (FTL / LTL)</a></strong></td><td>GCC, Jordan, Iraq, and regional cross-border freight</td><td>Direct door-to-door trucking with flexible loading</td></tr>
             <tr><td><strong>Air Cargo</strong></td><td>Urgent commercial orders, spare parts, and samples</td><td>Fastest transit time to global airports</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="callout">
-        Need a quick quotation in SAR? Send pickup city, destination, weight/dimensions (or CBM), and cargo photos to <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a>.
+        Need a quick quotation in SAR? Send pickup city, destination, weight/dimensions (or CBM), and cargo photos to <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a> — or order packing supplies from our <a href="store.html">Packing Store</a>.
       </div>
 
       <h2>Required Export Documents</h2>
@@ -367,6 +406,17 @@
         <p>Pricing depends on freight mode (FCL, LCL/CBM, FTL, or air volumetric weight), pickup city, destination, and customs clearance needs.</p>
       </div>
 
+      <div class="related-box">
+        <strong>Related Guides from Fadi Transport:</strong>
+        <ul>
+          <li><a href="international.html">International Shipping (Lebanon, Jordan &amp; GCC)</a></li>
+          <li><a href="land-freight.html">Land Freight &amp; Intercity Trucking</a></li>
+          <li><a href="sea-freight.html">Sea Freight &amp; Containers</a></li>
+          <li><a href="wanet-riyadh.html">Pickup Truck in Riyadh</a></li>
+          <li><a href="store.html">Packing Store</a></li>
+        </ul>
+      </div>
+
       <div class="final-cta">
         <h2>Ready to Move Your Cargo?</h2>
         <p>Contact Fadi Transport now for scheduling and a clear SAR quotation.</p>
@@ -378,16 +428,25 @@
     </article>
   </main>
 
+  <div class="sticky-mobile-cta">
+    <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="sticky-call">📞 0530395663</a>
+    <a href="https://wa.me/966530395663" target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="sticky-wa">💬 WhatsApp / واتساب</a>
+  </div>
+
   <footer>
     <span class="lang-ar">
       <a href="index.html">الرئيسية</a> |
       <a href="international.html">الشحن الدولي</a> |
+      <a href="land-freight.html">الشحن البري</a> |
+      <a href="sea-freight.html">الشحن البحري</a> |
       <a href="store.html">المتجر</a> |
       <a href="privacy.html">سياسة الخصوصية</a>
     </span>
     <span class="lang-en">
       <a href="index.html">Home</a> |
       <a href="international.html">International</a> |
+      <a href="land-freight.html">Land Freight</a> |
+      <a href="sea-freight.html">Sea Freight</a> |
       <a href="store.html">Store</a> |
       <a href="privacy.html">Privacy Policy</a>
     </span>
