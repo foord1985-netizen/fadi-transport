@@ -8,17 +8,21 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
 
+    // استبدل القيم الوهمية بمعرفات التحويل الفعلية من Google Ads قبل الإطلاق
+    const ADS_LABELS = {
+      call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+      whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
+    };
+
     function trackAdsConversion(actionKey) {
+      const sendTo = ADS_LABELS[actionKey];
+      if (!sendTo || sendTo.includes('_LABEL')) return;
       const k = 'fadi_conv_land_' + actionKey;
       if (sessionStorage.getItem(k)) return;
       sessionStorage.setItem(k, '1');
       if (typeof gtag === 'function') {
-        const labels = {
-          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
-          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
-        };
         gtag('event', 'conversion', {
-          send_to: labels[actionKey] || labels.whatsapp,
+          send_to: sendTo,
           value: 0,
           currency: 'SAR'
         });
@@ -27,6 +31,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
   <title>شحن بري من الرياض | Land Freight GCC &amp; Regional Trucking — فدي للنقليات</title>
   <meta name="description" content="شحن بري من الرياض داخلياً بالونيت ودينا وبين المدن ودولياً إلى الخليج والأردن ولبنان والعراق. شحن جزئي وكامل مع حساب التكلفة بالريال السعودي. تواصل: 0530395663." />
   <meta name="keywords" content="شحن بري من الرياض، نقل بضائع بري السعودية، ونيت توصيل الرياض، دينا نقل، شحن بري للخليج والأردن، land freight Saudi Arabia, GCC trucking Riyadh, Fadi Transport" />
@@ -87,13 +92,12 @@
   <style>
     :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --bg:#f8fafc; --white:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --road:#b45309; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; padding-bottom:76px; }
     header { background:#fff; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(14,30,54,0.06); }
-    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:nowrap; gap:10px; overflow-x:auto; scrollbar-width:none; }
-    .nav-bar::-webkit-scrollbar { display:none; }
+    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .brand { text-decoration:none; color:var(--navy); font-weight:900; font-size:19px; white-space:nowrap; flex-shrink:0; }
     .brand span { color:#9a7324; font-size:11.5px; margin-inline-start:6px; }
-    .nav-links { display:flex; align-items:center; gap:13px; flex-wrap:nowrap; }
+    .nav-links { display:flex; align-items:center; gap:13px; flex-wrap:wrap; }
     .nav-links a { color:var(--navy); text-decoration:none; font-weight:800; font-size:13.5px; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { color:#b48224; }
     .lang-btn {
@@ -134,6 +138,7 @@
     h2:first-child { margin-top:0; }
     h3 { color:#b45309; font-size:17px; font-weight:900; margin:16px 0 6px; }
     p { margin-bottom:13px; color:#1e293b; font-size:15px; }
+    p a, li a { color:#1e3a8a; font-weight:800; text-decoration:underline; }
     ul, ol { margin:8px 0 16px 22px; color:#1e293b; }
     li { margin-bottom:6px; font-size:14.5px; }
 
@@ -144,6 +149,10 @@
     .cmp-box strong { display:block; color:var(--navy); margin-bottom:4px; font-size:15px; }
     .warn-box { background:#fef2f2; border:1.5px solid #fecaca; border-radius:12px; padding:15px 24px; margin:12px 0 18px; }
     .warn-box li { color:#7f1d1d; }
+
+    .related-box { margin-top:24px; padding:18px 20px; border:1.5px solid var(--border); border-inline-start:4px solid var(--gold); background:#f8fafc; border-radius:12px; }
+    .related-box strong { display:block; color:var(--navy); margin-bottom:10px; font-size:16px; }
+    .related-box ul { margin:0 18px; line-height:2; }
 
     .table-wrap { overflow-x:auto; margin:18px 0; }
     table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
@@ -158,6 +167,12 @@
     .final-cta { background:linear-gradient(135deg,#0e1e36,#081224); color:#fff; padding:28px; border-radius:14px; text-align:center; margin-top:32px; border:2px solid var(--gold); }
     .final-cta h2 { color:var(--gold-bright); border:none; margin:0 0 10px; padding:0; }
     .final-cta p { color:#e2e8f0; }
+
+    .sticky-mobile-cta { display:none; position:fixed; bottom:0; left:0; right:0; z-index:200; background:var(--navy-dark); border-top:2px solid var(--gold); padding:8px 12px; gap:8px; }
+    @media (max-width:768px) { .sticky-mobile-cta { display:flex; } }
+    .sticky-mobile-cta a { flex:1; text-align:center; padding:10px; border-radius:8px; font-weight:900; text-decoration:none; font-size:14px; }
+    .sticky-call { background:var(--gold); color:var(--navy-dark); }
+    .sticky-wa { background:#15803d; color:#fff; }
 
     footer { text-align:center; padding:24px 16px; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
@@ -269,11 +284,11 @@
 
     <article class="lang-ar">
       <p>يُعد خيار <strong>شحن بري من الرياض</strong> العمود الفقري لحركة الطرود والبضائع والمنقولات في المملكة العربية السعودية، نظراً لموقع العاصمة في قلب الشبكة البرية التي تربط المناطق الداخلية بالموانئ والمنافذ الحدودية. وسواء كان الهدف توزيع دفعات تجارية داخل أحياء الرياض أو بين مدن المملكة، أو إرسال شحنات إقليمية نحو دول الخليج والأردن ولبنان والعراق، فإن النجاح يبدأ من اختيار المركبة أو النمط التشغيلي المناسب لطبيعة الحمولة، وضبط التغليف والمستندات قبل التحرك.</p>
-      <p>في هذا الدليل العملي نستعرض أبرز مسارات الشحن البري من الرياض ضمن منظومة <strong>فدي للنقليات</strong>، وكيفية المقارنة بين الشحن الجزئي والكامل، وأهم الضوابط التي تحمي الشحنة وتوضح التقدير بالريال السعودي (ر.س) دون خلط مع مشاريع أخرى كالديكور وبديل الرخام أو النجارة المستقلة أو باقات سلام 5G HomeFi Max.</p>
+      <p>في هذا الدليل العملي نستعرض أبرز مسارات الشحن البري من الرياض ضمن منظومة <strong>فدي للنقليات</strong>، وكيفية المقارنة بين الشحن الجزئي والكامل، وأهم الضوابط التي تحمي الشحنة وتوضح التقدير بالريال السعودي (ر.س).</p>
 
       <h2>شبكة المسارات البرية انطلاقاً من الرياض</h2>
       <h3>1. التوزيع الداخلي والنقل الخفيف بالونيت داخل الرياض</h3>
-      <p>يخدم الطلبات الحضرية السريعة في أحياء مثل العريجاء الوسطى وباقي قطاعات الرياض، وكذلك الربط المباشر بين المستودعات والمحلات أو نقاط الاستلام:</p>
+      <p>يخدم الطلبات الحضرية السريعة في أحياء الرياض المختلفة عبر خدمة <a href="wanet-riyadh.html">ونيت بالرياض</a>، وكذلك الربط المباشر بين المستودعات والمحلات أو نقاط الاستلام:</p>
       <ul>
         <li>مثالي للطرود المحدودة، الأغراض المغلفة، والدفعات التي تحتاج إلى مرونة في الشوارع الضيقة.</li>
         <li>يقلل زمن الانتظار مقارنة بالشاحنات الكبيرة عند عدم توفر ساحة تحميل واسعة.</li>
@@ -287,7 +302,7 @@
       </ul>
 
       <h3>3. الشحن البري الدولي من الرياض</h3>
-      <p>يُستخدم للوصول إلى الأسواق المجاورة عبر المنافذ البرية المعتمدة، بما في ذلك دول الخليج العربي (الإمارات، قطر، الكويت، البحرين، عُمان)، والأردن، ولبنان، والعراق:</p>
+      <p>يُستخدم للوصول إلى الأسواق المجاورة عبر المنافذ البرية المعتمدة ضمن <a href="international.html">الشحن الدولي</a>، بما في ذلك دول الخليج العربي (الإمارات، قطر، الكويت، البحرين، عُمان)، والأردن، ولبنان، والعراق:</p>
       <ul>
         <li>يتطلب مطابقة وصف الحمولة مع طبيعة العبور (شخصي أم تجاري) وتنسيق التسليم عند المنفذ أو الباب.</li>
       </ul>
@@ -310,7 +325,7 @@
       <h2>خطوات التجهيز قبل تحرك الشحنة من الرياض</h2>
       <ul>
         <li>إعداد قائمة محتويات واضحة (Packing List) وتجنب العبارات العامة مثل «أغراض متنوعة».</li>
-        <li>استخدام كراتين مقواة مزدوجة الطبقات، رول استرتش لتثبيت الحزم، ونايلون فقاعات للقطع الحساسة.</li>
+        <li>استخدام كراتين مقواة مزدوجة الطبقات، رول استرتش لتثبيت الحزم، ونايلون فقاعات للقطع الحساسة من <a href="store.html">متجر مواد التغليف</a> أو عبر دليل <a href="furniture-protection-wrap.html">تغليف وحماية الأثاث</a>.</li>
         <li>فصل المواد المقيدة أو الحساسة (كالبطاريات والسوائل القابلة للاشتعال) والإفصاح عنها مسبقاً.</li>
         <li>تثبيت بيانات المستلم كاملة: الاسم، رقم الجوال الفعّال، والعنوان الدقيق أو موقع الخريطة.</li>
       </ul>
@@ -332,6 +347,18 @@
       <div class="faq-item"><h3>س: ما الفرق بين الوزن الفعلي والوزن الحجمي في النقل البري؟</h3><p>ج: الوزن الفعلي هو وزن الشحنة على الميزان، بينما يعكس الوزن الحجمي المساحة التي تشغلها الكراتين الكبيرة داخل المركبة.</p></div>
       <div class="faq-item"><h3>س: كيف أبدأ طلب تسعير شحن بري عبر واتساب؟</h3><p>ج: أرسل مدينة أو حي الاستلام في الرياض، مدينة الوصول، نوع الحمولة، والأبعاد أو الوزن التقريبي على الرقم 0530395663.</p></div>
 
+      <div class="related-box">
+        <strong>روابط داخلية ذات صلة من فدي للنقليات:</strong>
+        <ul>
+          <li><a href="international.html">الشحن الدولي للبنان والأردن والخليج</a></li>
+          <li><a href="cargo-shipping.html">شحن البضائع التجارية والباليتات</a></li>
+          <li><a href="sea-freight.html">الشحن البحري والحاويات</a></li>
+          <li><a href="wanet-riyadh.html">ونيت بالرياض لنقل الطرود والمستلزمات</a></li>
+          <li><a href="store.html">متجر مواد التغليف والكراتين</a></li>
+          <li><a href="carpenter-assembly.html">فك وتركيب وتغليف الأثاث بالرياض</a></li>
+        </ul>
+      </div>
+
       <div class="final-cta">
         <h2>جاهز لتحريك شحنتك البرية من الرياض؟</h2>
         <p>تواصل مع فدي للنقليات الآن لتحديد نوع المركبة والموعد والسعر بالريال السعودي.</p>
@@ -344,7 +371,7 @@
 
     <article class="lang-en">
       <h2>Fleet &amp; Land Freight Options</h2>
-      <p>We match the vehicle to your cargo volume and distance—from quick local pickup trucks inside Riyadh to cross-border trailers.</p>
+      <p>We match the vehicle to your cargo volume and distance—from quick local <a href="wanet-riyadh.html">pickup trucks inside Riyadh</a> to cross-border trailers via <a href="international.html">International Shipping</a>.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Vehicle / Mode</th><th>Best For</th><th>Coverage</th></tr></thead>
@@ -357,7 +384,7 @@
       </div>
 
       <div class="callout">
-        Need an instant SAR quote? Send pickup city, drop-off location, and cargo photos via call or WhatsApp: <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a>
+        Need an instant SAR quote? Send pickup city, drop-off location, and cargo photos via call or WhatsApp: <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a> — or order boxes from our <a href="store.html">Packing Store</a>.
       </div>
 
       <h2>Frequently Asked Questions (FAQ)</h2>
@@ -370,6 +397,17 @@
         <p>FTL dedicates an entire truck to your shipment, while LTL consolidates smaller loads for lower cost.</p>
       </div>
 
+      <div class="related-box">
+        <strong>Related Guides from Fadi Transport:</strong>
+        <ul>
+          <li><a href="international.html">International Shipping (Lebanon, Jordan &amp; GCC)</a></li>
+          <li><a href="cargo-shipping.html">Commercial Cargo &amp; Pallets</a></li>
+          <li><a href="sea-freight.html">Sea Freight &amp; Containers</a></li>
+          <li><a href="wanet-riyadh.html">Pickup Truck in Riyadh</a></li>
+          <li><a href="store.html">Packing Store</a></li>
+        </ul>
+      </div>
+
       <div class="final-cta">
         <h2>Ready to Dispatch Your Land Shipment?</h2>
         <p>Contact Fadi Transport now to confirm pickup time, route distance, and SAR pricing.</p>
@@ -380,6 +418,11 @@
       </div>
     </article>
   </main>
+
+  <div class="sticky-mobile-cta">
+    <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="sticky-call">📞 0530395663</a>
+    <a href="https://wa.me/966530395663" target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="sticky-wa">💬 WhatsApp / واتساب</a>
+  </div>
 
   <footer>
     <span class="lang-ar">
