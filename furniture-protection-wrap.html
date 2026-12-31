@@ -8,17 +8,21 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
 
+    // استبدل القيم الوهمية بمعرفات التحويل الفعلية من Google Ads قبل الإطلاق
+    const ADS_LABELS = {
+      call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+      whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
+    };
+
     function trackAdsConversion(actionKey) {
+      const sendTo = ADS_LABELS[actionKey];
+      if (!sendTo || sendTo.includes('_LABEL')) return;
       const k = 'fadi_conv_wrap_' + actionKey;
       if (sessionStorage.getItem(k)) return;
       sessionStorage.setItem(k, '1');
       if (typeof gtag === 'function') {
-        const labels = {
-          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
-          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
-        };
         gtag('event', 'conversion', {
-          send_to: labels[actionKey] || labels.whatsapp,
+          send_to: sendTo,
           value: 0,
           currency: 'SAR'
         });
@@ -27,6 +31,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
   <title>تغليف الأثاث للحماية أثناء تجديد البيت | Furniture Protection Wrap — فدي للنقليات</title>
   <meta name="description" content="تغليف الأثاث للحماية أثناء تجديد البيت في الرياض: طرق الحماية ومواد التغليف المطلوبة (رول استرتش، فقاعات، كراتين، مشمع بلاستيك) لحماية الكنب والشاشات والدواليب. تواصل: 0530395663." />
   <meta name="keywords" content="تغليف الأثاث للحماية أثناء تجديد البيت، مواد تغليف الأثاث الرياض، رول استرتش، رول فقاعات، كراتين مقواة، تغليف كنب، furniture protection wrap Riyadh, Fadi Transport" />
@@ -87,13 +92,12 @@
   <style>
     :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --bg:#f8fafc; --white:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --teal:#0f766e; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.82; padding-bottom:76px; }
     header { background:#fff; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(14,30,54,0.06); }
-    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:nowrap; gap:10px; overflow-x:auto; scrollbar-width:none; }
-    .nav-bar::-webkit-scrollbar { display:none; }
+    .nav-bar { max-width:1120px; margin:0 auto; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .brand { text-decoration:none; color:var(--navy); font-weight:900; font-size:19px; white-space:nowrap; flex-shrink:0; }
     .brand span { color:#9a7324; font-size:11.5px; margin-inline-start:6px; }
-    .nav-links { display:flex; align-items:center; gap:13px; flex-wrap:nowrap; }
+    .nav-links { display:flex; align-items:center; gap:13px; flex-wrap:wrap; }
     .nav-links a { color:var(--navy); text-decoration:none; font-weight:800; font-size:13.5px; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { color:#b48224; }
     .lang-btn {
@@ -135,6 +139,7 @@
     h2:first-child { margin-top:0; }
     h3 { color:#0f766e; font-size:17px; font-weight:900; margin:16px 0 6px; }
     p { margin-bottom:13px; color:#1e293b; font-size:15px; }
+    p a, li a { color:#1e3a8a; font-weight:800; text-decoration:underline; }
     ul, ol { margin:8px 0 16px 22px; color:#1e293b; }
     li { margin-bottom:7px; font-size:14.5px; }
 
@@ -145,6 +150,10 @@
     .cmp-box strong { display:block; color:var(--navy); margin-bottom:4px; font-size:15px; }
     .warn-box { background:#fef2f2; border:1.5px solid #fecaca; border-radius:12px; padding:15px 24px; margin:12px 0 18px; }
     .warn-box li { color:#7f1d1d; }
+
+    .related-box { margin-top:24px; padding:18px 20px; border:1.5px solid var(--border); border-inline-start:4px solid var(--gold); background:#f8fafc; border-radius:12px; }
+    .related-box strong { display:block; color:var(--navy); margin-bottom:10px; font-size:16px; }
+    .related-box ul { margin:0 18px; line-height:2; }
 
     .table-wrap { overflow-x:auto; margin:18px 0; }
     table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
@@ -159,6 +168,12 @@
     .final-cta { background:linear-gradient(135deg,#0e1e36,#081224); color:#fff; padding:28px; border-radius:14px; text-align:center; margin-top:32px; border:2px solid var(--gold); }
     .final-cta h2 { color:var(--gold-bright); border:none; margin:0 0 10px; padding:0; }
     .final-cta p { color:#e2e8f0; }
+
+    .sticky-mobile-cta { display:none; position:fixed; bottom:0; left:0; right:0; z-index:200; background:var(--navy-dark); border-top:2px solid var(--gold); padding:8px 12px; gap:8px; }
+    @media (max-width:768px) { .sticky-mobile-cta { display:flex; } }
+    .sticky-mobile-cta a { flex:1; text-align:center; padding:10px; border-radius:8px; font-weight:900; text-decoration:none; font-size:14px; }
+    .sticky-call { background:var(--gold); color:var(--navy-dark); }
+    .sticky-wa { background:#15803d; color:#fff; }
 
     footer { text-align:center; padding:24px 16px; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
@@ -179,6 +194,8 @@
         <a href="furniture-protection-wrap.html" class="active lang-en">Furniture Protection</a>
         <a href="store.html" class="lang-ar">متجر التغليف</a>
         <a href="store.html" class="lang-en">Packing Store</a>
+        <a href="carpenter-assembly.html" class="lang-ar">فك وتركيب</a>
+        <a href="carpenter-assembly.html" class="lang-en">Carpentry</a>
         <a href="international.html" class="lang-ar">الشحن الدولي</a>
         <a href="international.html" class="lang-en">International</a>
         <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
@@ -269,7 +286,7 @@
 
     <article class="lang-ar">
       <p>عند البدء في أعمال الدهان أو الجبس أو تغيير الأرضيات داخل المنزل، يصبح الأثاث والمفروشات عرضة مباشرة للغبار الدقيق، وبقع الطلاء، والخدوش الناتجة عن حركة العمال والمعدات. وهنا يمثل <strong>تغليف الأثاث للحماية أثناء تجديد البيت</strong> خطوة وقائية أساسية توفر عليك تكاليف التنظيف العميق أو إعادة التنجيد أو إصلاح الخشب لاحقاً.</p>
-      <p>في هذا الدليل العملي نستعرض <strong>طرق الحماية</strong> الصحيحة لكل نوع من قطع المنزل، وأهم <strong>مواد التغليف المطلوبة</strong> لإبقاء أثاثك وأجهزتك نظيفة وآمنة طوال فترة الترميم أو الصيانة في الرياض بالريال السعودي (ر.س).</p>
+      <p>في هذا الدليل العملي نستعرض <strong>طرق الحماية</strong> الصحيحة لكل نوع من قطع المنزل، وأهم <strong>مواد التغليف المطلوبة</strong> لإبقاء أثاثك وأجهزتك نظيفة وآمنة طوال فترة الترميم أو الصيانة في الرياض بالريال السعودي (ر.س)، مع إمكانية طلب المستلزمات مباشرة من <a href="store.html">متجر مواد التغليف</a>.</p>
 
       <h2>لماذا لا يكفي تغطية الأثاث بقطعة قماش عادية أثناء التجديد؟</h2>
       <p>كثير من أصحاب المنازل يكتفون بوضع ملاءات قماشية قديمة فوق الكنب أو الطاولات، لكن أثناء أعمال الصنفرة والدهان والسباكة تظهر مشاكل واضحة:</p>
@@ -305,7 +322,7 @@
       <h3>2. غرف النوم والدواليب الكبيرة</h3>
       <ul>
         <li>تفريغ محتويات الدواليب والأدراج الخفيفة لتسهيل تحريكها وتقليل الضغط على المفصلات.</li>
-        <li>في حال الحاجة لتحريك الدولاب أو فكه لإتاحة مساحة للدهان أو تركيب الجبس، يُفضّل فك القطع وترقيمها وتغليف الألواح بالاسترتش والكرتون المقوى.</li>
+        <li>في حال الحاجة لتحريك الدولاب أو فكه لإتاحة مساحة للدهان أو تركيب الجبس، يُفضّل فك القطع وترقيمها وتغليف الألواح بالاسترتش والكرتون المقوى عبر خدمة <a href="carpenter-assembly.html">فك وتركيب وتغليف الأثاث بالرياض</a>.</li>
         <li>تثبيت الأبواب والأدراج المغلقة باستخدام رول الاسترتش بدلاً من لصق التيب مباشرة على سطح الخشب.</li>
       </ul>
 
@@ -319,7 +336,7 @@
       <h3>4. النجف والتحف والستائر</h3>
       <ul>
         <li>فك الستائر وتعبئتها في أكياس نظيفة أو كراتين مغلقة بعيداً عن روائح الطلاء والغبار.</li>
-        <li>جمع التحف والإكسسوارات الصغيرة في كراتين مقواة مبطنة برول الفقاعات ونقلها إلى غرفة بعيدة عن التجديد.</li>
+        <li>جمع التحف والإكسسوارات الصغيرة في كراتين مقواة مبطنة برول الفقاعات ونقلها إلى غرفة بعيدة عن التجديد؛ وإذا احتجت نقلها لمستودع أو موقع آخر فراجع <a href="wanet-riyadh.html">ونيت بالرياض</a> أو <a href="land-freight.html">الشحن البري</a>.</li>
       </ul>
 
       <h2>مقارنة سريعة لاختيار أسلوب التغليف المناسب لمدة التجديد</h2>
@@ -345,6 +362,18 @@
       <div class="faq-item"><h3>س: كيف أحمي الشاشات والمرايا أثناء أعمال الصيانة؟</h3><p>ج: تُلف بطبقتين من رول الفقاعات (البابلز) وتُدعّم بألواح كرتون مقوى على الواجهة والزوايا ثم تُثبّت بالاسترتش.</p></div>
       <div class="faq-item"><h3>س: هل يمكن طلب مواد التغليف أو خدمة فك وتغليف الأثاث داخل الرياض؟</h3><p>ج: نعم، يتوفر توفير الكراتين ورول الاسترتش ومواد التغليف أو تنسيق فك وتغليف الأثاث داخل أحياء الرياض بعد التواصل عبر واتساب على الرقم 0530395663.</p></div>
 
+      <div class="related-box">
+        <strong>روابط داخلية ذات صلة من فدي للنقليات:</strong>
+        <ul>
+          <li><a href="store.html">متجر مواد التغليف (كراتين، رول استرتش، فقاعات، وشريط لاصق)</a></li>
+          <li><a href="carpenter-assembly.html">فك وتركيب وتغليف الأثاث وغرف النوم بالرياض</a></li>
+          <li><a href="wanet-riyadh.html">ونيت بالرياض لنقل الطرود والمستلزمات محلياً</a></li>
+          <li><a href="land-freight.html">الشحن البري والنقل بين المدن</a></li>
+          <li><a href="cargo-shipping.html">شحن البضائع التجارية والباليتات</a></li>
+          <li><a href="international.html">الشحن الدولي من السعودية</a></li>
+        </ul>
+      </div>
+
       <div class="final-cta">
         <h2>تحتاج مواد تغليف أو فريق تغليف في الرياض؟</h2>
         <p>تواصل مع فدي للنقليات الآن لتوفير الكراتين والاسترتش أو تنفيذ تغليف وحماية الأثاث في منزلك.</p>
@@ -357,7 +386,7 @@
 
     <article class="lang-en">
       <h2>Essential Packing Materials for Home Renovation</h2>
-      <p>Ordinary bedsheets let fine gypsum sanding dust and paint drips seep through. Proper multi-layer wrapping keeps your furniture spotless throughout painting, tiling, or remodeling in Riyadh:</p>
+      <p>Ordinary bedsheets let fine gypsum sanding dust and paint drips seep through. Proper multi-layer wrapping keeps your furniture spotless throughout painting, tiling, or remodeling in Riyadh—order supplies via our <a href="store.html">Packing Store</a> or coordinate dismantling with <a href="carpenter-assembly.html">Riyadh furniture assembly &amp; wrapping</a>:</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Material</th><th>Primary Use</th><th>Protection Benefit</th></tr></thead>
@@ -369,6 +398,20 @@
           </tbody>
         </table>
       </div>
+
+      <h2>Quick Comparison by Renovation Duration</h2>
+      <div class="cmp-grid">
+        <div class="cmp-box"><strong>Short Touch-Up or Single Room (1–3 days)</strong>Cluster furniture in the center, wrap with stretch film, and seal under heavy plastic sheeting.</div>
+        <div class="cmp-box"><strong>Full Remodel, Gypsum or Flooring (1+ week)</strong>Dismantle large units when needed, wrap panels independently, and store boxed items in a dust-sealed room—or relocate locally with <a href="wanet-riyadh.html">pickup truck in Riyadh</a>.</div>
+      </div>
+
+      <h2>Mistakes to Avoid During Renovation Wrapping</h2>
+      <ul class="warn-box">
+        <li>Applying plastic packing tape directly to painted wood or leather finishes.</li>
+        <li>Sealing damp upholstery inside airtight film for long periods.</li>
+        <li>Dragging heavy wardrobes across finished floors without lifting or sliders.</li>
+        <li>Leaving bottom gaps that let fine sanding dust drift underneath.</li>
+      </ul>
 
       <div class="callout">
         Need packing supplies delivered in Riyadh or a technician for furniture dismantling and wrapping? Call or WhatsApp <a href="tel:0530395663" onclick="trackAdsConversion('call')">0530395663</a> or visit our <a href="store.html">Packing Store</a>.
@@ -388,6 +431,18 @@
         <p>Yes, we supply heavy-duty boxes, stretch wrap, bubble wrap, and tape—or send a wrapping and dismantling crew across Riyadh neighborhoods via 0530395663.</p>
       </div>
 
+      <div class="related-box">
+        <strong>Related Guides from Fadi Transport:</strong>
+        <ul>
+          <li><a href="store.html">Packing Store (Cartons, Stretch Film, Bubble Wrap &amp; Tape)</a></li>
+          <li><a href="carpenter-assembly.html">Furniture Dismantling, Assembly &amp; Wrapping in Riyadh</a></li>
+          <li><a href="wanet-riyadh.html">Pickup Truck in Riyadh for Local Moves</a></li>
+          <li><a href="land-freight.html">Land Freight &amp; Intercity Transport</a></li>
+          <li><a href="cargo-shipping.html">Commercial Cargo &amp; Pallets</a></li>
+          <li><a href="international.html">International Shipping from Saudi Arabia</a></li>
+        </ul>
+      </div>
+
       <div class="final-cta">
         <h2>Protect Your Furniture Before Renovation Starts</h2>
         <p>Contact Fadi Transport in Riyadh for packing supplies or professional furniture wrapping.</p>
@@ -399,10 +454,16 @@
     </article>
   </main>
 
+  <div class="sticky-mobile-cta">
+    <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="sticky-call">📞 0530395663</a>
+    <a href="https://wa.me/966530395663" target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="sticky-wa">💬 WhatsApp / واتساب</a>
+  </div>
+
   <footer>
     <span class="lang-ar">
       <a href="index.html">الرئيسية</a> |
       <a href="store.html">متجر التغليف</a> |
+      <a href="carpenter-assembly.html">فك وتركيب</a> |
       <a href="cargo-shipping.html">شحن البضائع</a> |
       <a href="international.html">الشحن الدولي</a> |
       <a href="privacy.html">سياسة الخصوصية</a>
@@ -410,6 +471,7 @@
     <span class="lang-en">
       <a href="index.html">Home</a> |
       <a href="store.html">Packing Store</a> |
+      <a href="carpenter-assembly.html">Carpentry</a> |
       <a href="cargo-shipping.html">Cargo Shipping</a> |
       <a href="international.html">International</a> |
       <a href="privacy.html">Privacy Policy</a>
