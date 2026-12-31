@@ -9,17 +9,19 @@
     gtag('config', 'AW-17608324927');
 
     function trackAdsConversion(actionKey, valueSar = 0, txId = '') {
+      const labelMap = {
+        call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+        whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL',
+        order: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB'
+      };
+      const sendTo = labelMap[actionKey] || 'AW-17608324927/T-pOCJL2jtMdEL_upsxB';
+      if (!sendTo || sendTo.includes('_LABEL')) return;
       const guardKey = 'fadi_intl_conv_' + actionKey + (txId ? '_' + txId : '');
       if (!txId && sessionStorage.getItem(guardKey)) return;
       if (!txId) sessionStorage.setItem(guardKey, '1');
       if (typeof gtag === 'function') {
-        const labelMap = {
-          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
-          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL',
-          order: 'AW-17608324927/T-pOCJL2jtMdEL_upsxB'
-        };
         gtag('event', 'conversion', {
-          send_to: labelMap[actionKey] || 'AW-17608324927/T-pOCJL2jtMdEL_upsxB',
+          send_to: sendTo,
           value: Number(valueSar) || 0,
           currency: 'SAR',
           transaction_id: txId ? String(txId) : ('sess_' + actionKey + '_' + Date.now())
@@ -29,8 +31,10 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
   <title>فدي للنقليات | الشحن إلى لبنان والأردن والخليج وشحن البضائع الدولي</title>
   <meta name="description" content="فدي للنقليات: أسرع شحن للبنان من الباب للباب، شحن السيارات والأثاث والأجهزة، الشحن إلى الأردن والخليج، وحجز التريلات والدينات لشحن البضائع الدولي. تواصل: 0530395663." />
+  <link rel="canonical" href="https://fadi-transport.vercel.app/international.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -51,6 +55,13 @@
         },
         "areaServed": ["السعودية", "لبنان", "الأردن", "الإمارات", "قطر", "الكويت", "البحرين", "عمان"],
         "description": "شحن بضائع، طرود، سيارات، وأثاث منزلي من السعودية إلى لبنان والأردن ودول الخليج مع خيارات الشحن الجزئي والكامل."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://fadi-transport.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "الشحن الدولي", "item": "https://fadi-transport.vercel.app/international.html" }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -279,6 +290,7 @@
     .guide-card h2:first-child { margin-top: 0; }
     .guide-card h3 { font-size: 17px; font-weight: 900; color: #1e3a8a; margin: 14px 0 6px; }
     .guide-card p { font-size: 15px; color: #1e293b; margin-bottom: 11px; }
+    .guide-card p a, .guide-card li a { color: #1e3a8a; font-weight: 800; text-decoration: underline; }
     .guide-card ul, .guide-card ol { padding-inline-start: 20px; margin-bottom: 14px; color: #1e293b; }
     .guide-card li { margin-bottom: 6px; font-size: 14.5px; }
     .route-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0 18px; }
@@ -291,6 +303,10 @@
     .warn-list li { color: #7f1d1d; }
     .prep-list { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px; padding: 16px 22px; margin: 12px 0 18px; }
     .prep-list li { color: #78350f; font-weight: 700; }
+
+    .related-box { margin-top: 22px; padding: 18px 20px; border: 1.5px solid var(--border); border-inline-start: 4px solid var(--gold); background: #f8fafc; border-radius: 12px; }
+    .related-box strong { display: block; color: var(--navy); margin-bottom: 10px; font-size: 16px; }
+    .related-box ul { margin: 0 18px; line-height: 2; }
 
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details.faq-item {
@@ -318,6 +334,9 @@
     }
     .closing-card h2 { font-size: 21px; font-weight: 900; color: var(--gold-bright); margin-bottom: 8px; }
     .closing-card p { font-size: 15px; color: #e2e8f0; margin-bottom: 10px; max-width: 780px; margin-inline: auto; }
+
+    footer { text-align: center; padding: 18px 16px 26px; font-size: 13px; color: var(--muted); font-weight: 700; }
+    footer a { color: var(--navy); text-decoration: none; margin: 0 8px; }
 
     .sticky {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -561,7 +580,7 @@
           <ul>
             <li>يناسب شحن الأثاث والأجهزة المنزلية والمنقولات الشخصية، بالإضافة إلى الطرود والبضائع التجارية.</li>
             <li>يتطلب فرزاً دقيقاً للمحتويات وتحديد ما إذا كانت الشحنة استخداماً شخصياً مستعملاً أم بضاعة جديدة خاضعة لفواتير تجارية.</li>
-            <li>يبرز التغليف الاحترافي كعامل أساسي في هذا المسار لحماية الزجاج والمرايا والأجهزة من الاهتزاز وتعدد نقاط المناولة.</li>
+            <li>يبرز التغليف الاحترافي كعامل أساسي في هذا المسار لحماية الزجاج والمرايا والأجهزة من الاهتزاز وتعدد نقاط المناولة؛ يمكنك طلب <a href="store.html">مواد التغليف من المتجر</a> أو مراجعة دليل <a href="furniture-protection-wrap.html">تغليف وحماية الأثاث</a>.</li>
           </ul>
         </div>
         <div class="r-box">
@@ -570,7 +589,7 @@
           <ul>
             <li>خيار عملي جداً لشحن البضائع، الطرود، المنقولات المنزلية، والدفعات التجارية الدورية.</li>
             <li>تتيح المنافذ البرية سرعة نسبية مقارنة بالشحن البحري، بشرط مطابقة الفواتير وبيانات المستلم بدقة.</li>
-            <li>يتطلب توضيح الوزن والأبعاد مسبقاً لتحديد ما إذا كانت الشحنة تحتاج إلى شحن جزئي (تجميعي) أو حمولة كاملة (دينا أو شاحنة مخصصة).</li>
+            <li>يتطلب توضيح الوزن والأبعاد مسبقاً لتحديد ما إذا كانت الشحنة تحتاج إلى شحن جزئي (تجميعي) أو حمولة كاملة (دينا أو شاحنة مخصصة) عبر <a href="land-freight.html">الشحن البري</a>.</li>
           </ul>
         </div>
         <div class="r-box">
@@ -604,7 +623,7 @@
         <li><strong>قائمة المحتويات (Packing List):</strong> وصف واضح لكل كرتون أو قطعة بدلاً من كتابة أوصاف عامة غير محددة.</li>
         <li><strong>الفواتير التجارية وشهادات المنشأ:</strong> ضرورية للشحنات التجارية الجديدة لتسهيل إجراءات التخليص الجمركي في المنفذ.</li>
         <li><strong>إثباتات الشحن الشخصي:</strong> صورة الهوية أو الإقامة للعملاء الأفراد عند إرسال الأمتعة والمنقولات المنزلية المستعملة.</li>
-        <li><strong>تغليف مطابق لمسافات السفر الطويلة:</strong> استخدام كراتين متينة مزدوجة الطبقات، نايلون الفقاعات (البابلز)، الاسترتش الصناعي، وحمايات الزوايا للقطع الحساسة.</li>
+        <li><strong>تغليف مطابق لمسافات السفر الطويلة:</strong> استخدام كراتين متينة مزدوجة الطبقات، نايلون الفقاعات (البابلز)، الاسترتش الصناعي، وحمايات الزوايا للقطع الحساسة؛ وللفك والترقيم قبل الشحن راجع <a href="carpenter-assembly.html">نجار فك وتركيب وتغليف الأثاث</a>.</li>
       </ul>
 
       <h2>أخطاء شائعة ترفع تكلفة الشحن الدولي أو تؤخره</h2>
@@ -626,6 +645,18 @@
 
       <h2>الخاتمة والتواصل</h2>
       <p>التخطيط السليم لشحنتك الدولية يحمي تجارتك وممتلكاتك ويمنحك راحة بال كاملة حتى وصولها إلى وجهتها. سواء كنت تبحث عن <strong>الشحن الدولي للبنان</strong>، أو <strong>الشحن للأردن</strong>، أو <strong>شحن البضائع</strong>، أو <strong>الشحن إلى دول الخليج</strong> عبر مسارات منظمة وآمنة، يمكنك التواصل مباشرة عبر الاتصال أو واتساب على الرقم <strong>0530395663</strong> ومشاركة تفاصيل شحنتك لتحصل على توجيه عملي وتقدير أولي واضح بالريال السعودي (ر.س).</p>
+
+      <div class="related-box">
+        <strong>روابط داخلية ذات صلة من فدي للنقليات:</strong>
+        <ul>
+          <li><a href="store.html">متجر مواد التغليف (كراتين، رول استرتش، فقاعات، وشريط لاصق)</a></li>
+          <li><a href="furniture-protection-wrap.html">دليل تغليف الأثاث للحماية أثناء الشحن والتجديد</a></li>
+          <li><a href="carpenter-assembly.html">نجار فك وتركيب وتغليف الأثاث وغرف النوم بالرياض</a></li>
+          <li><a href="wanet-riyadh.html">ونيت بالرياض لنقل الطرود والمستلزمات محلياً</a></li>
+          <li><a href="land-freight.html">الشحن البري والنقل بين المدن</a></li>
+          <li><a href="cargo-shipping.html">شحن البضائع التجارية والباليتات</a></li>
+        </ul>
+      </div>
     </article>
 
     <!-- الأسئلة الشائعة العامة + لبنان -->
@@ -677,6 +708,15 @@
       <p>سواء كنت بالرياض أو جدة أو الطائف أو القصيم أو المدينة المنورة، وبدك تبعت عفش بيتك أو بضاعتك أو أغراضك الشخصية، تواصل مباشرة على <strong>0530395663</strong> لتحصل على تقدير واضح بالريال السعودي (ر.س).</p>
     </section>
   </div>
+
+  <footer>
+    <a href="index.html">الرئيسية</a> |
+    <a href="store.html">متجر التغليف</a> |
+    <a href="carpenter-assembly.html">نجار فك وتركيب</a> |
+    <a href="wanet-riyadh.html">ونيت بالرياض</a> |
+    <a href="land-freight.html">الشحن البري</a> |
+    <a href="privacy.html">سياسة الخصوصية</a>
+  </footer>
 
   <datalist id="saCitiesList">
     <option value="الرياض"></option><option value="جدة"></option><option value="الطائف"></option>
