@@ -8,17 +8,21 @@
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
 
+    // استبدل القيم الوهمية بمعرفات التحويل الفعلية من Google Ads قبل الإطلاق
+    const ADS_LABELS = {
+      call: 'AW-17608324927/CALL_CONVERSION_LABEL',
+      whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
+    };
+
     function trackAdsConversion(actionKey) {
+      const sendTo = ADS_LABELS[actionKey];
+      if (!sendTo || sendTo.includes('_LABEL')) return;
       const k = 'fadi_conv_syria_' + actionKey;
       if (sessionStorage.getItem(k)) return;
       sessionStorage.setItem(k, '1');
       if (typeof gtag === 'function') {
-        const labels = {
-          call: 'AW-17608324927/CALL_CONVERSION_LABEL',
-          whatsapp: 'AW-17608324927/WA_CONVERSION_LABEL'
-        };
         gtag('event', 'conversion', {
-          send_to: labels[actionKey] || labels.whatsapp,
+          send_to: sendTo,
           value: 0,
           currency: 'SAR'
         });
@@ -27,9 +31,10 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الشحن إلى سوريا من السعودية | أثاث، سيارات، طرود وبضائع — فدي للنقليات</title>
-  <meta name="description" content="دليل الشحن إلى سوريا (دمشق، حلب، حمص، حماة، اللاذقية، طرطوس) من الرياض وجدة والدمام: شحن الأثاث والعفش والأجهزة والطرود والبضائع مع التغليف وتجهيز المستندات. تواصل: 0530395663." />
-  <meta name="keywords" content="شحن لسوريا، شحن إلى سوريا من السعودية، نقل عفش إلى دمشق، شحن طرود إلى سوريا، شحن أجهزة إلى سوريا، شركة شحن لسوريا، فدي للنقليات" />
+  <meta name="robots" content="index, follow" />
+  <title>شحن لسوريا من الرياض: خريطة قرار لتقليل الاحتكاك اللوجستي — فدي للنقليات</title>
+  <meta name="description" content="شحن لسوريا من الرياض (دمشق، حلب، حمص، حماة، اللاذقية، طرطوس): مقارنة الشحن البري المجمّع والمخصص والجوي، قائمة التجهيز، التغليف، ومراجعة المستندات. تواصل: 0530395663." />
+  <meta name="keywords" content="شحن لسوريا، شحن لسوريا من الرياض، شحن إلى سوريا من السعودية، نقل عفش إلى دمشق، شحن طرود إلى سوريا، شحن أجهزة إلى سوريا، شركة شحن لسوريا، فدي للنقليات" />
   <link rel="canonical" href="https://fadi-transport.vercel.app/shipping-syria.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,8 +46,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "الشحن إلى سوريا من السعودية — الدليل الشامل",
-        "description": "خدمات الشحن وتنسيق نقل الأثاث والطرود والأجهزة والبضائع من الرياض وجدة والدمام إلى المحافظات السورية.",
+        "headline": "شحن لسوريا من الرياض: خريطة قرار لتقليل الاحتكاك اللوجستي",
+        "description": "إطار عملي لبناء ملف شحنة واضح للشحن من الرياض إلى سوريا، مقارنة أنماط الشحن البري المجمّع والمخصص والجوي، وقائمة التجهيز قبل أمر التحميل.",
         "author": { "@type": "Organization", "name": "فدي للنقليات" },
         "publisher": { "@type": "Organization", "name": "فدي للنقليات" },
         "mainEntityOfPage": "https://fadi-transport.vercel.app/shipping-syria.html"
@@ -60,18 +65,23 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "ما هي الخدمات المتاحة للشحن من السعودية إلى سوريا؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "نوفر تنسيق شحن الطرود والكراتين الشخصية، الأجهزة الكهربائية، والأثاث المنزلي وفق المسارات والتصاريح السارية وقت التنفيذ." }
+            "name": "ما الخيارات المتاحة للشحن من الرياض إلى سوريا؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "تُدرس الخيارات بحسب طبيعة الحمولة وحجمها وجاهزية المسار، وتشمل الترتيبات البرية المجمعة أو المخصصة، إضافة إلى دراسة البدائل الجوية متى كانت مناسبة للصنف." }
           },
           {
             "@type": "Question",
-            "name": "ما هي المدن السورية التي يتم التوصيل إليها؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "يتم التنسيق لدمشق وريفها، حلب، حمص، حماة، اللاذقية، وطرطوس بحسب طبيعة الحمولة والوكلاء المتاحين." }
+            "name": "كيف أتحقق من قبول الصنف قبل التجهيز؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "عبر مشاركة وصف دقيق للبنود والصور أو الأبعاد قبل التغليف النهائي للتأكد من عدم وجود قيود أو اشتراطات إضافية." }
           },
           {
             "@type": "Question",
-            "name": "ما المستندات المطلوبة قبل التحميل؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "صور الهوية أو الإقامة وجواز السفر للمرسل والمستلم، وكشف تفصيلي بالمحتويات (Packing List) مع القيمة التقديرية." }
+            "name": "ما أبرز سبب لتأخر الشحنات العابرة للحدود؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "نقص المستندات أو عدم تطابقها مع المحتوى الفعلي، وضعف التغليف، أو تعذر الوصول السريع إلى المستلم عند نقاط التنسيق." }
+          },
+          {
+            "@type": "Question",
+            "name": "هل يمكن فصل شحنة تجارية عن أخرى شخصية؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "نعم، يُنصح دائماً بفصل الملفات والبيانات لكل غرض لتسهيل المراجعة وتقليل احتمالات الالتباس." }
           }
         ]
       }
@@ -82,7 +92,7 @@
   <style>
     :root { --navy:#0e1e36; --navy-dark:#081224; --gold:#d4a84f; --gold-bright:#eab308; --bg:#f8fafc; --white:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --sy-red:#ce1126; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.85; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.85; padding-bottom:76px; }
     header { background:#fff; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(14,30,54,0.06); }
     .nav-bar { max-width:1120px; margin:0 auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .brand { text-decoration:none; color:var(--navy); font-weight:900; font-size:20px; }
@@ -108,17 +118,24 @@
     main { max-width:980px; margin:28px auto; padding:0 16px; }
     article { background:#fff; border-radius:16px; padding:34px; box-shadow:0 8px 28px rgba(14,30,54,0.06); border-top:4px solid var(--navy); }
     h2 { color:var(--navy); font-size:22px; font-weight:900; margin:28px 0 12px; padding-bottom:8px; border-bottom:2px solid #e2e8f0; }
+    h3 { color:#ce1126; font-size:17px; font-weight:900; margin:18px 0 6px; }
     p { margin-bottom:14px; color:#1e293b; }
-    ul { margin:10px 0 16px 22px; color:#1e293b; }
+    p a, li a { color:#1e3a8a; font-weight:800; text-decoration:underline; }
+    ul, ol { margin:10px 0 16px 22px; color:#1e293b; }
     li { margin-bottom:6px; }
 
     .callout { background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:16px 18px; margin:18px 0; color:#92400e; font-weight:700; }
     .callout a { color:var(--navy); font-weight:900; }
+    .note-box { background:#f1f5f9; border-inline-start:4px solid var(--navy); padding:14px 18px; border-radius:8px; margin:18px 0; color:#334155; font-size:14.5px; }
     .table-wrap { overflow-x:auto; margin:18px 0; }
     table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
     th, td { border:1px solid var(--border); padding:10px 12px; text-align:right; }
     th { background:var(--navy); color:#fff; font-weight:800; }
     tr:nth-child(even) td { background:#f8fafc; }
+
+    .related-box { margin-top:24px; padding:18px 20px; border:1.5px solid var(--border); border-inline-start:4px solid var(--gold); background:#f8fafc; border-radius:12px; }
+    .related-box strong { display:block; color:var(--navy); margin-bottom:10px; font-size:16px; }
+    .related-box ul { margin:0 18px; line-height:2; }
 
     .faq-item { border:1px solid #e2e8f0; border-radius:10px; padding:15px 18px; margin-bottom:12px; background:#f8fafc; }
     .faq-item h3 { margin:0 0 6px; font-size:16px; color:var(--navy); }
@@ -127,6 +144,12 @@
     .final-cta { background:linear-gradient(135deg,#0e1e36,#081224); color:#fff; padding:28px; border-radius:14px; text-align:center; margin-top:32px; border:2px solid var(--gold); }
     .final-cta h2 { color:var(--gold-bright); border:none; margin:0 0 10px; padding:0; }
     .final-cta p { color:#e2e8f0; }
+
+    .sticky-mobile-cta { display:none; position:fixed; bottom:0; left:0; right:0; z-index:200; background:var(--navy-dark); border-top:2px solid var(--gold); padding:8px 12px; gap:8px; }
+    @media (max-width:768px) { .sticky-mobile-cta { display:flex; } }
+    .sticky-mobile-cta a { flex:1; text-align:center; padding:10px; border-radius:8px; font-weight:900; text-decoration:none; font-size:14px; }
+    .sticky-call { background:var(--gold); color:var(--navy-dark); }
+    .sticky-wa { background:#15803d; color:#fff; }
 
     footer { text-align:center; padding:24px 16px; font-size:13px; color:var(--muted); font-weight:700; }
     footer a { color:var(--navy); text-decoration:none; margin:0 8px; }
@@ -141,6 +164,9 @@
         <a href="index.html">الرئيسية</a>
         <a href="international.html">الشحن الدولي</a>
         <a href="shipping-syria.html" class="active">شحن لسوريا</a>
+        <a href="shipping-jordan.html">شحن للأردن</a>
+        <a href="land-freight.html">الشحن البري</a>
+        <a href="cargo-shipping.html">شحن البضائع</a>
         <a href="store.html">المتجر</a>
         <a href="privacy.html">سياسة الخصوصية</a>
       </nav>
@@ -150,7 +176,7 @@
   <section class="hero-banner">
     <div class="hero-inner">
       <div class="flag-badge">🇸🇾 دمشق • حلب • حمص • اللاذقية • طرطوس | مسار السعودية — سوريا</div>
-      <h1>الشحن إلى سوريا من السعودية (طرود، أجهزة، وعفش)</h1>
+      <h1>شحن لسوريا من الرياض: خريطة قرار لتقليل الاحتكاك اللوجستي</h1>
       <p>تنسيق شحن الطرود الشخصية، الكراتين، الأجهزة المنزلية، والأثاث من الرياض وجدة والدمام إلى المحافظات السورية مع التغليف وتجهيز المستندات.</p>
       <div class="cta-row">
         <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn btn-call">📞 اتصال مباشر: 0530395663</a>
@@ -161,17 +187,54 @@
 
   <main>
     <article>
-      <h2>خدمات الشحن المتاحة إلى سوريا</h2>
-      <p>نرتّب شحنات العودة والطرود والأغراض من مدن المملكة إلى سوريا وفق التصاريح والمسارات السارية وقت التنفيذ:</p>
+      <p>يرتبط نجاح <strong>الشحن من الرياض إلى سوريا</strong> ضمن منظومة <a href="international.html">الشحن الدولي</a> في كثير من الحالات بقرارات تُتخذ قبل تحميل أول كرتون في الرياض، لا بعد وصول الشاحنة إلى نقطة التفتيش. فكلما زاد طول المسار وتعددت نقاط التنسيق بين المرسل والناقل والمستلم، ارتفعت حساسية الشحنة لأي نقص في البيانات أو ضعف في التغليف.</p>
+      <p>في هذا الدليل نقدم إطاراً عملياً لخدمة <strong>فدي للنقليات</strong> يركّز على بناء «ملف شحنة واضح» يسهل مراجعته وتشغيله، مع التزام صارم بفصل هذا المسار عن أي عروض أو خدمات أو تسعيرات تخص مشاريع أخرى.</p>
+
+      <h2>لماذا تحتاج المسارات الطويلة إلى هندسة قرار مختلفة؟</h2>
+      <p>في الشحن الإقليمي الممتد، لا يظهر الخلل غالباً في لحظة التحميل، بل يتراكم عبر مراحل متتالية:</p>
+      <ol>
+        <li><strong>غموض البند الجمركي أو التشغيلي:</strong> استخدام مسميات عامة لا تعكس طبيعة القطعة أو استخدامها الفعلي.</li>
+        <li><strong>تباين جاهزية الاستلام:</strong> تأخر تأكيد بيانات المستلم النهائي أو تغيّر نقطة التسليم أثناء الطريق.</li>
+        <li><strong>إجهاد العبوات عبر المسافات:</strong> اهتزازات متكررة وضغط رأسي قد يفتح الأطراف الضعيفة أو يطمس الملصقات.</li>
+        <li><strong>تداخل التوقعات:</strong> الخلط بين شحنة تجارية تحتاج مستندات تفصيلية وبين إرسال شخصي محدود النطاق.</li>
+      </ol>
+
+      <h2>مقارنة أنماط الشحن من الرياض إلى سوريا</h2>
+      <p>تختلف ملاءمة كل خيار باختلاف حجم الدُفعة، وقابلية الكسر، والمرونة الزمنية المطلوبة (بالتنسيق مع مسارات <a href="land-freight.html">الشحن البري</a> و<a href="shipping-jordan.html">العبور عبر الأردن</a>):</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>نوع الشحنة</th><th>الأنسب لـ</th><th>ملاحظات التنفيذ</th></tr></thead>
+          <thead><tr><th>المعيار</th><th>الشحن البري المجمّع (جزئي)</th><th>الشحن البري المخصص</th><th>الشحن الجوي / الخاص (حسب الإتاحة)</th></tr></thead>
           <tbody>
-            <tr><td><strong>الطرود والكراتين الشخصية</strong></td><td>الهدايا، الملابس، والمستلزمات المنزلية</td><td>تغليف محكم وكشف محتويات واضح</td></tr>
-            <tr><td><strong>الأجهزة والمعدات</strong></td><td>الأجهزة الكهربائية والمنزلية</td><td>حماية بالفقاعات والفلين وتثبيت عمودي</td></tr>
-            <tr><td><strong>الأثاث المنزلي</strong></td><td>الغرف والقطع المختارة</td><td>يُنسّق حسب السعة والمسار المتاح</td></tr>
+            <tr><td><strong>ملاءمة الحجم</strong></td><td>طرود وكميات متوسطة قابلة للجدولة</td><td>أحمال كبيرة أو متجانسة</td><td>بنود خفيفة أو ذات أولوية زمنية</td></tr>
+            <tr><td><strong>إدارة المساحة</strong></td><td>مشاركة حيز ضمن خطة تجميع</td><td>تخصيص أكبر لترتيب الحمولة</td><td>قيود أوزان وأبعاد أدق</td></tr>
+            <tr><td><strong>حساسية التغليف</strong></td><td>يحتاج تدعيماً للأركان ومقاومة للضغط</td><td>مرونة أعلى في تثبيت القطع</td><td>تركيز على الحماية من الصدمات والوزن</td></tr>
+            <tr><td><strong>التنسيق الوثائقي</strong></td><td>فصل واضح لبيانات كل شحنة</td><td>ملف موحد أو متعدد حسب الأصناف</td><td>متطلبات شحن جوي وفحص إضافي</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <h2>قائمة تجهيز قبل إصدار أمر التحميل</h2>
+      <h3>1. مطابقة الكشف مع الواقع الفعلي</h3>
+      <p>أعدّ قائمة واضحة تتضمن اسم الصنف، العدد، الوزن التقريبي، والغرض من الإرسال. تجنب العبارات المبهمة التي تفتح باب الاستفسار المطوّل أثناء المراجعة، وراجع متطلبات <a href="cargo-shipping.html">شحن البضائع التجارية</a> إن كانت الشحنة لمنشأة.</p>
+
+      <h3>2. تغليف متعدد الطبقات للمسافات الطويلة</h3>
+      <p>اعتمد كراتين متينة غير مهترئة، واملأ الفراغات الداخلية بمواد تثبيت تمنع الحركة، ثم أغلِف الأطراف بشريط لاصق عريض من <a href="store.html">متجر مواد التغليف</a>. ضع نسخة من بطاقة البيانات (المرسل، المستلم، رقم التواصل، مرجع الشحنة) في مكان ظاهر ومحمٍ من الرطوبة. وللأثاث راجع دليل <a href="furniture-protection-wrap.html">تغليف وحماية الأثاث</a> وخدمة <a href="carpenter-assembly.html">فك وتركيب الأثاث</a>.</p>
+
+      <h3>3. تقسيم الدُفعات عند الحاجة</h3>
+      <p>إذا كانت الشحنة تضم أصنافاً مختلفة الحساسية أو متطلبات فحص متباينة، فإن فصلها إلى كراتين أو دفعات مستقلة يقلل احتمال تعطّل كامل الإرسالية بسبب بند واحد.</p>
+
+      <h2>سيناريوهات تشغيلية شائعة</h2>
+      <ul>
+        <li><strong>إرسال عينات أو بضائع لمنشأة:</strong> الأولوية هنا لدقة الفاتورة وتطابق الكميات مع الكشف المرفق.</li>
+        <li><strong>نقل مقتنيات أو تجهيزات مستقلة:</strong> يُوثّق وضع القطع بالصور قبل الاستلام، ويُفصل تماماً عن أي التزامات أو باقات لخدمات أخرى.</li>
+        <li><strong>جدولة شحنة على مراحل:</strong> يُتفق مسبقاً على نافذة الاستلام في الرياض وآلية إشعار المستلم قبل الوصول.</li>
+      </ul>
+
+      <h2>متابعة التنفيذ والشفافية التشغيلية</h2>
+      <p>تبدأ المتابعة الفعالة من لحظة إصدار مرجع الشحنة، وتستمر عبر التحقق من اكتمال بيانات المستلم وتأكيد جاهزية نقطة التسليم. تجنّب الاعتماد على الوعود العامة أو الأرقام غير المؤكدة؛ فالتقييم الدقيق للتكلفة والمدة يرتبط بالبيان الفعلي وقت الحجز.</p>
+
+      <div class="note-box">
+        <strong>تنويه مهني:</strong> لا تُعتمد أي أسعار أو مدد زمنية نهائية إلا بعد مراجعة البيان الفعلي للشحنة (الوزن، الأبعاد، نوع البضاعة، ونقطة التسليم)، كما لا تُقدَّم ضمانات أرشفة أو ترتيب في محركات البحث.
       </div>
 
       <div class="callout">
@@ -184,19 +247,40 @@
         <li><strong>الساحل السوري:</strong> اللاذقية وطرطوس.</li>
       </ul>
 
-      <h2>الأسئلة الشائعة (FAQ)</h2>
+      <h2>الأسئلة الشائعة حول الشحن من الرياض إلى سوريا</h2>
       <div class="faq-item">
-        <h3>1. ما هي الخدمات المتاحة للشحن إلى سوريا؟</h3>
-        <p>تنسيق شحن الطرود والكراتين الشخصية والأجهزة والأثاث وفق المسارات والتصاريح السارية وقت التنفيذ.</p>
+        <h3>ما الخيارات المتاحة للشحن من الرياض إلى سوريا؟</h3>
+        <p>تُدرس الخيارات بحسب طبيعة الحمولة وحجمها وجاهزية المسار، وتشمل الترتيبات البرية المجمعة أو المخصصة، إضافة إلى دراسة البدائل الجوية متى كانت مناسبة للصنف.</p>
       </div>
       <div class="faq-item">
-        <h3>2. ما المستندات المطلوبة قبل التحميل؟</h3>
-        <p>صور الهوية أو الإقامة وجواز السفر للمرسل والمستلم، وكشف تفصيلي بالمحتويات (Packing List).</p>
+        <h3>كيف أتحقق من قبول الصنف قبل التجهيز؟</h3>
+        <p>عبر مشاركة وصف دقيق للبنود والصور أو الأبعاد قبل التغليف النهائي للتأكد من عدم وجود قيود أو اشتراطات إضافية.</p>
+      </div>
+      <div class="faq-item">
+        <h3>ما أبرز سبب لتأخر الشحنات العابرة للحدود؟</h3>
+        <p>نقص المستندات أو عدم تطابقها مع المحتوى الفعلي، وضعف التغليف، أو تعذر الوصول السريع إلى المستلم عند نقاط التنسيق.</p>
+      </div>
+      <div class="faq-item">
+        <h3>هل يمكن فصل شحنة تجارية عن أخرى شخصية؟</h3>
+        <p>نعم، يُنصح دائماً بفصل الملفات والبيانات لكل غرض لتسهيل المراجعة وتقليل احتمالات الالتباس.</p>
+      </div>
+
+      <div class="related-box">
+        <strong>روابط داخلية ذات صلة من فدي للنقليات:</strong>
+        <ul>
+          <li><a href="international.html">الشحن الدولي للبنان والأردن والخليج</a></li>
+          <li><a href="shipping-jordan.html">الشحن إلى الأردن عبر الحديثة/العمري</a></li>
+          <li><a href="land-freight.html">الشحن البري من الرياض وبين المدن</a></li>
+          <li><a href="cargo-shipping.html">شحن البضائع التجارية والباليتات</a></li>
+          <li><a href="store.html">متجر مواد التغليف والكراتين</a></li>
+          <li><a href="furniture-protection-wrap.html">تغليف وحماية الأثاث قبل الشحن</a></li>
+          <li><a href="carpenter-assembly.html">فك وتركيب وتغليف الأثاث بالرياض</a></li>
+        </ul>
       </div>
 
       <div class="final-cta">
-        <h2>جاهز لتنسيق شحنتك إلى سوريا؟</h2>
-        <p>تواصل مع فدي للنقليات لتأكيد المسار والتكلفة التقديرية.</p>
+        <h2>تواصل مباشر مع فدي للنقليات</h2>
+        <p>لمراجعة جاهزية شحنتك من الرياض إلى سوريا أو طلب دراسة أولية للبيانات قبل التحميل، تواصل عبر واتساب أو اتصال على 0530395663.</p>
         <div class="cta-row" style="justify-content:center; margin-top:16px;">
           <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="btn btn-call">📞 اتصال: 0530395663</a>
           <a href="https://wa.me/966530395663?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%AD%D9%86%20%D8%A5%D9%84%D9%89%20%D8%B3%D9%88%D8%B1%D9%8A%D8%A7." target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="btn btn-wa">💬 واتساب مباشر</a>
@@ -205,9 +289,17 @@
     </article>
   </main>
 
+  <div class="sticky-mobile-cta">
+    <a href="tel:0530395663" onclick="trackAdsConversion('call')" class="sticky-call">📞 0530395663</a>
+    <a href="https://wa.me/966530395663" target="_blank" rel="noopener" onclick="trackAdsConversion('whatsapp')" class="sticky-wa">💬 واتساب مباشر</a>
+  </div>
+
   <footer>
     <a href="index.html">الرئيسية</a> |
     <a href="international.html">الشحن الدولي</a> |
+    <a href="shipping-jordan.html">شحن للأردن</a> |
+    <a href="land-freight.html">الشحن البري</a> |
+    <a href="cargo-shipping.html">شحن البضائع</a> |
     <a href="store.html">المتجر</a> |
     <a href="privacy.html">سياسة الخصوصية</a>
   </footer>
