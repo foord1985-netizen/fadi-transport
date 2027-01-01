@@ -111,14 +111,8 @@
       box-shadow:0 6px 16px rgba(14,30,54,0.06);
     }
     .mode-card:hover { border-color:var(--gold); transform:translateY(-3px); box-shadow:0 12px 24px rgba(14,30,54,0.12); }
-    .mode-photo-wrap { position:relative; height:170px; background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .mode-photo-wrap { position:relative; height:220px; background:var(--navy-dark); overflow:hidden; }
     .mode-photo-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
-    .seat-symbol-box {
-      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-      color:var(--gold-bright); user-select:none;
-    }
-    .seat-symbol-emoji { font-size:64px; line-height:1; filter:drop-shadow(0 6px 14px rgba(0,0,0,0.35)); }
-    .seat-symbol-label { font-size:13.5px; font-weight:800; color:#e2e8f0; }
     .mode-tag {
       position:absolute; top:10px; inset-inline-start:10px;
       background:rgba(8,18,36,0.88); color:var(--gold-bright);
@@ -274,10 +268,7 @@
       <div class="modes-grid">
         <div class="mode-card" onclick="selectModeFromCard('seat', 'jeddah')">
           <div class="mode-photo-wrap">
-            <div class="seat-symbol-box" aria-label="رمز مقعد راكب">
-              <span class="seat-symbol-emoji">🪑</span>
-              <span class="seat-symbol-label">مقعد راكب — سفر مباشر</span>
-            </div>
+            <img src="./assets/seats-clean.jpg?v=7" alt="مقاعد داخلية مريحة ونظيفة داخل فان السفر" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80'" />
             <span class="mode-tag">سفر مباشر</span>
           </div>
           <div class="mode-card-body">
@@ -479,7 +470,7 @@
       <p>أسرع وسيلة نقل إلى جدة من باب بيتك إلى جدة، فانات وسيارات حديثة على مدار الساعة، جهّز شنطك وتواصل معنا، ويوجد أيضاً حجز سيارة خاصة.</p>
       <div class="bottom-guide-actions">
         <a href="tel:0530395663" class="quick-btn call">📞 اتصال: 0530395663</a>
-        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%AC%D8%AF%D8%A9." target="_blank" rel="noopener" class="quick-btn wa">💬 واتساب: 0530395663</a>
+        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%AD%D9%84%D8%A9%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%AC%D8%AF%D8%A9." target="_blank" rel="noopener" class="quick-btn wa">💬 واتساب: 0530395663</a>
       </div>
     </section>
   </div>
@@ -497,7 +488,7 @@
 
   <div class="sticky">
     <a href="tel:0530395663" style="background:var(--gold);color:var(--navy);">📞 اتصال: 0530395663</a>
-    <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%AC%D8%AF%D8%A9." target="_blank" rel="noopener" style="background:#15803d;color:#fff;">💬 واتساب: 0530395663</a>
+    <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%81%D8%AF%D9%8A%20%D9%84%D9%84%D9%86%D9%82%D9%84%D9%8A%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%AD%D9%84%D8%A9%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%AC%D8%AF%D8%A9." target="_blank" rel="noopener" style="background:#15803d;color:#fff;">💬 واتساب: 0530395663</a>
   </div>
 
   <script>
