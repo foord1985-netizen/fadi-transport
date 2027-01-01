@@ -104,14 +104,14 @@
     .icon-badge.gold { background:#fffbeb; color:#9a7324; border-color:#fcd34d; }
     .icon-badge svg { width:20px; height:20px; }
 
-    .modes-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:18px; }
+    .modes-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:18px; }
     .mode-card {
       background:#f8fafc; border:1.5px solid var(--border); border-radius:14px;
       overflow:hidden; cursor:pointer; transition:0.22s; display:flex; flex-direction:column;
       box-shadow:0 6px 16px rgba(14,30,54,0.06);
     }
     .mode-card:hover { border-color:var(--gold); transform:translateY(-3px); box-shadow:0 12px 24px rgba(14,30,54,0.12); }
-    .mode-photo-wrap { position:relative; height:195px; background:var(--navy-dark); overflow:hidden; }
+    .mode-photo-wrap { position:relative; height:220px; background:var(--navy-dark); overflow:hidden; }
     .mode-photo-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
     .mode-tag {
       position:absolute; top:10px; inset-inline-start:10px;
@@ -120,8 +120,8 @@
       font-size:12px; font-weight:900;
     }
     .mode-card-body { padding:14px; }
-    .mode-card-body strong { display:flex; align-items:center; gap:6px; color:var(--navy); font-size:15.5px; margin-bottom:4px; }
-    .mode-card-body span { font-size:13px; color:var(--muted); font-weight:700; }
+    .mode-card-body strong { display:flex; align-items:center; gap:6px; color:var(--navy); font-size:16px; margin-bottom:4px; }
+    .mode-card-body span { font-size:13.5px; color:var(--muted); font-weight:700; }
 
     .quick-actions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:18px; }
     .quick-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 14px; border-radius:12px; text-decoration:none; font-family:'Cairo',sans-serif; font-size:15px; font-weight:900; border:2px solid transparent; cursor:pointer; }
@@ -242,7 +242,7 @@
     <div class="hero-inner">
       <div class="hero-ribbon">⚡ خدمة فورية من باب بيتك بالرياض إلى جدة • 24/7</div>
       <h1>ليه تضيع وقتك بالباص؟ معانا بتختصر الوقت في السفر، أحدث فانات وسيارات إلى جدة.. احجز وانطلق من باب بيتك إلى جدة</h1>
-      <p>احجز سيارة خاصة بالسائق من الباب إلى الباب أو مقعد سفر مباشر من أمام منزلك في الرياض إلى جدة ومكة والمدينة المنورة.</p>
+      <p>احجز مقعد سفر مباشر من أمام منزلك في الرياض أو سيارة خاصة بالسائق من الباب إلى الباب إلى جدة ومكة والمدينة المنورة.</p>
       <div class="hero-highlights">
         <span class="hero-chip">🚗 كامري: 1200 ر.س</span>
         <span class="hero-chip">🚐 ستاريا: 1500 ر.س</span>
@@ -266,25 +266,25 @@
       <p class="sec-sub">اختر نوع الخدمة أو اضغط على البطاقة المناسبة بالأسفل، ثم حدد نقطة الانطلاق داخل الرياض على الخريطة.</p>
 
       <div class="modes-grid">
+        <div class="mode-card" onclick="selectModeFromCard('seat', 'jeddah')">
+          <div class="mode-photo-wrap">
+            <img src="https://image.made-in-china.com/202f0j00HWSgEKLnnVok/Genuine-V-Class-Electric-Luxury-Seat-for-Commercial-Vehicle-Conversion.webp" alt="مقاعد مريحة داخل سيارة فان للسفر" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80'" />
+            <span class="mode-tag">سفر مباشر</span>
+          </div>
+          <div class="mode-card-body">
+            <strong>🚐 مقعد راكب (سفر)</strong>
+            <span>رحلات يومية منظمة إلى جدة ومكة والمدينة من باب بيتك</span>
+          </div>
+        </div>
+
         <div class="mode-card" onclick="selectModeFromCard('car', 'jeddah')">
           <div class="mode-photo-wrap">
-            <img src="https://altamwean.com/wp-content/uploads/2025/07/%D8%B3%D8%AA%D8%A7%D8%B1%D9%8A%D8%A7-2026.webp" alt="سيارة هيونداي ستاريا حديثة للسفر الخاص" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80'" />
+            <img src="https://syarah.com/carsguide/wp-content/uploads/2025/08/%D9%87%D9%8A%D9%88%D9%86%D8%AF%D8%A7%D9%8A-%D8%B3%D8%AA%D8%A7%D8%B1%D9%8A%D8%A7-2026-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%81%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%B9-%D8%A7%D9%84%D8%B5%D9%88%D8%B1.webp" alt="سيارة هيونداي ستاريا حديثة للسفر الخاص" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=80'" />
             <span class="mode-tag">من 1200 ر.س</span>
           </div>
           <div class="mode-card-body">
             <strong>🚗 سيارة خاصة بالسائق</strong>
             <span>كامري 1200 • ستاريا 1500 • H1 1500 ر.س</span>
-          </div>
-        </div>
-
-        <div class="mode-card" onclick="selectModeFromCard('seat', 'jeddah')">
-          <div class="mode-photo-wrap">
-            <img src="https://image.made-in-china.com/202f0j00MvScgTOJSKqp/Manufacturer-Customizable-Van-Seat-Car-Accessories-for-Mini-Van.webp" alt="مقاعد فارغة مريحة داخل مركبة السفر" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80'" />
-            <span class="mode-tag">سفر مباشر</span>
-          </div>
-          <div class="mode-card-body">
-            <strong>🚐 مقعد راكب (سفر)</strong>
-            <span>رحلات يومية منظمة إلى جدة ومكة والمدينة</span>
           </div>
         </div>
       </div>
@@ -299,31 +299,9 @@
           <label for="serviceType">نوع الخدمة *</label>
           <select id="serviceType" onchange="handleServiceChange()" required>
             <option value="">— اختر نوع الخدمة —</option>
-            <option value="car">🚗 سيارة خاصة بالسائق</option>
             <option value="seat">🪑 راكب (سفر)</option>
+            <option value="car">🚗 سيارة خاصة بالسائق</option>
           </select>
-        </div>
-
-        <div class="panel" id="carPanel">
-          <div class="grid-2">
-            <div>
-              <label for="carModel">نوع السيارة *</label>
-              <select id="carModel" onchange="calculateTotal()">
-                <option value="camry">كامري (بالسائق) — 1200 ريال</option>
-                <option value="staria">ستاريا (بالسائق) — 1500 ريال</option>
-                <option value="h1">H1 (بالسائق) — 1500 ريال</option>
-              </select>
-            </div>
-            <div>
-              <label for="travelCity">اختر المدينة / الوجهة *</label>
-              <select id="travelCity" onchange="calculateTotal()">
-                <option value="jeddah">جدة</option>
-                <option value="madinah">المدينة المنورة</option>
-                <option value="makkah">مكة المكرمة</option>
-                <option value="riyadh">الرياض</option>
-              </select>
-            </div>
-          </div>
         </div>
 
         <div class="panel" id="seatPanel">
@@ -354,6 +332,28 @@
                 <span class="counter-val" id="extraBagsCount">0</span>
                 <button type="button" class="counter-btn" onclick="changeBags(1)">+</button>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="carPanel">
+          <div class="grid-2">
+            <div>
+              <label for="carModel">نوع السيارة *</label>
+              <select id="carModel" onchange="calculateTotal()">
+                <option value="camry">كامري (بالسائق) — 1200 ريال</option>
+                <option value="staria">ستاريا (بالسائق) — 1500 ريال</option>
+                <option value="h1">H1 (بالسائق) — 1500 ريال</option>
+              </select>
+            </div>
+            <div>
+              <label for="travelCity">اختر المدينة / الوجهة *</label>
+              <select id="travelCity" onchange="calculateTotal()">
+                <option value="jeddah">جدة</option>
+                <option value="madinah">المدينة المنورة</option>
+                <option value="makkah">مكة المكرمة</option>
+                <option value="riyadh">الرياض</option>
+              </select>
             </div>
           </div>
         </div>
@@ -812,7 +812,7 @@
       const err = msg => { st.className = 'status-msg err'; st.textContent = msg; };
 
       if (!selectedLatLng) return err('حدد نقطة الانطلاق داخل الرياض على الخريطة أولاً.');
-      if (!type) return err('اختر نوع الخدمة (سيارة خاصة بالسائق أو راكب).');
+      if (!type) return err('اختر نوع الخدمة (راكب سفر أو سيارة خاصة بالسائق).');
       if (!name) return err('اكتب الاسم.');
       if (!phone) { validatePhone(); return err('أدخل رقم هاتف سعودي صحيح (05XXXXXXXX).'); }
       if (!date || !time) return err('اختر تاريخ وموعد الرحلة.');
